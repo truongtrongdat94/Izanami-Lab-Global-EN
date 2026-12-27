@@ -212,6 +212,29 @@ def _extract_from_buffer(data: bytes, recent_paths: list[str]) -> tuple[bool, li
                     found.append((hint, raw_body))
         idx = pos + 12
 
+    # Also catch contiguous DownloadHandlerBuffer KMS payloads (\x90\x92\xc7 <len> \x62)
+    # after libcurl de-chunks multi-packet battle responses!
+    kidx = 0
+    while True:
+        kpos = data.find(b"\x90\x92\xc7", kidx)
+        if kpos == -1:
+            break
+        if kpos + 5 < len(data) and data[kpos + 4] == 0x62:
+            is_hot = True
+            try:
+                chunk = data[kpos + 1 : min(len(data), kpos + 1 + 512 * 1024)]
+                r = wire._Reader(chunk)
+                obj = r.read()
+                if wire.is_kms_container(obj):
+                    end_off = r.pos
+                    raw_stream = data[kpos : kpos + 1 + end_off]
+                    if len(raw_stream) >= 1024:
+                        hint = recent_paths[-1] if recent_paths else "/api/erolabs_battle_kms"
+                        found.append((hint, raw_stream))
+            except Exception:
+                pass
+        kidx = kpos + 3
+
     return is_hot, found
 
 
@@ -328,13 +351,11 @@ class _ErolabsHotRamScanner:
     def hot_scan(self, pid: int) -> list[tuple[str, bytes]]:
         if not self._ensure_handle(pid):
             return []
-        now = time.monotonic()
-        cold_interval = 6.0 if self._hot_regions else 2.5
-        if now - self._last_cold_ts >= cold_interval:
+        if not self._hot_regions:
             return self.cold_scan(pid)
 
         found: list[tuple[str, bytes]] = []
-        # Also immediately scan any newly allocated Unity slabs before waiting for cold_scan
+        # Never block hot_scan with a full cold_scan; only scan cached hot regions + newly allocated slabs
         targets = list(self._hot_regions.items()) + self._discover_new_slabs()
         stale: list[int] = []
         for base, size in targets:
