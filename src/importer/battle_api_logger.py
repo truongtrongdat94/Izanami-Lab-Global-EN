@@ -164,7 +164,7 @@ def _extract_from_buffer(data: bytes, recent_paths: list[str]) -> tuple[bool, li
     is_hot = False
     found: list[tuple[str, bytes]] = []
 
-    if b"liminalprotocol" in data or b"application/vnd.msgpack" in data:
+    if b"application/vnd.msgpack" in data:
         is_hot = True
 
     pidx = 0
@@ -172,7 +172,6 @@ def _extract_from_buffer(data: bytes, recent_paths: list[str]) -> tuple[bool, li
         ppos = data.find(b" /api/", pidx)
         if ppos == -1:
             break
-        is_hot = True
         pend = data.find(b" HTTP/1.", ppos, ppos + 140)
         if pend != -1:
             path_s = data[ppos + 1 : pend].decode("ascii", "ignore").split("?", 1)[0]
@@ -298,7 +297,7 @@ class _ErolabsHotRamScanner:
         if not self._ensure_handle(pid):
             return []
         now = time.monotonic()
-        cold_interval = 12.0 if self._hot_regions else 3.0
+        cold_interval = 30.0 if self._hot_regions else 4.0
         if now - self._last_cold_ts >= cold_interval:
             return self.cold_scan(pid)
 
