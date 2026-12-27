@@ -461,7 +461,8 @@ def render_memory_empty(canvas: tk.Canvas, scheme: Dict[str, str]) -> None:
     canvas.delete("all")
     canvas.create_rectangle(1, 1, MEM_W - 1, MEM_H - 1,
                             fill=scheme["bg"], outline=scheme["border"])
-    canvas.create_text(MEM_W // 2, MEM_H // 2, text="Bấm chọn",
+    _empty_txt = "Select" if os.environ.get("IZANAMI_LANG", "").strip().lower() == "en" else "Bấm chọn"
+    canvas.create_text(MEM_W // 2, MEM_H // 2, text=_empty_txt,
                        fill=scheme["border"], font=("Segoe UI", 8))
 
 

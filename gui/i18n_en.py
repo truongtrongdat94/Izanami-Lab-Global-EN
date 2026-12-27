@@ -1180,19 +1180,7 @@ def localize_widget_tree(widget: tk.Misc) -> None:
                         pass
             except Exception:
                 pass
-        # 4. Listbox items (display-only lists like team list / presets)
-        elif isinstance(widget, tk.Listbox):
-            try:
-                n = widget.size()
-                for i in range(n):
-                    cur = str(widget.get(i))
-                    if _HAS_NON_ASCII_UI.search(cur):
-                        new = translate_text(cur)
-                        if new != cur:
-                            widget.delete(i)
-                            widget.insert(i, new)
-            except Exception:
-                pass
+        # 4. (Do NOT rewrite tk.Listbox items: preset listboxes use item text as exact filenames on disk!)
         # 5. Toplevel window title
         elif isinstance(widget, tk.Toplevel):
             try:
@@ -1318,17 +1306,7 @@ def install_global_en_hooks() -> None:
 
     tk.Wm.wm_title = _en_wm_title  # type: ignore[assignment]
     tk.Wm.title = _en_wm_title  # type: ignore[assignment]
-
-    _orig_lb_insert = tk.Listbox.insert
-
-    def _en_lb_insert(self, index, *elements):
-        new_elems = [
-            translate_text(e) if isinstance(e, str) and _HAS_NON_ASCII_UI.search(e) else e
-            for e in elements
-        ]
-        return _orig_lb_insert(self, index, *new_elems)
-
-    tk.Listbox.insert = _en_lb_insert  # type: ignore[assignment]
+    # Note: do NOT hook tk.Listbox.insert because preset Listboxes store real filenames used by Load/Delete.
 
     # 3. Hook messagebox popups
     for fn_name in ("showinfo", "showwarning", "showerror", "askyesno", "askokcancel", "askyesnocancel"):
