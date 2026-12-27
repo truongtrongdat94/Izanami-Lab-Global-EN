@@ -1221,11 +1221,12 @@ def run_smart_search(
             for t_num in (1, 2, 3):
                 if stop_check():
                     break
-                # Keep per-team search snappy since Phase 5 refines all 3 jointly
+                # Keep per-team search snappy since Phase 5 refines all 3 jointly (Phase 5 uses Auto Link Lv)
                 sub_cfg = copy.copy(cfg)
                 sub_cfg.final_runs = max(cfg.fast_runs, 6)
                 sub_cfg.beam_width = min(cfg.beam_width, 5)
                 sub_cfg.max_rounds = min(cfg.max_rounds, 3)
+                sub_cfg.optimize_link_level = False
                 res = _optimize_single_team(
                     ex, dl, panel, sub_cfg, prior, stop_check, on_status, team_label=f"Đội {t_num}/3"
                 )

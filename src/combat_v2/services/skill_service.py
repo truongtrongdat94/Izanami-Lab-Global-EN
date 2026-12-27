@@ -3396,7 +3396,8 @@ class SkillService:
                                       caster.name, self._last_primary_target.name, self._last_primary_target.attack)
 
                     # 记录ally_single的主目标（如lowest_hp_priority的heal目标），供后续block引用
-                    if effect.target_type == "ally_single" and effect_flags.get('lowest_hp_priority'):
+                    _ally_flags = getattr(effect, 'flags', None) or {}
+                    if effect.target_type == "ally_single" and _ally_flags.get('lowest_hp_priority'):
                         if effect.target_type in self._block_damage_targets:
                             as_list = self._block_damage_targets[effect.target_type]
                             if as_list:

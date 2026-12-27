@@ -428,20 +428,7 @@ class BruteForceTab(ttk.Frame):
         max_fl = int(info.get("floor_count") or 550)
         self._floor_spin.config(to=max_fl)
         if req_attr is not None:
-            # Tự động lọc các nhân vật đã sở hữu đúng hệ của Tháp hệ
-            self._selected_pool.clear()
-            self._fixed_chars.clear()
-            for cid in self._valid_char_ids():
-                ch = self.app.data_loader.get_character_by_id(cid)
-                if ch and int(getattr(ch, "attribute", 0)) == int(req_attr):
-                    if self.app.char_config.get(cid, {}).get("override"):
-                        self._selected_pool.add(cid)
-            if len(self._selected_pool) < int(self._team_size_var.get()):
-                for cid in self._valid_char_ids():
-                    ch = self.app.data_loader.get_character_by_id(cid)
-                    if ch and int(getattr(ch, "attribute", 0)) == int(req_attr):
-                        self._selected_pool.add(cid)
-            self._refresh_char_tree()
+            self._select_owned_characters()
         else:
             self._select_owned_characters()
 
@@ -565,19 +552,39 @@ class BruteForceTab(ttk.Frame):
 
     # ── Character selection ──
 
+    def _current_required_attribute(self) -> Optional[int]:
+        if self._mode_var.get() != "tower":
+            return None
+        info = self._boss_map.get(self._boss_var.get()) or {}
+        req = info.get("declared_attribute")
+        return int(req) if req is not None else None
+
+    def _matches_tower_attr(self, cid: int, req_attr: Optional[int]) -> bool:
+        if req_attr is None:
+            return True
+        ch = self.app.data_loader.get_character_by_id(cid)
+        if not ch:
+            return False
+        return int(getattr(ch, "attribute", 0)) == req_attr or int(getattr(ch, "sub_attribute", 0)) == req_attr
+
     def _select_owned_characters(self):
         self._selected_pool.clear()
         self._fixed_chars.clear()
-        for cid in self._valid_char_ids():
+        req_attr = self._current_required_attribute()
+        eligible = [cid for cid in self._valid_char_ids() if self._matches_tower_attr(cid, req_attr)]
+        for cid in eligible:
             if self.app.char_config.get(cid, {}).get("override"):
                 self._selected_pool.add(cid)
+        # Only fall back to unowned eligible chars if the user has synced 0 owned chars for this filter
         if not self._selected_pool:
-            for cid in self._valid_char_ids()[:8]:
+            for cid in eligible[:8]:
                 self._selected_pool.add(cid)
         self._refresh_char_tree()
 
     def _select_all_characters(self):
-        self._selected_pool = set(self._valid_char_ids())
+        req_attr = self._current_required_attribute()
+        self._selected_pool = {cid for cid in self._valid_char_ids() if self._matches_tower_attr(cid, req_attr)}
+        self._fixed_chars &= self._selected_pool
         self._refresh_char_tree()
 
     def _clear_char_selection(self):
@@ -1094,14 +1101,14 @@ class BruteForceTab(ttk.Frame):
             for item in self._res_tree.get_children():
                 self._res_tree.delete(item)
             for idx, r in enumerate(self._coop_3team_results, start=1):
-                team_str = self._format_combo_names(r["combo"], r.get("slots"), r.get("level_overrides"))
+                team_str = self._format_combo_names(r["combo"], r.get("slots"), self._effective_link_overrides(r))
                 mem_str = self._format_mem_names(r.get("memory_ids") or [])
                 self._res_tree.insert(
                     "",
                     tk.END,
                     iid=str(idx - 1),
                     values=(
-                        f"Đội {idx}",
+                        f"Team {idx}" if _IS_EN else f"Đội {idx}",
                         f"{r['mean']:,.0f}",
                         f"{r['min']:,.0f}",
                         f"{r['max']:,.0f}",
@@ -1162,7 +1169,7 @@ class BruteForceTab(ttk.Frame):
 
         is_tower = (self._mode_var.get() in ("tower", "hard_story"))
         for idx, r in enumerate(results, start=1):
-            team_str = self._format_combo_names(r["combo"], r.get("slots"), r.get("level_overrides"))
+            team_str = self._format_combo_names(r["combo"], r.get("slots"), self._effective_link_overrides(r))
             mem_str = self._format_mem_names(r.get("memory_ids") or [])
             if is_tower:
                 v1 = f"{r.get('win_rate', 0.0):.1f}%"
@@ -1241,8 +1248,8 @@ class BruteForceTab(ttk.Frame):
             snum = boss_info.get("season")
             if snum is not None and hasattr(target_tab, "_season_num_to_label") and snum in target_tab._season_num_to_label:
                 target_tab._season_var.set(target_tab._season_num_to_label[snum])
-                if hasattr(target_tab, "_on_season_changed"):
-                    target_tab._on_season_changed()
+                if hasattr(target_tab, "_on_season_change"):
+                    target_tab._on_season_change()
             all_ov: Dict[int, int] = {}
             for t_idx, r in enumerate(self._coop_3team_results[:3]):
                 all_ov.update(self._effective_link_overrides(r))
@@ -1306,8 +1313,8 @@ class BruteForceTab(ttk.Frame):
             snum = boss_info.get("season")
             if snum is not None and hasattr(target_tab, "_season_num_to_label") and snum in target_tab._season_num_to_label:
                 target_tab._season_var.set(target_tab._season_num_to_label[snum])
-                if hasattr(target_tab, "_on_season_changed"):
-                    target_tab._on_season_changed()
+                if hasattr(target_tab, "_on_season_change"):
+                    target_tab._on_season_change()
         elif mode == "tower":
             tid = boss_info.get("tower_id")
             fl = int(self._tower_floor_var.get() or 1)
@@ -1321,17 +1328,7 @@ class BruteForceTab(ttk.Frame):
                 target_tab._var_floor.set(fl)
                 target_tab._on_floor_change()
 
-        # Áp dụng cấp Link Level tối ưu (nếu có) vào tab Nhân vật để chạy mô phỏng khớp ngay
-        ov = r.get("level_overrides") or {}
-        if ov and hasattr(self.app, "char_tab") and hasattr(self.app.char_tab, "_configs"):
-            try:
-                for cid_k, lv_v in ov.items():
-                    cfg_entry = self.app.char_tab._configs.get(int(cid_k))
-                    if isinstance(cfg_entry, dict):
-                        cfg_entry["override"] = True
-                        cfg_entry["level"] = int(lv_v)
-            except Exception:
-                pass
+        ov = self._effective_link_overrides(r)
 
         slots = target_tab._get_char_slots()
         for i, slot in enumerate(slots):
@@ -1349,9 +1346,15 @@ class BruteForceTab(ttk.Frame):
 
         target_tab._after_slot_changed()
         self.app.notebook.select(target_tab)
-        tab_name = "Tháp" if mode == "tower" else ("Đội hình" if mode == "hard_story" else ("Co-op Tactic" if mode == "composite" else "Diễn tập"))
+        if _IS_EN:
+            tab_name = "Sim Tower" if mode == "tower" else ("Formation" if mode == "hard_story" else ("Co-op Tactic" if mode == "composite" else "Tactical Exercise"))
+            msg = f"Applied optimized Team (6 slots) + 6 Memories to the {tab_name} tab!"
+            hdr = "★ Remember to adjust Link Level in-game to match:"
+        else:
+            tab_name = "Tháp" if mode == "tower" else ("Đội hình" if mode == "hard_story" else ("Co-op Tactic" if mode == "composite" else "Diễn tập"))
+            msg = f"Đã điền Đội hình (đúng 6 ô vị trí) + 6 Thẻ Memory tối ưu vào tab {tab_name}!"
+            hdr = "★ Lưu ý chỉnh Link Level trong game cho khớp:"
         link_note = self._format_link_changes(ov)
-        msg = f"Đã điền Đội hình (đúng 6 ô vị trí) + 6 Thẻ Memory tối ưu vào tab {tab_name}!"
         if link_note:
-            msg += f"\n\n★ Lưu ý chỉnh Link Level trong game cho khớp:\n{link_note}"
-        messagebox.showinfo("Đã áp dụng", msg)
+            msg += f"\n\n{hdr}\n{link_note}"
+        messagebox.showinfo("Applied" if _IS_EN else "Đã áp dụng", msg)
