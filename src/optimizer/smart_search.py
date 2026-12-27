@@ -550,6 +550,7 @@ def _eval_candidates_parallel(
     prior_teams: List[TeamSpec],
     stop_check: Callable[[], bool],
     on_step: Optional[Callable[[int, Optional[Dict[str, Any]]], None]] = None,
+    allow_early_break: bool = True,
 ) -> List[Dict[str, Any]]:
     if not candidates:
         return []
@@ -726,6 +727,7 @@ def _optimize_single_team(
         verified = _eval_candidates_parallel(
             ex, cfg, v_cands, cfg.final_runs, prior_teams, stop_check,
             on_step=lambda d, b: report(f"Kiểm chứng dừng sớm ({cfg.final_runs} trận)...", d, b),
+            allow_early_break=False,
         )
         if verified and verified[0].get("win_rate", 0.0) >= thr:
             verified[0]["early_stopped"] = True
@@ -820,6 +822,9 @@ def _optimize_single_team(
                     on_step=lambda d, b, r=rnd: report(f"Bước 2/4 (Vòng {r}): Tinh chỉnh Memory...", d, b),
                 )
                 beam = _dedup_by_char_set(beam + m_res, beam_width)
+                early_hit = _try_early_stop(beam)
+                if early_hit:
+                    return early_hit
 
         if beam[0]["mean"] <= prev_best_score * 1.0005:
             break
@@ -886,6 +891,9 @@ def _optimize_single_team(
         )
         if best_pos:
             beam[0] = best_pos
+            early_hit = _try_early_stop(beam)
+            if early_hit:
+                return early_hit
             # Re-check 1-swap Memory on the newly optimized 720 position!
             if cfg.memory_slots > 0 and len(pool_m) > 0 and not stop_check():
                 t_slots = tuple(best_pos["slots"])
@@ -908,6 +916,9 @@ def _optimize_single_team(
                     )
                     if m2 and m2[0]["mean"] > beam[0]["mean"]:
                         beam[0] = m2[0]
+                    early_hit = _try_early_stop(beam)
+                    if early_hit:
+                        return early_hit
 
     if stop_check():
         return beam
