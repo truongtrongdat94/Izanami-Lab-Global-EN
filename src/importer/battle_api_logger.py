@@ -228,6 +228,7 @@ class _ErolabsHotRamScanner:
         self._pid: Optional[int] = None
         self._handle: Optional[int] = None
         self._hot_regions: dict[int, int] = {}  # base_addr -> size
+        self._known_bases: set[int] = set()
         self._recent_paths: list[str] = []
         self._last_cold_ts: float = 0.0
 
@@ -240,6 +241,7 @@ class _ErolabsHotRamScanner:
         self._handle = None
         self._pid = None
         self._hot_regions.clear()
+        self._known_bases.clear()
 
     def _ensure_handle(self, pid: int) -> bool:
         if self._pid == pid and self._handle:
@@ -260,6 +262,7 @@ class _ErolabsHotRamScanner:
             return []
         found: list[tuple[str, bytes]] = []
         new_hot: dict[int, int] = {}
+        seen_bases: set[int] = set()
         mbi = erolabs_mem._MEMORY_BASIC_INFORMATION()
         addr = 0
         max_addr = 0x7FFFFFFFFFFF
@@ -268,13 +271,16 @@ class _ErolabsHotRamScanner:
             if not self._k32.VirtualQueryEx(self._handle, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
                 break
             size = mbi.RegionSize
+            # HTTP/msgpack buffers in Unity IL2CPP live in <= 16 MB slabs; skip >16 MB asset heaps
             if (
                 mbi.State == erolabs_mem.MEM_COMMIT
                 and mbi.Type == erolabs_mem.MEM_PRIVATE
                 and (mbi.Protect & erolabs_mem.PAGE_READWRITE)
                 and not (mbi.Protect & erolabs_mem.PAGE_GUARD)
-                and 0 < size <= 64 * 1024 * 1024
+                and 0 < size <= 16 * 1024 * 1024
             ):
+                if mbi.BaseAddress:
+                    seen_bases.add(int(mbi.BaseAddress))
                 buf = ctypes.create_string_buffer(size)
                 nread = ctypes.c_size_t(0)
                 if (
@@ -289,28 +295,58 @@ class _ErolabsHotRamScanner:
             addr = (mbi.BaseAddress or addr) + max(size, 4096)
 
         self._hot_regions = new_hot
+        self._known_bases = seen_bases
         self._recent_paths = self._recent_paths[-16:]
         self._last_cold_ts = time.monotonic()
         return found
+
+    def _discover_new_slabs(self) -> list[tuple[int, int]]:
+        """Fast (<1ms) VirtualQueryEx walk to find any newly allocated <=16MB RW regions."""
+        new_slabs: list[tuple[int, int]] = []
+        mbi = erolabs_mem._MEMORY_BASIC_INFORMATION()
+        addr = 0
+        max_addr = 0x7FFFFFFFFFFF
+        while addr < max_addr:
+            if not self._k32.VirtualQueryEx(self._handle, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
+                break
+            size = mbi.RegionSize
+            if (
+                mbi.State == erolabs_mem.MEM_COMMIT
+                and mbi.Type == erolabs_mem.MEM_PRIVATE
+                and (mbi.Protect & erolabs_mem.PAGE_READWRITE)
+                and not (mbi.Protect & erolabs_mem.PAGE_GUARD)
+                and 64 * 1024 <= size <= 16 * 1024 * 1024
+                and mbi.BaseAddress
+            ):
+                b = int(mbi.BaseAddress)
+                if b not in self._known_bases:
+                    self._known_bases.add(b)
+                    new_slabs.append((b, int(size)))
+            addr = (mbi.BaseAddress or addr) + max(size, 4096)
+        return new_slabs
 
     def hot_scan(self, pid: int) -> list[tuple[str, bytes]]:
         if not self._ensure_handle(pid):
             return []
         now = time.monotonic()
-        cold_interval = 30.0 if self._hot_regions else 4.0
+        cold_interval = 6.0 if self._hot_regions else 2.5
         if now - self._last_cold_ts >= cold_interval:
             return self.cold_scan(pid)
 
         found: list[tuple[str, bytes]] = []
+        # Also immediately scan any newly allocated Unity slabs before waiting for cold_scan
+        targets = list(self._hot_regions.items()) + self._discover_new_slabs()
         stale: list[int] = []
-        for base, size in list(self._hot_regions.items()):
+        for base, size in targets:
             buf = ctypes.create_string_buffer(size)
             nread = ctypes.c_size_t(0)
             ok = self._k32.ReadProcessMemory(self._handle, ctypes.c_void_p(base), buf, size, ctypes.byref(nread))
             if not ok or nread.value <= 0:
                 stale.append(base)
                 continue
-            _, hits = _extract_from_buffer(buf.raw[: nread.value], self._recent_paths)
+            is_hot, hits = _extract_from_buffer(buf.raw[: nread.value], self._recent_paths)
+            if is_hot:
+                self._hot_regions[base] = size
             if hits:
                 found.extend(hits)
         for base in stale:
