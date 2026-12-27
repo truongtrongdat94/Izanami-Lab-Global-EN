@@ -17,10 +17,12 @@ from __future__ import annotations
 
 import base64
 import ctypes
+import gzip
 import hashlib
 import json
 import re
 import threading
+import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -151,22 +153,120 @@ def _decode_chunked_body(buf: bytes) -> Optional[bytes]:
     return None
 
 
-def _scan_erolabs_msgpack_responses(pid: int) -> list[tuple[str, bytes]]:
-    """Read-only scan of Erolabs PC memory for HTTP/1.1 200 application/vnd.msgpack responses."""
-    k32 = erolabs_mem._get_kernel32()
-    h = k32.OpenProcess(erolabs_mem.PROCESS_VM_READ | erolabs_mem.PROCESS_QUERY_INFORMATION, False, pid)
-    if not h:
-        return []
-    found: list[tuple[str, bytes]] = []
-    recent_paths: list[str] = []
-    mbi = erolabs_mem._MEMORY_BASIC_INFORMATION()
-    addr = 0
-    max_addr = 0x7FFFFFFFFFFF
-    cl_re = re.compile(rb"Content-Length:\s*(\d+)", re.I)
+_CL_RE = re.compile(rb"Content-Length:\s*(\d+)", re.I)
 
-    try:
+
+def _extract_from_buffer(data: bytes, recent_paths: list[str]) -> tuple[bool, list[tuple[str, bytes]]]:
+    """Scan a single memory buffer for HTTP/1.1 /api/ paths and msgpack 200 responses.
+
+    Returns (is_hot_region, list_of_(path_hint, raw_body)).
+    """
+    is_hot = False
+    found: list[tuple[str, bytes]] = []
+
+    if b"liminalprotocol" in data or b"application/vnd.msgpack" in data:
+        is_hot = True
+
+    pidx = 0
+    while True:
+        ppos = data.find(b" /api/", pidx)
+        if ppos == -1:
+            break
+        is_hot = True
+        pend = data.find(b" HTTP/1.", ppos, ppos + 140)
+        if pend != -1:
+            path_s = data[ppos + 1 : pend].decode("ascii", "ignore").split("?", 1)[0]
+            if _should_capture_url(path_s):
+                recent_paths.append(path_s)
+        pidx = ppos + 6
+
+    idx = 0
+    while True:
+        pos = data.find(b"HTTP/1.1 200", idx)
+        if pos == -1:
+            break
+        is_hot = True
+        hdr_end = data.find(b"\r\n\r\n", pos, pos + 2048)
+        if hdr_end != -1:
+            hdr = data[pos:hdr_end]
+            hdr_low = hdr.lower()
+            if b"application/vnd.msgpack" in hdr_low:
+                body_start = hdr_end + 4
+                raw_body: Optional[bytes] = None
+                if b"chunked" in hdr_low:
+                    raw_body = _decode_chunked_body(
+                        data[body_start : min(len(data), body_start + 4 * 1024 * 1024)]
+                    )
+                else:
+                    m_cl = _CL_RE.search(hdr)
+                    if m_cl:
+                        cl = int(m_cl.group(1))
+                        if 0 < cl <= 4 * 1024 * 1024 and body_start + cl <= len(data):
+                            raw_body = data[body_start : body_start + cl]
+                if raw_body and b"content-encoding: gzip" in hdr_low:
+                    try:
+                        raw_body = gzip.decompress(raw_body)
+                    except Exception:
+                        pass
+                if raw_body and len(raw_body) >= 32:
+                    hint = recent_paths[-1] if recent_paths else "/api/erolabs_msgpack"
+                    found.append((hint, raw_body))
+        idx = pos + 12
+
+    return is_hot, found
+
+
+class _ErolabsHotRamScanner:
+    """Two-tier read-only RAM scanner for Erolabs PC.
+
+    - Cold discovery scan (every ~12s): finds all private RW regions containing HTTP/API buffers.
+    - Hot poll scan (every ~0.35s): re-reads ONLY those cached hot regions (~10-30ms) so fast
+      battle responses are captured before Unity overwrites/GCs the receive buffer.
+    """
+
+    def __init__(self) -> None:
+        self._k32 = erolabs_mem._get_kernel32()
+        self._pid: Optional[int] = None
+        self._handle: Optional[int] = None
+        self._hot_regions: dict[int, int] = {}  # base_addr -> size
+        self._recent_paths: list[str] = []
+        self._last_cold_ts: float = 0.0
+
+    def close(self) -> None:
+        if self._handle:
+            try:
+                self._k32.CloseHandle(self._handle)
+            except Exception:
+                pass
+        self._handle = None
+        self._pid = None
+        self._hot_regions.clear()
+
+    def _ensure_handle(self, pid: int) -> bool:
+        if self._pid == pid and self._handle:
+            return True
+        self.close()
+        h = self._k32.OpenProcess(
+            erolabs_mem.PROCESS_VM_READ | erolabs_mem.PROCESS_QUERY_INFORMATION, False, pid
+        )
+        if not h:
+            return False
+        self._pid = pid
+        self._handle = h
+        self._last_cold_ts = 0.0
+        return True
+
+    def cold_scan(self, pid: int) -> list[tuple[str, bytes]]:
+        if not self._ensure_handle(pid):
+            return []
+        found: list[tuple[str, bytes]] = []
+        new_hot: dict[int, int] = {}
+        mbi = erolabs_mem._MEMORY_BASIC_INFORMATION()
+        addr = 0
+        max_addr = 0x7FFFFFFFFFFF
+
         while addr < max_addr:
-            if not k32.VirtualQueryEx(h, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
+            if not self._k32.VirtualQueryEx(self._handle, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
                 break
             size = mbi.RegionSize
             if (
@@ -179,53 +279,54 @@ def _scan_erolabs_msgpack_responses(pid: int) -> list[tuple[str, bytes]]:
                 buf = ctypes.create_string_buffer(size)
                 nread = ctypes.c_size_t(0)
                 if (
-                    k32.ReadProcessMemory(h, ctypes.c_void_p(mbi.BaseAddress), buf, size, ctypes.byref(nread))
+                    self._k32.ReadProcessMemory(self._handle, ctypes.c_void_p(mbi.BaseAddress), buf, size, ctypes.byref(nread))
                     and nread.value > 0
                 ):
-                    data = buf.raw[: nread.value]
-                    # Collect recent /api/ request paths for context labeling
-                    pidx = 0
-                    while True:
-                        ppos = data.find(b" /api/", pidx)
-                        if ppos == -1:
-                            break
-                        pend = data.find(b" HTTP/1.", ppos, ppos + 120)
-                        if pend != -1:
-                            path_s = data[ppos + 1 : pend].decode("ascii", "ignore").split("?", 1)[0]
-                            if _should_capture_url(path_s):
-                                recent_paths.append(path_s)
-                        pidx = ppos + 6
-
-                    # Extract HTTP/1.1 200 application/vnd.msgpack responses
-                    idx = 0
-                    while True:
-                        pos = data.find(b"HTTP/1.1 200", idx)
-                        if pos == -1:
-                            break
-                        hdr_end = data.find(b"\r\n\r\n", pos, pos + 2048)
-                        if hdr_end != -1:
-                            hdr = data[pos:hdr_end]
-                            if b"application/vnd.msgpack" in hdr.lower():
-                                body_start = hdr_end + 4
-                                raw_body: Optional[bytes] = None
-                                if b"chunked" in hdr.lower():
-                                    raw_body = _decode_chunked_body(
-                                        data[body_start : min(len(data), body_start + 4 * 1024 * 1024)]
-                                    )
-                                else:
-                                    m_cl = cl_re.search(hdr)
-                                    if m_cl:
-                                        cl = int(m_cl.group(1))
-                                        if 0 < cl <= 4 * 1024 * 1024 and body_start + cl <= len(data):
-                                            raw_body = data[body_start : body_start + cl]
-                                if raw_body and len(raw_body) >= 32:
-                                    hint = recent_paths[-1] if recent_paths else "/api/erolabs_msgpack"
-                                    found.append((hint, raw_body))
-                        idx = pos + 12
+                    is_hot, hits = _extract_from_buffer(buf.raw[: nread.value], self._recent_paths)
+                    if is_hot and mbi.BaseAddress:
+                        new_hot[int(mbi.BaseAddress)] = int(size)
+                    if hits:
+                        found.extend(hits)
             addr = (mbi.BaseAddress or addr) + max(size, 4096)
+
+        self._hot_regions = new_hot
+        self._recent_paths = self._recent_paths[-16:]
+        self._last_cold_ts = time.monotonic()
+        return found
+
+    def hot_scan(self, pid: int) -> list[tuple[str, bytes]]:
+        if not self._ensure_handle(pid):
+            return []
+        now = time.monotonic()
+        cold_interval = 12.0 if self._hot_regions else 3.0
+        if now - self._last_cold_ts >= cold_interval:
+            return self.cold_scan(pid)
+
+        found: list[tuple[str, bytes]] = []
+        stale: list[int] = []
+        for base, size in list(self._hot_regions.items()):
+            buf = ctypes.create_string_buffer(size)
+            nread = ctypes.c_size_t(0)
+            ok = self._k32.ReadProcessMemory(self._handle, ctypes.c_void_p(base), buf, size, ctypes.byref(nread))
+            if not ok or nread.value <= 0:
+                stale.append(base)
+                continue
+            _, hits = _extract_from_buffer(buf.raw[: nread.value], self._recent_paths)
+            if hits:
+                found.extend(hits)
+        for base in stale:
+            self._hot_regions.pop(base, None)
+        self._recent_paths = self._recent_paths[-16:]
+        return found
+
+
+def _scan_erolabs_msgpack_responses(pid: int) -> list[tuple[str, bytes]]:
+    """One-shot full read-only scan helper (kept for diagnostics/tests)."""
+    sc = _ErolabsHotRamScanner()
+    try:
+        return sc.cold_scan(pid)
     finally:
-        k32.CloseHandle(h)
-    return found
+        sc.close()
 
 
 def _slug_from_path(path: str) -> str:
@@ -457,26 +558,29 @@ class BattleApiLogger:
             self._stop_ev.wait(2.0)
 
     def _erolabs_poll_loop(self) -> None:
-        """Poll running Erolabs PC process read-only for new HTTP/1.1 200 msgpack responses."""
-        # Pre-seed existing buffers on start so we only log NEW responses after ticking checkbox
+        """Poll running Erolabs PC process read-only via hot-region caching (~0.35s/tick)."""
+        scanner = _ErolabsHotRamScanner()
         seeded = False
-        while not self._stop_ev.is_set():
-            try:
-                pids = erolabs_mem.find_erolabs_pids()
-                if pids:
-                    items = _scan_erolabs_msgpack_responses(pids[0])
-                    if not seeded:
-                        with self._lock:
-                            for _, raw in items:
-                                self._seen_hashes.add(hashlib.sha256(raw).hexdigest())
-                        seeded = True
+        try:
+            while not self._stop_ev.is_set():
+                try:
+                    pids = erolabs_mem.find_erolabs_pids()
+                    if pids:
+                        items = scanner.hot_scan(pids[0])
+                        if not seeded:
+                            with self._lock:
+                                for _, raw in items:
+                                    self._seen_hashes.add(hashlib.sha256(raw).hexdigest())
+                            seeded = True
+                        else:
+                            for path_hint, raw in items:
+                                if len(raw) >= 64:
+                                    self._save_capture("erolabs_pc", path_hint, raw)
                     else:
-                        for path_hint, raw in items:
-                            # Skip tiny keepalive/empty payloads (< 128 bytes)
-                            if len(raw) >= 128:
-                                self._save_capture("erolabs_pc", path_hint, raw)
-                else:
-                    seeded = False
-            except Exception:
-                pass
-            self._stop_ev.wait(3.0)
+                        scanner.close()
+                        seeded = False
+                except Exception:
+                    pass
+                self._stop_ev.wait(0.35 if seeded else 1.5)
+        finally:
+            scanner.close()
