@@ -408,9 +408,11 @@ class BattleApiLogger:
         self._stop_ev = threading.Event()
         self._cdp_thread: Optional[threading.Thread] = None
         self._erolabs_thread: Optional[threading.Thread] = None
+        self._erolabs_sweep_thread: Optional[threading.Thread] = None
         self._lock = threading.Lock()
         self._watched_ws: set[str] = set()
         self._seen_hashes: set[str] = set()
+        self._shared_hot_regions: dict[int, int] = {}
         self.capture_count: int = 0
 
     @property
@@ -481,8 +483,10 @@ class BattleApiLogger:
         self._watched_ws.clear()
         self._cdp_thread = threading.Thread(target=self._cdp_supervisor_loop, daemon=True)
         self._erolabs_thread = threading.Thread(target=self._erolabs_poll_loop, daemon=True)
+        self._erolabs_sweep_thread = threading.Thread(target=self._erolabs_sweep_loop, daemon=True)
         self._cdp_thread.start()
         self._erolabs_thread.start()
+        self._erolabs_sweep_thread.start()
 
     def stop(self) -> None:
         self._stop_ev.set()
@@ -614,7 +618,7 @@ class BattleApiLogger:
             self._stop_ev.wait(2.0)
 
     def _erolabs_poll_loop(self) -> None:
-        """Poll running Erolabs PC process read-only via hot-region caching (~0.35s/tick)."""
+        """Thread 1: Fast hot-region poller (~0.25s/tick) on known HTTP/msgpack slabs."""
         scanner = _ErolabsHotRamScanner()
         seeded = False
         try:
@@ -622,7 +626,13 @@ class BattleApiLogger:
                 try:
                     pids = erolabs_mem.find_erolabs_pids()
                     if pids:
+                        # Merge any hot regions discovered by the background all-slab sweeper
+                        with self._lock:
+                            if self._shared_hot_regions:
+                                scanner._hot_regions.update(self._shared_hot_regions)
                         items = scanner.hot_scan(pids[0])
+                        with self._lock:
+                            self._shared_hot_regions.update(scanner._hot_regions)
                         if not seeded:
                             with self._lock:
                                 for _, raw in items:
@@ -634,9 +644,43 @@ class BattleApiLogger:
                                     self._save_capture("erolabs_pc", path_hint, raw)
                     else:
                         scanner.close()
+                        with self._lock:
+                            self._shared_hot_regions.clear()
                         seeded = False
                 except Exception:
                     pass
-                self._stop_ev.wait(0.35 if seeded else 1.5)
+                self._stop_ev.wait(0.25 if seeded else 1.5)
+        finally:
+            scanner.close()
+
+    def _erolabs_sweep_loop(self) -> None:
+        """Thread 2: Continuous background sweep of ALL <=16MB slabs so pre-existing Unity slabs are never missed."""
+        scanner = _ErolabsHotRamScanner()
+        first = True
+        try:
+            while not self._stop_ev.is_set():
+                self._stop_ev.wait(1.5 if first else 2.0)
+                if self._stop_ev.is_set():
+                    break
+                try:
+                    pids = erolabs_mem.find_erolabs_pids()
+                    if not pids:
+                        scanner.close()
+                        first = True
+                        continue
+                    items = scanner.cold_scan(pids[0])
+                    with self._lock:
+                        self._shared_hot_regions.update(scanner._hot_regions)
+                    if first:
+                        with self._lock:
+                            for _, raw in items:
+                                self._seen_hashes.add(hashlib.sha256(raw).hexdigest())
+                        first = False
+                    else:
+                        for path_hint, raw in items:
+                            if len(raw) >= 64:
+                                self._save_capture("erolabs_pc", path_hint, raw)
+                except Exception:
+                    pass
         finally:
             scanner.close()
