@@ -54,66 +54,66 @@ def dummy_revive_multiplier(start: float, step: float, revive_index: int) -> flo
 
 def dummy_revive_plan_text(revive_count: int, start: float, step: float,
                            preview: int = 4) -> str:
-    """给 GUI/日志用的可读倍率序列，如「1.00 ×1, 1.20 ×2, 1.40 ×3 …」。"""
+    """Readable revive multiplier sequence for GUI/logs."""
     count = max(0, int(revive_count))
     if count <= 0:
-        return "不复活"
+        return "No revive"
     shown = min(count, max(1, int(preview)))
-    parts = [f"{dummy_revive_multiplier(start, step, i):.2f} ×{i}"
+    parts = [f"{dummy_revive_multiplier(start, step, i):.2f} x{i}"
              for i in range(1, shown + 1)]
     if count > shown:
-        parts.append("…")
+        parts.append("...")
     return ", ".join(parts)
 
-# 支持的效果类型分类
+# Supported effect categories
 EFFECT_CATEGORIES = {
-    "伤害": ["damage", "hp_ratio_damage"],
-    "治疗": ["heal", "heal_over_time"],
-    "增益": ["atk_up", "def_up", "spd_up", "crit_rate_up", "crit_dmg_up",
+    "Damage": ["damage", "hp_ratio_damage"],
+    "Heal": ["heal", "heal_over_time"],
+    "Buff": ["atk_up", "def_up", "spd_up", "crit_rate_up", "crit_dmg_up",
              "dmg_dealt_up", "dmg_taken_down", "shield", "max_hp_up",
              "heal_efficacy_up", "skill_power_up", "ep_gain_up", "add_max_ap",
              "guard", "dmg_invulnerable", "perfect_evasion"],
-    "减益": ["atk_down", "def_down", "spd_down", "crit_rate_down",
-             "dmg_dealt_down", "dmg_taken_up",
-             "heal_efficacy_down", "ep_gain_down"],
-    "状态异常": ["add_status"],
-    "资源": ["add_ap", "remove_ap", "add_ep"],
+    "Debuff": ["atk_down", "def_down", "spd_down", "crit_rate_down",
+               "dmg_dealt_down", "dmg_taken_up",
+               "heal_efficacy_down", "ep_gain_down"],
+    "Status": ["add_status"],
+    "Resource": ["add_ap", "remove_ap", "add_ep"],
 }
 
-# 效果类型显示名映射
+# Effect type display names
 EFFECT_TYPE_DISPLAY = {
-    "damage": "伤害", "hp_ratio_damage": "HP比例伤害",
-    "heal": "治疗", "heal_over_time": "持续治疗",
-    "atk_up": "攻击力UP", "def_up": "防御力UP",
-    "spd_up": "速度UP", "crit_rate_up": "暴击率UP",
-    "crit_dmg_up": "暴击伤害UP", "dmg_dealt_up": "造成伤害UP",
-    "dmg_taken_down": "受到伤害DOWN", "shield": "护盾",
-    "max_hp_up": "最大HP UP",
-    "atk_down": "攻击力DOWN", "def_down": "防御力DOWN",
-    "spd_down": "速度DOWN", "crit_rate_down": "暴击率DOWN",
-    "dmg_dealt_down": "造成伤害DOWN", "dmg_taken_up": "受到伤害UP",
-    "add_status": "状态异常", "add_ap": "AP回复",
-    "remove_ap": "AP减少", "add_ep": "EP回复",
-    "heal_efficacy_up": "治疗量UP", "heal_efficacy_down": "治疗量DOWN",
-    "skill_power_up": "技能威力UP",
-    "ep_gain_up": "EP获得UP", "ep_gain_down": "EP获得DOWN",
-    "add_max_ap": "最大AP UP",
-    "guard": "防御(Guard)", "dmg_invulnerable": "伤害无效",
-    "perfect_evasion": "完全回避",
+    "damage": "Damage", "hp_ratio_damage": "HP% Damage",
+    "heal": "Heal", "heal_over_time": "HoT (Regen)",
+    "atk_up": "ATK UP", "def_up": "DEF UP",
+    "spd_up": "SPD UP", "crit_rate_up": "Crit Rate UP",
+    "crit_dmg_up": "Crit DMG UP", "dmg_dealt_up": "DMG Dealt UP",
+    "dmg_taken_down": "DMG Taken DOWN", "shield": "Shield",
+    "max_hp_up": "Max HP UP",
+    "atk_down": "ATK DOWN", "def_down": "DEF DOWN",
+    "spd_down": "SPD DOWN", "crit_rate_down": "Crit Rate DOWN",
+    "dmg_dealt_down": "DMG Dealt DOWN", "dmg_taken_up": "DMG Taken UP",
+    "add_status": "Status Ailment", "add_ap": "AP Restore",
+    "remove_ap": "AP Reduce", "add_ep": "EP Restore",
+    "heal_efficacy_up": "Heal Efficacy UP", "heal_efficacy_down": "Heal Efficacy DOWN",
+    "skill_power_up": "Skill Power UP",
+    "ep_gain_up": "EP Gain UP", "ep_gain_down": "EP Gain DOWN",
+    "add_max_ap": "Max AP UP",
+    "guard": "Guard", "dmg_invulnerable": "Invulnerable",
+    "perfect_evasion": "Perfect Evasion",
 }
 
 EFFECT_DISPLAY_REVERSE = {v: k for k, v in EFFECT_TYPE_DISPLAY.items()}
 
-# 状态异常类型（须与 skill_service._MASTERDATA_STATUS_MAP 的键一致）
+# Status ailment types
 STATUS_TYPE_DISPLAY = {
-    "stun": "眩晕", "poison": "毒", "burn": "炎上",
-    "freeze": "冻结", "mark": "标记",
-    "confusion": "混乱", "genwaku": "幻惑", "darkness": "暗闇",
+    "stun": "Stun", "poison": "Poison", "burn": "Burn",
+    "freeze": "Freeze", "mark": "Mark",
+    "confusion": "Confusion", "genwaku": "Charm/Daze", "darkness": "Blind",
 }
 STATUS_DISPLAY_REVERSE = {v: k for k, v in STATUS_TYPE_DISPLAY.items()}
 
-# 持续时间类型
-DURATION_TYPE_DISPLAY = {"turn": "回合", "action": "行动"}
+# Duration unit types
+DURATION_TYPE_DISPLAY = {"turn": "Turn", "action": "Action"}
 DURATION_DISPLAY_REVERSE = {v: k for k, v in DURATION_TYPE_DISPLAY.items()}
 
 # 效果需要哪些字段

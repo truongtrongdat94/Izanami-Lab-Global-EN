@@ -71,8 +71,8 @@ def capture_johren_user_data(
     page_target, net_targets = find_johren_targets(port)
     if not net_targets:
         raise RuntimeError(
-            f"Không tìm thấy tab game Johren trên cổng CDP {port}.\n"
-            "Hãy mở game bằng Open-Johren-Chrome.cmd trước."
+            f"Johren game tab not found on CDP port {port}.\n"
+            "Launch Chrome with Open-Johren-Chrome.cmd first."
         )
 
     result_box: dict = {}
@@ -114,7 +114,7 @@ def capture_johren_user_data(
                         rid = params.get("requestId")
                         if rid:
                             pending_reqs[rid] = url
-                            _log(f"Phát hiện /api/data/user trên {label}, đang chờ tải xong...")
+                            _log(f"Detected /api/data/user on {label}, waiting for response body...")
                 elif method == "Network.loadingFinished":
                     rid = (msg.get("params") or {}).get("requestId")
                     if rid and rid in pending_reqs:
@@ -144,7 +144,7 @@ def capture_johren_user_data(
                                     captured_at=time.strftime("%Y-%m-%dT%H:%M:%S"),
                                 )
                                 done_ev.set()
-                                _log(f"Đã bắt thành công /api/data/user ({len(data):,} bytes)!")
+                                _log(f"Captured /api/data/user successfully ({len(data):,} bytes)!")
                                 break
         finally:
             try:
@@ -166,16 +166,16 @@ def capture_johren_user_data(
 
     _attach_new_targets()
     if auto_reload and page_target:
-        _log("Đang tải lại (F5) tab game Johren để lấy dữ liệu tài khoản mới nhất...")
+        _log("Reloading (F5) Johren game tab to fetch latest account data...")
         _reload_page_target(page_target)
     else:
-        _log("Đang lắng nghe /api/data/user... Hãy bấm F5 (tải lại) tab game Johren và bấm vào màn hình chính.")
+        _log("Listening for /api/data/user... Press F5 in the Johren tab and enter the Home screen.")
 
     deadline = time.monotonic() + timeout_s
     last_scan = 0.0
     while not done_ev.is_set() and time.monotonic() < deadline:
         if stop_event and stop_event.is_set():
-            raise RuntimeError("Người dùng đã hủy đồng bộ.")
+            raise RuntimeError("Sync cancelled by user.")
         now = time.monotonic()
         if now - last_scan >= 1.5:
             last_scan = now
@@ -184,7 +184,7 @@ def capture_johren_user_data(
 
     if "res" not in result_box:
         raise TimeoutError(
-            f"Hết thời gian chờ ({int(timeout_s)}s) mà chưa thấy /api/data/user.\n"
-            "Hãy bấm F5 tab game Johren và chạm vào màn hình Title để game tải dữ liệu."
+            f"Timed out after {int(timeout_s)}s waiting for /api/data/user.\n"
+            "Press F5 in the Johren tab and click the Title screen to load account data."
         )
     return result_box["res"]

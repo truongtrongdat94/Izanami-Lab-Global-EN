@@ -114,8 +114,8 @@ def _scan_session_headers(pid: int) -> List[Dict[str, str]]:
     h = k32.OpenProcess(PROCESS_VM_READ | PROCESS_QUERY_INFORMATION, False, pid)
     if not h:
         raise RuntimeError(
-            f"Không thể đọc tiến trình game (PID={pid}, mã lỗi={ctypes.get_last_error()}). "
-            "Hãy thử mở game bình thường (không chạy bằng quyền Admin khác user)."
+            f"Could not read game process (PID={pid}, error={ctypes.get_last_error()}). "
+            "Make sure the game is running under the same user (not elevated as a different Admin)."
         )
 
     blocks: List[Dict[str, str]] = []
@@ -185,22 +185,22 @@ def capture_erolabs_user_data(
         if on_status:
             on_status(msg)
 
-    _log("Đang tìm game Erolabs PC đang chạy (muv_luv_girlsgardenx_cl.exe)...")
+    _log("Searching for running Erolabs PC game (muv_luv_girlsgardenx_cl.exe)...")
     pids = find_erolabs_pids()
     if not pids:
         raise RuntimeError(
-            "Không tìm thấy game Erolabs PC đang chạy (muv_luv_girlsgardenx_cl.exe).\n"
-            "Hãy mở game Erolabs và vào tới màn hình chính (Home) trước rồi bấm Đồng bộ."
+            "Running Erolabs PC game not found (muv_luv_girlsgardenx_cl.exe).\n"
+            "Launch Erolabs PC and enter the Home screen first, then click Sync."
         )
 
     last_err: Optional[Exception] = None
     for pid in pids:
-        _log(f"Đã thấy game (PID={pid}), đang đọc phiên đăng nhập (chỉ-đọc, không sửa file game)...")
+        _log(f"Found game process (PID={pid}), reading active session (read-only, no game files modified)...")
         blocks = _scan_session_headers(pid)
         if not blocks:
             last_err = RuntimeError(
-                "Chưa thấy phiên đăng nhập trong bộ nhớ game.\n"
-                "Hãy đảm bảo bạn đã đăng nhập vào tới màn hình Home (hoặc bấm mở 1 mục bất kỳ trong game) rồi thử lại."
+                "No active login session found in game memory yet.\n"
+                "Make sure you are logged into the Home screen (or click any menu in-game) and try again."
             )
             continue
 
@@ -218,7 +218,7 @@ def capture_erolabs_user_data(
                 if k.lower() not in ("host", "content-length", "connection", "accept-encoding", "keep-alive", "te", "x-request-id")
             }
             hdrs["X-Request-Id"] = str(uuid.uuid4())
-            _log(f"Đang tải dữ liệu tài khoản từ {host}/api/data/user...")
+            _log(f"Fetching account data from {host}/api/data/user...")
             try:
                 req = urllib.request.Request(url, headers=hdrs, method="GET")
                 with urllib.request.urlopen(req, timeout=timeout_s) as resp:
@@ -230,8 +230,8 @@ def capture_erolabs_user_data(
                         captured_at=datetime.now(timezone.utc).isoformat(),
                     )
             except urllib.error.HTTPError as e:
-                last_err = RuntimeError(f"Server Erolabs trả về HTTP {e.code} (hãy thử bấm 1 nút trong game để làm mới phiên).")
+                last_err = RuntimeError(f"Erolabs server returned HTTP {e.code} (click any menu in-game to refresh session and retry).")
             except Exception as e:
                 last_err = e
 
-    raise last_err or RuntimeError("Không thể lấy dữ liệu từ game Erolabs PC.")
+    raise last_err or RuntimeError("Failed to fetch account data from Erolabs PC.")

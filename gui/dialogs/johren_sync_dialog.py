@@ -21,7 +21,7 @@ class JohrenSyncDialog(tk.Toplevel):
     def __init__(self, parent, app, auto_erolabs: bool = False) -> None:
         super().__init__(parent)
         self.app = app
-        self.title("Đồng bộ dữ liệu game (Johren / Erolabs PC)")
+        self.title("Sync Game Account (Johren / Erolabs PC)")
         self.geometry("560x410")
         self.resizable(False, False)
         self.transient(parent)
@@ -44,29 +44,27 @@ class JohrenSyncDialog(tk.Toplevel):
         info = ttk.Label(
             self,
             text=(
-                "Tự động đọc toàn bộ thông tin tài khoản (nhân vật, cấp, độ hiếm, skill,\n"
-                "trang bị, học viện, module) trực tiếp từ cửa sổ Chrome đang mở game.\n"
-                "Bạn chỉ cần mở sẵn game trên Chrome rồi bấm nút bên dưới."
+                "Automatically reads your account data (characters, levels, rarity, skills,\n"
+                "equipment, school branches, modules, Memories) from your running game.\n"
+                "Open Johren in Chrome or launch Erolabs PC to the Home screen, then click below."
             ),
             justify="left",
         )
         info.pack(fill=tk.X, padx=14, pady=(12, 8))
 
-        # Tùy chọn đơn giản nhất
         opt_row = ttk.Frame(self)
         opt_row.pack(fill=tk.X, padx=14, pady=(0, 8))
         ttk.Checkbutton(
             opt_row,
-            text="Tự tải lại trang game để lấy dữ liệu mới nhất (nên để tích sẵn)",
+            text="Auto-reload Johren tab to fetch latest data (recommended)",
             variable=self._auto_reload_var,
         ).pack(anchor="w")
 
-        # Nút hành động chính
         btns = ttk.Frame(self)
         btns.pack(fill=tk.X, padx=14, pady=(2, 6))
         self._btn_sync = ttk.Button(
             btns,
-            text="▶ Đồng bộ Johren (Chrome)",
+            text="▶ Sync Johren (Chrome)",
             style="Accent.TButton",
             command=self._start_cdp_sync,
         )
@@ -74,7 +72,7 @@ class JohrenSyncDialog(tk.Toplevel):
 
         self._btn_erolabs = ttk.Button(
             btns,
-            text="▶ Đồng bộ Erolabs PC",
+            text="▶ Sync Erolabs PC",
             style="Accent.TButton",
             command=self._start_erolabs_sync,
         )
@@ -82,49 +80,47 @@ class JohrenSyncDialog(tk.Toplevel):
 
         self._btn_adv = ttk.Button(
             btns,
-            text="Nâng cao ▾",
+            text="Advanced ▾",
             command=self._toggle_advanced,
         )
         self._btn_adv.pack(side=tk.LEFT)
 
-        self._btn_cancel = ttk.Button(btns, text="Đóng", command=self._on_close)
+        self._btn_cancel = ttk.Button(btns, text="Close", command=self._on_close)
         self._btn_cancel.pack(side=tk.RIGHT)
 
-        # Khung tùy chọn nâng cao (mặc định ẩn cho gọn)
-        self._adv_frame = ttk.LabelFrame(self, text="Tùy chọn nâng cao (thường không cần chỉnh)")
+        self._adv_frame = ttk.LabelFrame(self, text="Advanced Options (usually no need to change)")
         adv_r1 = ttk.Frame(self._adv_frame)
         adv_r1.pack(fill=tk.X, padx=8, pady=(4, 2))
-        ttk.Label(adv_r1, text="Cổng kết nối Chrome:").pack(side=tk.LEFT)
+        ttk.Label(adv_r1, text="Chrome CDP Port:").pack(side=tk.LEFT)
         ttk.Entry(adv_r1, textvariable=self._port_var, width=8).pack(side=tk.LEFT, padx=(6, 12))
-        self._btn_file = ttk.Button(adv_r1, text="Nhập từ file lưu sẵn...", command=self._import_from_file)
+        self._btn_file = ttk.Button(adv_r1, text="Import from file...", command=self._import_from_file)
         self._btn_file.pack(side=tk.RIGHT)
 
         adv_r2 = ttk.Frame(self._adv_frame)
         adv_r2.pack(fill=tk.X, padx=8, pady=(2, 6))
         ttk.Checkbutton(
             adv_r2,
-            text="Cập nhật lại cả những nhân vật bạn từng tự sửa tay trước đó",
+            text="Overwrite manually edited / locked characters",
             variable=self._overwrite_locked_var,
         ).pack(anchor="w")
 
-        # Nhật ký tiến trình
-        log_frame = ttk.LabelFrame(self, text="Tiến trình")
+        log_frame = ttk.LabelFrame(self, text="Progress Log")
         log_frame.pack(fill=tk.BOTH, expand=True, padx=14, pady=(6, 12))
         self._log_text = tk.Text(log_frame, height=10, wrap="word", state="disabled", font=("Segoe UI", 9))
         self._log_text.pack(fill=tk.BOTH, expand=True, padx=6, pady=6)
 
-        self._append_log("Sẵn sàng. Hãy mở game Johren trên Chrome rồi bấm '▶ Lấy dữ liệu ngay'.")
+        self._append_log("Ready. Open Johren in Chrome or Erolabs PC, then click a Sync button above.")
 
     def _toggle_advanced(self) -> None:
         self._adv_open = not self._adv_open
         if self._adv_open:
-            self._btn_adv.configure(text="Tùy chọn nâng cao ▴")
+            self._btn_adv.configure(text="Advanced ▴")
             self._adv_frame.pack(fill=tk.X, padx=14, pady=(2, 4), before=self._log_text.master)
-            self.geometry("540x480")
+            self.geometry("560x480")
         else:
-            self._btn_adv.configure(text="Tùy chọn nâng cao ▾")
+            self._btn_adv.configure(text="Advanced ▾")
             self._adv_frame.pack_forget()
-            self.geometry("540x400")
+            self.geometry("560x410")
 
     def _append_log(self, text: str) -> None:
         def _do() -> None:
@@ -202,15 +198,14 @@ class JohrenSyncDialog(tk.Toplevel):
         acc = payload.account or {}
         sl = payload.school_levels or {}
         self._append_log(
-            f"✓ ĐÃ LẤY DỮ LIỆU THÀNH CÔNG!\n"
-            f"• Tài khoản: {acc.get('name', '?')} (Rank {acc.get('player_rank', '?')})\n"
-            f"• Học viện: {'Đã cập nhật (' + str(len(sl)) + ' nhánh)' if sl else 'Chưa mở'}\n"
-            f"• Nhân vật: {len(payload.characters)} nhân vật (đủ cấp, sao, skill, module, trang bị)\n"
-            f"• Thẻ Memory đang có: {len(owned_mem_ids)} thẻ"
+            f"✓ SYNC COMPLETED SUCCESSFULLY!\n"
+            f"• Account: {acc.get('name', '?')} (Rank {acc.get('player_rank', '?')})\n"
+            f"• School Branches: {'Updated (' + str(len(sl)) + ' branches)' if sl else 'Not unlocked'}\n"
+            f"• Characters: {len(payload.characters)} characters (levels, rarity, skills, modules, gear)\n"
+            f"• Owned Memories: {len(owned_mem_ids)} cards"
         )
 
         def _prompt_reload() -> None:
-            # Nạp lại char_config vừa ghi vào RAM ngay lập tức để không bao giờ bị ghi đè mất khi đóng app
             try:
                 self.app._load_char_config()
                 if hasattr(self.app, "global_tab"):
@@ -223,10 +218,10 @@ class JohrenSyncDialog(tk.Toplevel):
             if not self.winfo_exists():
                 return
             if messagebox.askyesno(
-                "Đã lấy dữ liệu xong",
-                f"Đã cập nhật {len(payload.characters)} nhân vật (Rank {acc.get('player_rank', '?')}, "
-                f"{len(owned_mem_ids)} thẻ Memory).\n\n"
-                f"Khởi động lại ứng dụng ngay để hiển thị toàn bộ dữ liệu mới?",
+                "Sync Complete",
+                f"Updated {len(payload.characters)} characters (Rank {acc.get('player_rank', '?')}, "
+                f"{len(owned_mem_ids)} Memories).\n\n"
+                f"Restart the app now to refresh all tabs with the latest data?",
                 parent=self,
             ):
                 self.destroy()
@@ -238,7 +233,7 @@ class JohrenSyncDialog(tk.Toplevel):
         try:
             port = int(self._port_var.get().strip())
         except ValueError:
-            messagebox.showerror("Sai cổng", "Cổng kết nối phải là số (mặc định 19222).", parent=self)
+            messagebox.showerror("Invalid Port", "Chrome CDP port must be a number (default 19222).", parent=self)
             return
 
         self._stop_event.clear()
@@ -247,7 +242,7 @@ class JohrenSyncDialog(tk.Toplevel):
 
         def _run() -> None:
             try:
-                self._append_log("Đang kết nối tới cửa sổ Chrome đang mở game...")
+                self._append_log("Connecting to Johren Chrome window...")
                 cap = johren_cdp.capture_johren_user_data(
                     port=port,
                     timeout_s=90.0,
@@ -255,7 +250,7 @@ class JohrenSyncDialog(tk.Toplevel):
                     stop_event=self._stop_event,
                     on_status=self._append_log,
                 )
-                self._append_log("Đã bắt được dữ liệu tài khoản, đang đọc và lưu...")
+                self._append_log("Captured account data, parsing and saving...")
                 rows = wire.extract_rows(cap.raw_bytes)
                 sha = hashlib.sha256(cap.raw_bytes).hexdigest()
                 self._apply_rows_to_current_account(
@@ -266,7 +261,7 @@ class JohrenSyncDialog(tk.Toplevel):
                     captured_at=cap.captured_at,
                 )
             except Exception as exc:
-                self._append_log(f"[LỖI] {exc}")
+                self._append_log(f"[ERROR] {exc}")
             finally:
                 self._set_busy(False)
 
@@ -280,7 +275,7 @@ class JohrenSyncDialog(tk.Toplevel):
         def _run() -> None:
             try:
                 cap = erolabs_mem.capture_erolabs_user_data(on_status=self._append_log)
-                self._append_log("Đã lấy được dữ liệu Erolabs PC, đang phân tích và lưu...")
+                self._append_log("Fetched Erolabs PC data, parsing and saving...")
                 rows = wire.extract_rows(cap.raw_bytes)
                 sha = hashlib.sha256(cap.raw_bytes).hexdigest()
                 self._apply_rows_to_current_account(
@@ -291,7 +286,7 @@ class JohrenSyncDialog(tk.Toplevel):
                     captured_at=cap.captured_at,
                 )
             except Exception as exc:
-                self._append_log(f"[LỖI] {exc}")
+                self._append_log(f"[ERROR] {exc}")
             finally:
                 self._set_busy(False)
 
@@ -301,8 +296,8 @@ class JohrenSyncDialog(tk.Toplevel):
     def _import_from_file(self) -> None:
         fpath = filedialog.askopenfilename(
             parent=self,
-            title="Chọn file dữ liệu đã lưu (.bin hoặc .har)",
-            filetypes=[("File dữ liệu", "*.bin *.har *.json"), ("Tất cả file", "*.*")],
+            title="Select saved game data file (.bin or .har)",
+            filetypes=[("Game Data Files", "*.bin *.har *.json"), ("All Files", "*.*")],
         )
         if not fpath:
             return
@@ -311,7 +306,7 @@ class JohrenSyncDialog(tk.Toplevel):
         def _run() -> None:
             try:
                 p = Path(fpath)
-                self._append_log(f"Đang đọc file: {p.name}...")
+                self._append_log(f"Reading file: {p.name}...")
                 if p.suffix.lower() == ".bin":
                     raw = p.read_bytes()
                     rows = wire.extract_rows(raw)
@@ -327,7 +322,7 @@ class JohrenSyncDialog(tk.Toplevel):
                         loaded.captured_at or "",
                     )
             except Exception as exc:
-                self._append_log(f"[LỖI] {exc}")
+                self._append_log(f"[ERROR] {exc}")
             finally:
                 self._set_busy(False)
 

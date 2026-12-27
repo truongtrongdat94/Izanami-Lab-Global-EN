@@ -532,7 +532,7 @@ class CustomDummyTab(ttk.Frame):
         for cat, types in EFFECT_CATEGORIES.items():
             for t in types:
                 effect_options.append(f"[{cat}] {EFFECT_TYPE_DISPLAY[t]}")
-        ef_data["effect_type_display"] = tk.StringVar(value=f"[伤害] {EFFECT_TYPE_DISPLAY['damage']}")
+        ef_data["effect_type_display"] = tk.StringVar(value=effect_options[0])
         cb_type = ttk.Combobox(row1, textvariable=ef_data["effect_type_display"],
                                 values=effect_options, state="readonly", width=16)
         cb_type.pack(side=tk.LEFT, padx=(2, 4))
@@ -923,8 +923,8 @@ class CustomDummyTab(ttk.Frame):
             self._add_effect_row(row)
             ef_data = row["effects"][-1]
             # 设置效果类型
-            display_name = EFFECT_TYPE_DISPLAY.get(efg.effect_type, "伤害")
-            cat_name = next((cat for cat, types in EFFECT_CATEGORIES.items() if efg.effect_type in types), "伤害")
+            display_name = EFFECT_TYPE_DISPLAY.get(efg.effect_type, EFFECT_TYPE_DISPLAY["damage"])
+            cat_name = next((cat for cat, types in EFFECT_CATEGORIES.items() if efg.effect_type in types), next(iter(EFFECT_CATEGORIES)))
             ef_data["effect_type_display"].set(f"[{cat_name}] {display_name}")
             ef_data["value"].set(efg.value)
             ef_data["hit_count"].set(efg.hit_count)

@@ -794,10 +794,323 @@ SUBSTR_MAP: List[Tuple[str, str]] = [
     ("Cập nhật lại cả những nhân vật bạn từng tự sửa tay trước đó", "Also overwrite characters previously edited manually"),
     ("Tiến trình", "Progress"),
     ("Đóng", "Close"),
+    # ── Smart Search / Brute Force progress & detail logs (VI -> EN) ──
+    ("Bước 1/4: Sàng lọc đội khởi đầu...", "Step 1/4: Screening starter teams..."),
+    ("Bước 1/4: Sàng lọc ", "Step 1/4: Screening "),
+    ("Bước 2/4 (Vòng ", "Step 2/4 (Round "),
+    ("): Tối ưu NV + Memory...", "): Optimizing Characters + Memories..."),
+    ("): Thử thay NV + tự khớp Memory (", "): Swapping chars + matching Memories ("),
+    ("): Tinh chỉnh 6 thẻ Memory (", "): Fine-tuning 6 Memories ("),
+    ("): Tinh chỉnh Memory...", "): Fine-tuning Memories..."),
+    ("Bước 2B: Đang thử cặp Combo 2 NV...", "Step 2B: Testing 2-char combos..."),
+    ("Bước 2B: Thử cặp Combo 2 nhân vật (", "Step 2B: Testing 2-char combos ("),
+    ("Bước 3/4: Đang vét 720 vị trí...", "Step 3/4: Searching 720 positions..."),
+    ("Bước 3/4: Chốt vị trí tối ưu...", "Step 3/4: Finalizing best positions..."),
+    ("Bước 3/4: Vét sạch ", "Step 3/4: Exhaustive "),
+    ("Bước 3/4: Kiểm chứng Top ", "Step 3/4: Verifying Top "),
+    ("Bước 3B: Chốt Memory theo vị trí mới...", "Step 3B: Re-tuning Memories for new positions..."),
+    ("Bước 3C: Tối ưu Link Level (Lv.1 / Lv.", "Step 3C: Optimizing Link Level (Lv.1 / Lv."),
+    ("Bước 3C: Thử Lv.1 vs Link Lv.", "Step 3C: Testing Lv.1 vs Link Lv."),
+    ("Bước 4/4: Kiểm chứng ", "Step 4/4: Verifying "),
+    ("Bước 5A: Thử cả 6 thứ tự ra sân của 3 đội...", "Step 5A: Testing all 6 team orders..."),
+    ("Bước 5A: Thử 6 thứ tự ra sân...", "Step 5A: Testing 6 team orders..."),
+    ("Bước 5B (Lượt ", "Step 5B (Pass "),
+    ("): Đổi chéo nhân vật giữa 3 đội (", "): Cross-swapping chars across 3 teams ("),
+    ("): Đổi chéo Đội 1↔2↔3...", "): Cross-swapping Teams 1<->2<->3..."),
+    ("Bước 5C: Tối ưu ngược Đội ", "Step 5C: Reverse-optimizing Team "),
+    ("Bước 5D: Chốt tổng 3 đội (", "Step 5D: Finalizing 3-team total ("),
+    ("Bước 5D: Kiểm chứng cuối ", "Step 5D: Final verification "),
+    ("[Tinh chỉnh 3 đội]", "[3-Team Refine]"),
+    ("Kiểm chứng dừng sớm (", "Early-stop check ("),
+    ("Đạt ≥", "Reached >="),
+    ("% thắng! Kiểm chứng nhanh ", "% win rate! Quick check "),
+    ("vị trí 6 ô (vòng 1 nhanh)...", "6-slot positions (fast pass)..."),
+    ("vị trí tốt nhất (", "best positions ("),
+    ("theo tổng 3 đội (", "by 3-team total ("),
+    ("trận cho tổng cả 3 đội...", "runs for all 3 teams..."),
+    ("trận để dừng sớm...", "runs for early-stop..."),
+    ("trận cho Top ", "runs for Top "),
+    ("trận/đội...", "runs/team..."),
+    ("Tốt nhất:", "Best:"),
+    ("Thắng ", "Win "),
+    ("(Diệt ", "(HP Cleared "),
+    ("Đã thử:", "Tested:"),
+    ("Đã thử ", "Tested "),
+    ("|  Tổng đánh giá:", "|  Total evals:"),
+    ("|  Còn lại ~", "|  ETA ~"),
+    ("Đang khởi tạo ", "Starting "),
+    ("luồng CPU cho ", "CPU threads for "),
+    ("tổ hợp...", "combos..."),
+    ("tổ hợp (", "combos ("),
+    ("Tổ hợp NV:", "Char combos:"),
+    ("Tổng số tổ hợp cần thử:", "Total combos to test:"),
+    ("Chưa chọn Boss / Màn", "No Boss / Stage Selected"),
+    ("Vui lòng chọn Boss / Màn / Tầng Tháp hợp lệ.", "Please select a valid Boss / Stage / Tower Floor."),
+    ("Chưa đủ nhân vật", "Not Enough Characters"),
+    ("Chưa đủ thẻ Memory", "Not Enough Memories"),
+    ("Chưa chọn kết quả", "No Result Selected"),
+    ("Hãy chọn 1 dòng trong bảng xếp hạng.", "Please select a row from the ranking table."),
+    ("Không có kết quả.", "No results."),
+    ("Không có kết quả", "No results"),
+    ("Lỗi vét cạn", "Optimization Error"),
+    ("Số tổ hợp rất lớn", "Large Search Space"),
+    ("Cần chọn ít nhất ", "Select at least "),
+    ("nhân vật (và số cố định ≤ ", "characters (locked <= "),
+    ("nhân vật.", "characters."),
+    ("Hãy chọn thẻ Memory ở tab 'Thẻ Memory ứng viên' (số cố định ≤ ", "Select Memories in 'Candidate Memories' tab (locked <= "),
+    ("(Không dùng)", "(None)"),
+    ("(mặc định)", "(default)"),
+    ("(đang Lv.", "(currently Lv."),
+    ("3 đội Co-op", "3-Team Co-op"),
+    ("1 đội", "1 Team"),
+    ("địch)", "enemies)"),
+    ("tầng)", "floors)"),
+    ("%  |  Điểm:", "%  |  Score:"),
+    ("% HP địch).", "% enemy HP)."),
+    ("Lỗi:", "Error:"),
+    # ── Battle Reports, Tower, Circle, Co-op, Team, Step Crit, RDPS, Optimizer Reports (CN -> EN) ──
+    ("对抗压制战结果", "Circle Battle Results"),
+    ("对抗压制战", "Circle Battle"),
+    ("战术演习配置", "Tactical Preset"),
+    ("模拟统计", "Simulation Stats"),
+    ("单次模拟", "Single Simulation"),
+    ("叙事日志导出完成", "Battle Log Export Complete"),
+    ("叙事日志:", "Battle Log:"),
+    ("日志文件:", "Log File:"),
+    ("日志已导出:", "Log Exported:"),
+    ("正在进行战术演习...", "Running Tactical Exercise..."),
+    ("正在单次战术演习并生成日志...", "Running single Tactical Exercise + log..."),
+    ("正在进行对抗压制战", "Running Circle Battle"),
+    ("正在单次战斗并生成日志", "Running single battle + log"),
+    ("正在批量模拟", "Running batch simulation"),
+    ("正在单次模拟并生成日志...", "Running single simulation + log..."),
+    ("正在单次模拟", "Running single simulation"),
+    ("正在模拟...", "Simulating..."),
+    ("正在模拟", "Simulating"),
+    ("正在导出", "Exporting"),
+    ("没有产生有效战斗结果。", "No valid battle results produced."),
+    ("没有可导出的", "No exportable "),
+    ("编队不完整", "Incomplete Formation"),
+    ("请至少为己方和敌方各选择1个角色", "Please select at least 1 ally and 1 enemy character."),
+    ("请至少为己方选择1个角色，并选择敌方单位", "Please select at least 1 ally character and an enemy boss."),
+    ("请至少为己方选择1个角色", "Please select at least 1 ally character."),
+    ("请输入预设名称", "Please enter a preset name."),
+    ("请先选择一个预设", "Please select a preset first."),
+    ("请先执行一次批量模拟", "Please run a batch simulation first."),
+    ("请先在下拉框中选择一场战斗", "Please select a battle from the dropdown first."),
+    ("名称为空", "Empty Name"),
+    ("未选择", "Not Selected"),
+    ("已保存", "saved"),
+    ("保存失败", "Save Failed"),
+    ("加载失败", "Load Failed"),
+    ("删除失败", "Delete Failed"),
+    ("确定删除", "Confirm delete"),
+    ("完成!", "Done!"),
+    ("单场完成", "Single Run Done"),
+    ("错误!", "Error!"),
+    ("演习出错:", "Exercise Error:"),
+    ("战斗出错:", "Battle Error:"),
+    ("日志出错:", "Log Error:"),
+    ("【结算数据】", "[Battle Summary]"),
+    ("【未击杀目标统计】", "[Surviving Enemies]"),
+    ("【特殊值日志导出（我方伤害标准）】", "[Notable Battle Log Exports (by Ally DMG)]"),
+    ("【我方合计】", "[Ally Totals]"),
+    ("【敌方合计】", "[Enemy Totals]"),
+    ("我方合计:", "Ally Totals:"),
+    ("敌方合计:", "Enemy Totals:"),
+    ("我方伤害:", "Ally DMG:"),
+    ("造成伤害:", "Damage Dealt:"),
+    ("受到伤害:", "Damage Taken:"),
+    ("提供回复:", "Healing Done:"),
+    ("敌方受到回复（场均）:", "Enemy Healing (Avg):"),
+    ("计入回复后的场均净伤:", "Avg Net DMG (after heal):"),
+    ("关卡通过率:", "Stage Clear Rate:"),
+    ("失败场次数:", "Failed Runs:"),
+    ("平均每次失败模拟敌方受到的净伤害量:", "Avg Enemy Net DMG on Failed Runs:"),
+    ("（净伤害 = 造成的伤害 − 敌方自身回复，含威胁度 BOSS継続回復）", "(Net DMG = Damage Dealt - Enemy Self-Heal, incl. Boss Regen)"),
+    ("得分区间分布 (每", "Score Bucket Distribution (step "),
+    ("得分区间分布", "Score Bucket Distribution"),
+    ("一档, 共", " per bucket, total "),
+    ("场平均值)】", "runs Avg)]"),
+    ("平均值)】", "Avg)]"),
+    ("】", "]"),
+    ("得分明细:", "Score Breakdown:"),
+    ("总得分:", "Total Score:"),
+    ("得分:", "Score:"),
+    ("总回合数:", "Total Turns:"),
+    ("回合数:", "Turns:"),
+    ("清除阶段数:", "Stages Cleared:"),
+    ("Roll5期望", "Expected Roll5"),
+    ("Q1分数:", "Q1 Score:"),
+    ("Q3分数:", "Q3 Score:"),
+    ("Q1伤害:", "Q1 DMG:"),
+    ("Q3伤害:", "Q3 DMG:"),
+    ("最高伤害:", "Max DMG:"),
+    ("最低伤害:", "Min DMG:"),
+    ("最高伤害", "Max DMG"),
+    ("最低伤害", "Min DMG"),
+    ("最大伤害", "Max DMG"),
+    ("最高分", "Max Score"),
+    ("最低分", "Min Score"),
+    ("最高:", "Max:"),
+    ("最低:", "Min:"),
+    ("通过:", "Clears:"),
+    ("胜利:", "Wins:"),
+    ("超时(判负)", "Timeout (Loss)"),
+    ("结果:", "Result:"),
+    ("场次:", "Runs:"),
+    ("目录:", "Folder:"),
+    ("已导出", "Exported"),
+    ("个文件）", " files)"),
+    ("无数据", "No Data"),
+    ("数据不存在", "Data Not Found"),
+    ("阶段错误", "Stage Error"),
+    ("输入错误", "Input Error"),
+    ("赛季和阶段必须是整数", "Season and Stage must be integers."),
+    ("RDPS追踪日志:", "RDPS Trace Log:"),
+    ("行（可点击\"导出RDPS日志\"按钮导出）", " lines (click 'Export RDPS Log' to save)"),
+    ("当前无 RDPS 追踪日志。请先运行单次模拟（需启用RDPS统计）。", "No RDPS trace log available. Run a single simulation with RDPS enabled first."),
+    ("RDPS 追踪日志已导出：", "RDPS trace log exported: "),
+    ("PASS: 所有 track 守恒性检查通过", "PASS: All RDPS tracks passed conservation check"),
+    ("个 track 违反守恒性！", " tracks violated conservation!"),
+    ("个 track 违反守恒性", " tracks violated conservation"),
+    ("守恒性验证结果", "Conservation Check Result"),
+    ("守恒性验证通过。", "Conservation check passed."),
+    ("RDPS乘区细分", "RDPS Multiplier Breakdown"),
+    ("角色RDPS", "Character RDPS"),
+    ("直接伤害", "Direct DMG"),
+    ("ATK增益", "ATK Buff"),
+    ("DEF减益", "DEF Debuff"),
+    ("给予伤害", "DMG Dealt"),
+    ("受击伤害", "DMG Taken"),
+    ("附魔贡献", "Enchant Contrib"),
+    ("减益贡献", "Debuff Contrib"),
+    ("穿透", "Penetration"),
+    ("暴击", "Crit"),
+    ("目标选择概率", "Target Selection Rate"),
+    ("目标选择", "Target Selection"),
+    ("未使用EX。", "did not use EX."),
+    ("场未使用AS2)", " runs without AS2)"),
+    ("场未使用EX)", " runs without EX)"),
+    # Upstream Auto Optimize report & mixin
+    ("【智能优化 · ", "[Auto Optimize - "),
+    ("═══ 候选排行（前 ", "=== Top Candidates (Top "),
+    ("候选排行（前 ", "Top Candidates (Top "),
+    ("（前 ", " (Top "),
+    ("/ 共 ", "/ Total "),
+    ("【当前阵容】", "[Current Team]"),
+    ("提示：点击「应用最优站位」可写回当前页面。", "Tip: Click 'Apply Best Formation' to write back to this tab."),
+    ("没有候选进入复评名单；可提高预算或缩小卡池。", "No candidates passed screening; increase budget or narrow pool."),
+    ("阵容见下方缩略图", "See formation preview below"),
+    ("结果：", "Result: "),
+    ("阶段：", "Phase: "),
+    ("结果交付", "Completed"),
+    ("快速复评与独立决赛计划完成，剩余预算未强制使用。", "Quick review & final evaluation finished; remaining budget unused."),
+    ("回忆剪枝后入围联合基础空间已完整覆盖；", "Pruned joint search space fully covered; "),
+    ("未声明原始空间完整覆盖；", "full original space not claimed; "),
+    ("领先证据较充分（配对t近似假设下）；", "strong lead evidence (paired-t approx); "),
+    ("暂无法区分；", "statistically tied; "),
+    ("不是全局最优证明", "not a global optimality proof"),
+    ("粗筛", "Screen"),
+    ("保底", "Floor"),
+    ("当日最高", "Roll5"),
+    ("均值", "Mean"),
+    ("下降", "Drop"),
+    ("自动", "Auto"),
+    ("未知角色", "Unknown Char"),
+    ("未知回忆", "Unknown Memory"),
+    ("（未选）", "(None)"),
+    ("✔ 已应用最优站位与回忆到当前页面。", "✔ Applied best formation & Memories to this tab."),
+    ("智能优化启动中…", "Starting Auto Optimizer..."),
+    ("正在停止；会等待当前一场战斗结束后保留结果…", "Stopping; waiting for current battle to finish..."),
+    ("将优化得到的最优站位与回忆应用到当前页面。\n这会替换当前页面的编队显示（不影响角色参数）。是否继续？",
+     "Apply optimized formation & Memories to this tab?\nThis replaces the current formation slots (character params unchanged). Continue?"),
+    ("应用最优结果", "Apply Best Result"),
+    ("尚无可应用的优化结果", "No optimization result to apply yet."),
+    ("已有优化任务在运行；可先停止或等待完成。", "An optimization job is already running; stop it or wait."),
+    ("启动失败", "Start Failed"),
+    ("应用失败", "Apply Failed"),
+    ("阵容无效", "Invalid Formation"),
+    ("未选择敌方", "No Enemy Selected"),
+    ("请先选好己方阵容再优化", "Please select your team before optimizing."),
+    ("请先选择战术演习 Boss", "Please select a Tactical Exercise Boss first."),
+    ("候选卡池不足", "Candidate Pool Too Small"),
+    # Battle narrative key tags
+    ("[使用技能·", "[Skill: "),
+    ("[伤害]", "[DMG]"),
+    ("[伤害共享]", "[DMG Share]"),
+    ("[伤害转移]", "[DMG Transfer]"),
+    ("[伤害链接]", "[DMG Link]"),
+    ("[治疗]", "[Heal]"),
+    ("[护盾]", "[Shield]"),
+    ("[暴击]", "[CRIT]"),
+    ("[阵亡]", "[KO]"),
+    ("[复活]", "[Revive]"),
+    ("[冷却重置]", "[CD Reset]"),
+    ("[冰冻]", "[Freeze]"),
+    ("[冻结解除]", "[Unfreeze]"),
+    ("[免疫减益]", "[Debuff Immune]"),
+    ("[EP满]", "[EP Full]"),
+    ("[HP消耗]", "[HP Cost]"),
+    ("第1回合", "Turn 1"),
+    ("战斗开始", "Battle Start"),
+    ("战斗结束", "Battle End"),
+    ("我方", "Ally"),
+    ("敌方", "Enemy"),
+    ("物理攻击手", "Physical Attacker"),
+    ("EN攻击手", "EN Attacker"),
+    ("坦克", "Tank"),
+    ("控制", "Control"),
+    ("攻击力", "ATK"),
+    ("防御力", "DEF"),
+    ("暴击率", "Crit Rate"),
+    ("速度", "SPD"),
+    ("名称", "Name"),
+    ("定位", "Role"),
+    ("位置", "Position"),
+    ("状态", "Status"),
+    ("阵营", "Side"),
+    ("败北", "Defeat"),
+    ("胜利", "Victory"),
     # Clean up full-width punctuation left over in translated strings
     ("：", ": "),
     ("（", " ("),
     ("）", ")"),
+    ("，", ", "),
+    ("；", "; "),
+    ("。", "."),
+]
+
+_PUNCT_CLEANUP: List[Tuple[str, str]] = [
+    ("：", ": "),
+    ("（", " ("),
+    ("）", ")"),
+    ("，", ", "),
+    ("；", "; "),
+    ("。", "."),
+]
+
+# Sort SUBSTR_MAP longest-first so short terms never break longer phrases!
+_SUBSTR_SORTED: List[Tuple[str, str]] = sorted(
+    [(s, d) for (s, d) in SUBSTR_MAP if s not in {"：", "（", "）", "，", "；", "。"}],
+    key=lambda kv: len(kv[0]),
+    reverse=True,
+) + _PUNCT_CLEANUP
+
+_REGEX_MAP: List[Tuple[re.Pattern, str]] = [
+    (re.compile(r"第(\d+)场"), r"Run #\1"),
+    (re.compile(r"第(\d+)赛季"), r"Season \1"),
+    (re.compile(r"第(\d+)层"), r"Floor \1"),
+    (re.compile(r"第(\d+)回合"), r"Turn \1"),
+    (re.compile(r"阶段(\d+)"), r"Stage \1"),
+    (re.compile(r"殲滅戦Lv(\d+|\?)"), r"Annihilation Lv\1"),
+    (re.compile(r"共(\d+)次"), r"total \1"),
+    (re.compile(r"(\d+(?:,\d+)*(?:\.\d+)?)万"), r"\1x10k"),
+    (re.compile(r"(\d+(?:,\d+)*(?:\.\d+)?)亿"), r"\1x100M"),
+    (re.compile(r"(\d+)\s*场"), r"\1 runs"),
+    (re.compile(r"(\d+)\s*次"), r"\1x"),
+    (re.compile(r"(\d+)\s*套"), r"\1 sets"),
+    (re.compile(r"(\d+)\s*个"), r"\1"),
 ]
 
 _HAS_NON_ASCII_UI = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\u00c0-\u024f\u1e00-\u1eff]")
@@ -812,9 +1125,12 @@ def translate_text(text: str) -> str:
     if stripped in EXACT_MAP:
         return text.replace(stripped, EXACT_MAP[stripped], 1)
     out = text
-    for src, dst in SUBSTR_MAP:
+    for src, dst in _SUBSTR_SORTED:
         if src in out:
             out = out.replace(src, dst)
+    if _HAS_NON_ASCII_UI.search(out):
+        for pat, repl in _REGEX_MAP:
+            out = pat.sub(repl, out)
     return out
 
 
@@ -950,6 +1266,69 @@ def install_global_en_hooks() -> None:
 
     tk.Misc.configure = _en_misc_cfg  # type: ignore[assignment]
     tk.Misc.config = _en_misc_cfg  # type: ignore[assignment]
+
+    # 2c. Hook BaseWidget.__init__ so newly opened dialogs & dynamic widgets translate automatically
+    _orig_bw_init = tk.BaseWidget.__init__
+
+    def _en_bw_init(self, master, widgetName, cnf={}, kw={}, extra=()):
+        if isinstance(cnf, dict) and "text" in cnf and isinstance(cnf["text"], str) and _HAS_NON_ASCII_UI.search(cnf["text"]):
+            cnf = dict(cnf)
+            cnf["text"] = translate_text(cnf["text"])
+        if isinstance(kw, dict) and "text" in kw and isinstance(kw["text"], str) and _HAS_NON_ASCII_UI.search(kw["text"]):
+            kw = dict(kw)
+            kw["text"] = translate_text(kw["text"])
+        return _orig_bw_init(self, master, widgetName, cnf, kw, extra)
+
+    tk.BaseWidget.__init__ = _en_bw_init  # type: ignore[assignment]
+
+    # 2d. Hook ttk.Treeview.heading & ttk.Notebook.add & tk.Toplevel.title & tk.Listbox.insert
+    _orig_tv_heading = ttk.Treeview.heading
+
+    def _en_tv_heading(self, column, option=None, **kw):
+        if "text" in kw and isinstance(kw["text"], str) and _HAS_NON_ASCII_UI.search(kw["text"]):
+            kw["text"] = translate_text(kw["text"])
+        return _orig_tv_heading(self, column, option=option, **kw)
+
+    ttk.Treeview.heading = _en_tv_heading  # type: ignore[assignment]
+
+    _orig_nb_add = ttk.Notebook.add
+
+    def _en_nb_add(self, child, **kw):
+        if "text" in kw and isinstance(kw["text"], str) and _HAS_NON_ASCII_UI.search(kw["text"]):
+            kw["text"] = translate_text(kw["text"])
+        return _orig_nb_add(self, child, **kw)
+
+    ttk.Notebook.add = _en_nb_add  # type: ignore[assignment]
+
+    _orig_nb_tab = ttk.Notebook.tab
+
+    def _en_nb_tab(self, tab_id, option=None, **kw):
+        if "text" in kw and isinstance(kw["text"], str) and _HAS_NON_ASCII_UI.search(kw["text"]):
+            kw["text"] = translate_text(kw["text"])
+        return _orig_nb_tab(self, tab_id, option=option, **kw)
+
+    ttk.Notebook.tab = _en_nb_tab  # type: ignore[assignment]
+
+    _orig_wm_title = tk.Wm.wm_title
+
+    def _en_wm_title(self, string=None):
+        if isinstance(string, str) and _HAS_NON_ASCII_UI.search(string):
+            string = translate_text(string)
+        return _orig_wm_title(self, string)
+
+    tk.Wm.wm_title = _en_wm_title  # type: ignore[assignment]
+    tk.Wm.title = _en_wm_title  # type: ignore[assignment]
+
+    _orig_lb_insert = tk.Listbox.insert
+
+    def _en_lb_insert(self, index, *elements):
+        new_elems = [
+            translate_text(e) if isinstance(e, str) and _HAS_NON_ASCII_UI.search(e) else e
+            for e in elements
+        ]
+        return _orig_lb_insert(self, index, *new_elems)
+
+    tk.Listbox.insert = _en_lb_insert  # type: ignore[assignment]
 
     # 3. Hook messagebox popups
     for fn_name in ("showinfo", "showwarning", "showerror", "askyesno", "askokcancel", "askyesnocancel"):
