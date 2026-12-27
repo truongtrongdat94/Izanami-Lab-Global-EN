@@ -576,6 +576,7 @@ def _eval_candidates_parallel(
         )
         for ch in chunks
     ]
+    thr = float(cfg.early_stop_win_rate or 0.0) if (allow_early_break and cfg.mode in ("tower", "hard_story")) else 0.0
     for fut in as_completed(futures):
         if stop_check():
             for f in futures:
@@ -583,9 +584,13 @@ def _eval_candidates_parallel(
             break
         res = fut.result()
         out.extend(res)
+        best_now = max(out, key=lambda r: r["mean"]) if out else None
         if on_step:
-            best_now = max(out, key=lambda r: r["mean"]) if out else None
             on_step(len(res), best_now)
+        if thr > 0.0 and best_now is not None and best_now.get("win_rate", 0.0) >= thr:
+            for f in futures:
+                f.cancel()
+            break
     out.sort(key=lambda r: r["mean"], reverse=True)
     return out
 
