@@ -145,7 +145,7 @@ def _eval_smart_batch(task: Dict[str, Any]) -> List[Dict[str, Any]]:
     prior_cids: Set[int] = {c for p_slots, _ in prior_teams for c in p_slots if c is not None}
     prior_key = tuple((tuple(p_slots), tuple(m_ids)) for p_slots, m_ids in prior_teams)
     enemy_sig = tuple((e.get("slot"), e.get("enemy_id"), e.get("level"), e.get("hp")) for e in enemy_list)
-    prefix_cache: Dict[Any, Dict[str, Any]] = _WORKER_CTX.setdefault("prefix_cache", {})
+    prefix_cache: Dict[Any, Dict[str, Any]] = _SMART_CTX.setdefault("prefix_cache", {})
 
     results: List[Dict[str, Any]] = []
     for cand in candidates:
