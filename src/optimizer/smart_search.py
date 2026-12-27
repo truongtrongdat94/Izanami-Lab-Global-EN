@@ -326,8 +326,8 @@ def _eval_3team_batch(task: Dict[str, Any]) -> List[Dict[str, Any]]:
     base_seed: int = int(task.get("base_seed", 42))
     exhaustion_debuff: float = float(task.get("exhaustion_debuff", 0.5))
     is_endless: bool = bool(task.get("is_endless", True))
-    # Each candidate is a tuple of 3 TeamSpecs: ((slots1, mems1), (slots2, mems2), (slots3, mems3))
-    configs: List[Tuple[TeamSpec, TeamSpec, TeamSpec]] = task["configs"]
+    # Each candidate is (t1, t2, t3) or (t1, t2, t3, level_overrides_dict)
+    configs: List[Any] = task["configs"]
 
     boss_unit_id = ""
     for ed in enemy_list:
@@ -335,60 +335,84 @@ def _eval_3team_batch(task: Dict[str, Any]) -> List[Dict[str, Any]]:
             boss_unit_id = f"E_{ed['enemy_id']}_{ed['slot']}"
             break
 
+    _MISSING = object()
     out: List[Dict[str, Any]] = []
-    for cfg3 in configs:
-        mem_cards_3 = [_get_mem_cards(base_dl, m_ids) for _, m_ids in cfg3]
-        scores: List[float] = []
-        per_team_dmgs: List[List[float]] = [[], [], []]
-        for r_idx in range(runs):
-            random.seed(base_seed + r_idx * 7919)
-            dl = BattleDataView(base_dl)
-            bf = BattlefieldState()
-            teams_units = [_build_team_units(dl, panel, player, calc, sl) for sl, _ in cfg3]
-            for en_cfg in enemy_list:
-                en_unit = _create_composite_enemy_worker(dl, copy.deepcopy(en_cfg))
-                if en_unit is not None:
-                    bf.add_unit(en_unit)
-            bc = BattleConfig(max_turns=max_turns, enable_rdps=False)
-            ctrl = CompositeTacticController(
-                bf,
-                data_loader=dl,
-                config=bc,
-                narrative=None,
-                teams=teams_units,
-                team_memories=[list(mc) for mc in mem_cards_3],
-                boss_unit_id=boss_unit_id,
-                exhaustion_debuff=exhaustion_debuff,
-                is_endless=is_endless,
-            )
-            res = ctrl.execute_battle()
-            scores.append(float(res.get("score", 0)))
-            trs = res.get("team_results") or []
-            for ti in range(3):
-                dmg = float(trs[ti].get("damage_to_boss", 0)) if ti < len(trs) else 0.0
-                per_team_dmgs[ti].append(dmg)
+    for raw_cfg in configs:
+        if len(raw_cfg) == 4:
+            cfg3 = (raw_cfg[0], raw_cfg[1], raw_cfg[2])
+            lv_ov: Dict[int, int] = dict(raw_cfg[3] or {})
+        else:
+            cfg3 = raw_cfg
+            lv_ov = {}
 
-        mean_val = sum(scores) / len(scores)
-        out.append(
-            {
-                "teams": [
-                    {
-                        "slots": list(cfg3[ti][0]),
-                        "combo": [c for c in cfg3[ti][0] if c is not None],
-                        "memory_ids": list(cfg3[ti][1]),
-                        "mean": sum(per_team_dmgs[ti]) / len(per_team_dmgs[ti]),
-                        "min": min(per_team_dmgs[ti]),
-                        "max": max(per_team_dmgs[ti]),
-                        "std": statistics.pstdev(per_team_dmgs[ti]) if len(per_team_dmgs[ti]) > 1 else 0.0,
-                    }
-                    for ti in range(3)
-                ],
-                "mean": mean_val,
-                "min": min(scores),
-                "max": max(scores),
-                "std": statistics.pstdev(scores) if len(scores) > 1 else 0.0,
-            }
-        )
+        saved_levels: Dict[int, Any] = {}
+        for cid_k, lv_v in lv_ov.items():
+            saved_levels[cid_k] = panel.character_levels.get(cid_k, _MISSING)
+            panel.character_levels[cid_k] = int(lv_v)
+
+        try:
+            mem_cards_3 = [_get_mem_cards(base_dl, m_ids) for _, m_ids in cfg3]
+            scores: List[float] = []
+            per_team_dmgs: List[List[float]] = [[], [], []]
+            for r_idx in range(runs):
+                random.seed(base_seed + r_idx * 7919)
+                dl = BattleDataView(base_dl)
+                bf = BattlefieldState()
+                teams_units = [_build_team_units(dl, panel, player, calc, sl) for sl, _ in cfg3]
+                for en_cfg in enemy_list:
+                    en_unit = _create_composite_enemy_worker(dl, copy.deepcopy(en_cfg))
+                    if en_unit is not None:
+                        bf.add_unit(en_unit)
+                bc = BattleConfig(max_turns=max_turns, enable_rdps=False)
+                ctrl = CompositeTacticController(
+                    bf,
+                    data_loader=dl,
+                    config=bc,
+                    narrative=None,
+                    teams=teams_units,
+                    team_memories=[list(mc) for mc in mem_cards_3],
+                    boss_unit_id=boss_unit_id,
+                    exhaustion_debuff=exhaustion_debuff,
+                    is_endless=is_endless,
+                )
+                res = ctrl.execute_battle()
+                scores.append(float(res.get("score", 0)))
+                trs = res.get("team_results") or []
+                for ti in range(3):
+                    dmg = float(trs[ti].get("damage_to_boss", 0)) if ti < len(trs) else 0.0
+                    per_team_dmgs[ti].append(dmg)
+
+            mean_val = sum(scores) / len(scores)
+            out.append(
+                {
+                    "teams": [
+                        {
+                            "slots": list(cfg3[ti][0]),
+                            "combo": [c for c in cfg3[ti][0] if c is not None],
+                            "memory_ids": list(cfg3[ti][1]),
+                            "level_overrides": {
+                                c: lv_ov[c] for c in cfg3[ti][0] if c is not None and c in lv_ov
+                            },
+                            "mean": sum(per_team_dmgs[ti]) / len(per_team_dmgs[ti]),
+                            "min": min(per_team_dmgs[ti]),
+                            "max": max(per_team_dmgs[ti]),
+                            "std": statistics.pstdev(per_team_dmgs[ti]) if len(per_team_dmgs[ti]) > 1 else 0.0,
+                        }
+                        for ti in range(3)
+                    ],
+                    "level_overrides": dict(lv_ov),
+                    "mean": mean_val,
+                    "min": min(scores),
+                    "max": max(scores),
+                    "std": statistics.pstdev(scores) if len(scores) > 1 else 0.0,
+                }
+            )
+        finally:
+            for cid_k, old_v in saved_levels.items():
+                if old_v is _MISSING:
+                    panel.character_levels.pop(cid_k, None)
+                else:
+                    panel.character_levels[cid_k] = old_v
     return out
 
 
@@ -1172,11 +1196,56 @@ def _refine_coop_3teams(
     if stop_check():
         return _format_3team_output(best_3)
 
-    # ── 5D: Final multi-run verification of the finalized 3-team plan ──
-    report5(f"Bước 5D: Kiểm chứng cuối {cfg.final_runs} trận cho tổng cả 3 đội...")
+    # ── 5C-Link: Fast Joint Link Level Optimization (Lv.1 vs Link Lv) on finalized 3 teams ──
+    cur_lv_ov: Dict[int, int] = {}
+    if cfg.optimize_link_level and cfg.link_level > 1 and not stop_check():
+        decided_cids: Set[int] = set()
+        def _diff_cnt_3(ov: Dict[int, int]) -> int:
+            return sum(
+                1 for cid_k, lv_v in ov.items()
+                if lv_v != cfg.orig_levels.get(cid_k, cfg.link_level)
+            )
+        for ti in (0, 1, 2):
+            if stop_check():
+                break
+            toggleable = []
+            for cid in cur_cfg[ti][0]:
+                if cid is not None and cid not in decided_cids and cid not in toggleable:
+                    if cfg.orig_levels.get(cid, cfg.link_level) <= cfg.link_level:
+                        toggleable.append(cid)
+            if not toggleable:
+                continue
+            lv_cands: List[Any] = []
+            for bits in itertools.product((1, cfg.link_level), repeat=len(toggleable)):
+                merged_ov = dict(cur_lv_ov)
+                for c, lv in zip(toggleable, bits):
+                    merged_ov[c] = lv
+                lv_cands.append((cur_cfg[0], cur_cfg[1], cur_cfg[2], merged_ov))
+            report5(f"Bước 5D: Tối ưu Link Level (Lv.1 / Lv.{cfg.link_level}) cho Đội {ti + 1}/3 ({len(lv_cands)} tổ hợp)...")
+            lv_res = _eval_3team_parallel(
+                ex, cfg, lv_cands, max(cfg.fast_runs, 6), stop_check,
+                on_step=lambda d, b, t=ti + 1: report5(f"Bước 5D: Thử Lv.1 vs Link Lv.{cfg.link_level} (Đội {t}/3)...", d, b),
+            )
+            if lv_res and not stop_check():
+                best_lv = lv_res[0]
+                tol = max(1.0, best_lv["mean"] * 0.001)
+                for cand_r in lv_res[1:]:
+                    if cand_r["mean"] >= best_lv["mean"] - tol:
+                        if _diff_cnt_3(cand_r.get("level_overrides") or {}) < _diff_cnt_3(best_lv.get("level_overrides") or {}):
+                            best_lv = cand_r
+                cur_lv_ov = dict(best_lv.get("level_overrides") or {})
+                best_3 = best_lv
+            decided_cids.update(toggleable)
+
+    if stop_check():
+        return _format_3team_output(best_3)
+
+    # ── 5E: Final multi-run verification of the finalized 3-team plan ──
+    report5(f"Bước 5E: Kiểm chứng cuối {cfg.final_runs} trận cho tổng cả 3 đội...")
+    fin_cand = (cur_cfg[0], cur_cfg[1], cur_cfg[2], cur_lv_ov) if cur_lv_ov else cur_cfg
     fin = _eval_3team_parallel(
-        ex, cfg, [cur_cfg], cfg.final_runs, stop_check,
-        on_step=lambda d, b: report5(f"Bước 5D: Chốt tổng 3 đội ({cfg.final_runs} trận)...", d, b),
+        ex, cfg, [fin_cand], cfg.final_runs, stop_check,
+        on_step=lambda d, b: report5(f"Bước 5E: Chốt tổng 3 đội ({cfg.final_runs} trận)...", d, b),
     )
     if fin:
         best_3 = fin[0]
