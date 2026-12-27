@@ -29,6 +29,7 @@
 已收藏角色额外在左上角叠加金色星标（见 favorite_star.py）。
 """
 
+import os
 from pathlib import Path
 from typing import Dict, Optional, Tuple
 
