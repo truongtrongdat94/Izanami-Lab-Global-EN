@@ -43,7 +43,11 @@ MEM_MODE_CHOICES = [
 ]
 MEM_MODE_LABEL_TO_KEY = {label: key for label, key in MEM_MODE_CHOICES}
 
-SLOT_LABELS = ["1:Trái-T", "2:Giữa-T", "3:Phải-T", "4:Trái-S", "5:Giữa-S", "6:Phải-S"]
+SLOT_LABELS = (
+    ["1:Front-L", "2:Front-C", "3:Front-R", "4:Back-L", "5:Back-C", "6:Back-R"]
+    if _IS_EN else
+    ["1:Trái-T", "2:Giữa-T", "3:Phải-T", "4:Trái-S", "5:Giữa-S", "6:Phải-S"]
+)
 
 
 class BruteForceTab(ttk.Frame):
@@ -454,14 +458,20 @@ class BruteForceTab(ttk.Frame):
                     continue
                 first_c = st_list[0]["stage_code"]
                 last_c = st_list[-1]["stage_code"]
-                label = f"Chương {ch} (Hard {first_c} ~ {last_c})"
+                label = (f"Chapter {ch} (Hard {first_c} ~ {last_c})" if _IS_EN else f"Chương {ch} (Hard {first_c} ~ {last_c})")
                 self._boss_map[label] = {
                     "mode": "hard_story",
                     "chapter": ch,
                 }
                 labels.append(label)
         elif mode == "tower":
-            tower_vi_names = {
+            tower_names = {
+                1: "Main Tower (All Elements)",
+                2: "Aggressive Tower [Red / Fire]",
+                3: "Smart Tower [Blue / Water]",
+                4: "Shy Tower [Green / Wind]",
+                5: "Cute Tower [Yellow / Earth]",
+            } if _IS_EN else {
                 1: "Tháp Tổng hợp (Mọi hệ)",
                 2: "Tháp Aggressive [Đỏ / Hỏa]",
                 3: "Tháp Smart [Xanh dương / Thủy]",
@@ -472,8 +482,8 @@ class BruteForceTab(ttk.Frame):
             for t in towers:
                 tid = int(t.get("tower_id", 0))
                 fc = int(t.get("floor_count") or 550)
-                tname = tower_vi_names.get(tid, str(t.get("name") or f"Tháp #{tid}"))
-                label = f"{tname} ({fc} tầng)"
+                tname = tower_names.get(tid, str(t.get("name") or (f"Tower #{tid}" if _IS_EN else f"Tháp #{tid}")))
+                label = f"{tname} ({fc} floors)" if _IS_EN else f"{tname} ({fc} tầng)"
                 self._boss_map[label] = {
                     "mode": "tower",
                     "tower_id": tid,
@@ -487,7 +497,9 @@ class BruteForceTab(ttk.Frame):
             seasons = self.app.data_loader.get_composite_tactic_seasons() or []
             for entry in seasons:
                 snum = int(entry.get("season", 0))
-                raw_label = str(entry.get("label") or f"Mùa {snum}")
+                raw_label = str(entry.get("label") or (f"Season {snum}" if _IS_EN else f"Mùa {snum}"))
+                if _IS_EN:
+                    raw_label = raw_label.replace("Mùa ", "Season ")
                 data = self.app.data_loader.get_composite_tactic_enemies(snum) or {}
                 endless = data.get("endless", {})
                 enemies = endless.get("enemies", [])
@@ -503,7 +515,11 @@ class BruteForceTab(ttk.Frame):
                 labels.append(raw_label)
         else:
             enemies_dict = self.app.data_loader.get_tactical_exercise_enemies() or {}
-            pos_short = {1: "Trái-T", 2: "Giữa-T", 3: "Phải-T", 4: "Trái-S", 5: "Giữa-S", 6: "Phải-S"}
+            pos_short = (
+                {1: "Front-L", 2: "Front-C", 3: "Front-R", 4: "Back-L", 5: "Back-C", 6: "Back-R"}
+                if _IS_EN else
+                {1: "Trái-T", 2: "Giữa-T", 3: "Phải-T", 4: "Trái-S", 5: "Giữa-S", 6: "Phải-S"}
+            )
             for eid, edata in sorted(enemies_dict.items()):
                 name = edata.get("character_name") or edata.get("name") or f"Boss {eid}"
                 attr = ELEMENT_NAMES.get(int(edata.get("attribute", 0)), "?")

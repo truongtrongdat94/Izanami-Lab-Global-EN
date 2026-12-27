@@ -111,14 +111,29 @@ SUPPORTED_CHARACTERS_PATH = _BASE_PATH / "SUPPORTED_CHARACTERS.md"
 
 
 # ─────────────────── 学园/装备/稀有度/属性映射 ───────────────────
+import os as _os
+_IS_EN = _os.environ.get("IZANAMI_LANG", "en").strip().lower() == "en"
 
 SCHOOL_LABELS = [
+    ("Physical", "physical_level"), ("EN", "en_level"), ("Agility", "agility_level"),
+    ("Fire", "fire_level"), ("Water", "water_level"), ("Wind", "wind_level"),
+    ("Earth", "earth_level"), ("Light", "light_level"), ("Dark", "dark_level"),
+] if _IS_EN else [
     ("Vật lý", "physical_level"), ("EN", "en_level"), ("Nhanh nhẹn", "agility_level"),
     ("Hỏa", "fire_level"), ("Thủy", "water_level"), ("Phong", "wind_level"),
     ("Thổ", "earth_level"), ("Quang", "light_level"), ("Ám", "dark_level"),
 ]
 
 GEAR_EFFECT_DISPLAY = {
+    0: "None",
+    7: "Adv DMG",
+    1: "HP Up",
+    2: "ATK Up",
+    3: "DEF Up",
+    4: "SPD Up",
+    5: "Crit Rate Up",
+    6: "Crit DMG Up",
+} if _IS_EN else {
     0: "Không có",
     7: "ST khắc hệ",
     1: "Tăng HP",
@@ -138,8 +153,16 @@ RARITY_NAMES = {
     10: "LR+1", 11: "LR+2", 12: "LR+3", 13: "LR+4", 14: "LR+5",
 }
 
-ELEMENT_NAMES = {1: "Hỏa", 2: "Thủy", 3: "Phong", 4: "Thổ", 5: "Quang", 6: "Ám"}
-CHAR_TYPE_NAMES = {1: "Vật lý", 2: "EN", 3: "Nhanh nhẹn"}
+ELEMENT_NAMES = (
+    {1: "Fire", 2: "Water", 3: "Wind", 4: "Earth", 5: "Light", 6: "Dark"}
+    if _IS_EN else
+    {1: "Hỏa", 2: "Thủy", 3: "Phong", 4: "Thổ", 5: "Quang", 6: "Ám"}
+)
+CHAR_TYPE_NAMES = (
+    {1: "Physical", 2: "EN", 3: "Agility"}
+    if _IS_EN else
+    {1: "Vật lý", 2: "EN", 3: "Nhanh nhẹn"}
+)
 
 
 def format_attributes(attribute: int, sub_attribute: int = 0) -> str:
@@ -159,19 +182,43 @@ def attribute_matches(attribute: int, sub_attribute: int, filter_id: int) -> boo
     return attribute == filter_id or bool(sub_attribute) and sub_attribute == filter_id
 
 
-POSITION_TYPE_NAMES = {1: "Hàng trước", 2: "Hàng sau", 3: "Linh hoạt"}
-ROLE_TYPE_NAMES = {1: "DPS Vật lý", 2: "DPS EN", 3: "Tank", 4: "Hỗ trợ", 5: "Khống chế"}
-TARGET_TYPE_NAMES = {1: "Bản thân", 2: "Bản thân+Đội", 3: "Toàn địch", 4: "Toàn đội", 5: "Toàn sân"}
-TARGET_RANGE_NAMES = {1: "Đơn mục tiêu", 2: "2 mục tiêu", 3: "3 mục tiêu", 4: "4 mục tiêu", 5: "Toàn bộ", 6: "Hàng ngang", 7: "Cột dọc"}
-TARGET_PRIORITY_NAMES = {0: "Gần nhất", 1: "Ưu tiên hàng trước", 2: "Ưu tiên hàng sau", 3: "Ưu tiên cột trái", 4: "Ưu tiên cột giữa", 5: "Ưu tiên cột phải"}
-COOLDOWN_TIMING_NAMES = {1: "Sau lượt", 2: "Sau hành động"}
-SHIELD_TYPE_NAMES = {0: "Không", 1: "Khiên Vật lý", 2: "Khiên EN", 3: "Khiên toàn diện"}
+POSITION_TYPE_NAMES = ({1: "Front", 2: "Back", 3: "Flex"} if _IS_EN else {1: "Hàng trước", 2: "Hàng sau", 3: "Linh hoạt"})
+ROLE_TYPE_NAMES = ({1: "Physical DPS", 2: "EN DPS", 3: "Tank", 4: "Support", 5: "Control"} if _IS_EN else {1: "DPS Vật lý", 2: "DPS EN", 3: "Tank", 4: "Hỗ trợ", 5: "Khống chế"})
+TARGET_TYPE_NAMES = ({1: "Self", 2: "Self+Allies", 3: "All Enemies", 4: "All Allies", 5: "All Units"} if _IS_EN else {1: "Bản thân", 2: "Bản thân+Đội", 3: "Toàn địch", 4: "Toàn đội", 5: "Toàn sân"})
+TARGET_RANGE_NAMES = ({1: "Single", 2: "2 Targets", 3: "3 Targets", 4: "4 Targets", 5: "All", 6: "Row", 7: "Column"} if _IS_EN else {1: "Đơn mục tiêu", 2: "2 mục tiêu", 3: "3 mục tiêu", 4: "4 mục tiêu", 5: "Toàn bộ", 6: "Hàng ngang", 7: "Cột dọc"})
+TARGET_PRIORITY_NAMES = ({0: "Nearest", 1: "Front First", 2: "Back First", 3: "Left Col First", 4: "Center Col First", 5: "Right Col First"} if _IS_EN else {0: "Gần nhất", 1: "Ưu tiên hàng trước", 2: "Ưu tiên hàng sau", 3: "Ưu tiên cột trái", 4: "Ưu tiên cột giữa", 5: "Ưu tiên cột phải"})
+COOLDOWN_TIMING_NAMES = ({1: "After Turn", 2: "After Action"} if _IS_EN else {1: "Sau lượt", 2: "Sau hành động"})
+SHIELD_TYPE_NAMES = ({0: "None", 1: "Physical Shield", 2: "EN Shield", 3: "All Shield"} if _IS_EN else {0: "Không", 1: "Khiên Vật lý", 2: "Khiên EN", 3: "Khiên toàn diện"})
 SHIELD_TYPE_REV = {v: k for k, v in SHIELD_TYPE_NAMES.items()}
 
 
 # ─────────────────── 触发器时序选项 ───────────────────
 
 TRIGGER_TIMING_OPTIONS = [
+    ("Battle Start", "BattleStart"),
+    ("Wave Start", "WaveStart"),
+    ("Wave End", "WaveEnd"),
+    ("Turn Start", "TurnStart"),
+    ("Turn End", "TurnEnd"),
+    ("Before Skill Use", "BeforeSkillUse"),
+    ("Before Skill Effects", "BeforeSkillEffectsApply"),
+    ("After Skill Use", "AfterSkillUse"),
+    ("Before AS Attacked", "BeforeAsAttacked"),
+    ("Before Any Attacked", "BeforeAnyAttacked"),
+    ("Before Ally AS Attack", "BeforeAllyAsAttack"),
+    ("After AS Attacked", "AfterAsAttacked"),
+    ("After Ally Attacked", "AfterAllyAttacked"),
+    ("Unit Died", "PawnDied"),
+    ("Received Buff/Debuff", "PawnReceivedAura"),
+    ("Caused Critical", "PawnCausedCritical"),
+    ("Received Damage", "PawnReceivedDamage"),
+    ("Received Healing", "PawnReceivedHealing"),
+    ("Killed Enemy", "PawnKilled"),
+    ("HP Below Threshold", "HpBelow"),
+    ("Skill Use Count", "SkillUseCount"),
+    ("Enemy Count Below", "UnitCountBelow"),
+    ("Battle End", "BattleEnd"),
+] if _IS_EN else [
     ("战斗开始", "BattleStart"),
     ("波次开始", "WaveStart"),
     ("波次结束", "WaveEnd"),

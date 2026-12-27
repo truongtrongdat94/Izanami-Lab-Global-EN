@@ -4,9 +4,29 @@
 从 gui_app.py 抽取，通过 self.app 访问主类。
 """
 
+import os
 import tkinter as tk
 from tkinter import ttk, messagebox
 from typing import Any, Dict, List, Optional
+
+_IS_EN = os.environ.get("IZANAMI_LANG", "").strip().lower() == "en"
+_NONE_LBL = "None" if _IS_EN else "无"
+_EN_PRESET_LABELS = {
+    "blank": "Blank Dummy",
+    "legacy_dps": "DPS Target (Legacy Benchmark)",
+    "zero_def": "DPS Target (0 DEF)",
+    "std_boss_fire_meter": "Standard Boss - Fire (Meter HP)",
+    "std_boss_fire_real": "Standard Boss - Fire (Real HP)",
+    "std_boss_water_meter": "Standard Boss - Water (Meter HP)",
+    "std_boss_water_real": "Standard Boss - Water (Real HP)",
+    "std_boss_wind_meter": "Standard Boss - Wind (Meter HP)",
+    "std_boss_wind_real": "Standard Boss - Wind (Real HP)",
+    "std_boss_earth_meter": "Standard Boss - Earth (Meter HP)",
+    "std_boss_earth_real": "Standard Boss - Earth (Real HP)",
+    "exercise_s10": "DPS Target - Exercise Stage 10",
+    "exercise_s0": "DPS Target - Exercise Stage 0",
+    "replica_s10": "Exercise Replica - Stage 10 (With Skills)",
+}
 
 from src.entities_v2.custom_dummy import (
     CustomDummyConfig, CustomASConfig, CustomPSConfig, CustomEffectConfig,
@@ -145,11 +165,11 @@ class CustomDummyTab(ttk.Frame):
         self._var_adv_dmg = tk.DoubleVar(value=0.0)
         self._var_ap = tk.IntVar(value=5)
         self._var_pp = tk.IntVar(value=5)
-        self._var_shield_type = tk.StringVar(value="无")
+        self._var_shield_type = tk.StringVar(value=SHIELD_TYPE_NAMES.get(0, _NONE_LBL))
         self._var_shield_value = tk.IntVar(value=0)
         # ── v2 新增字段 ──
         self._var_level = tk.IntVar(value=280)
-        self._var_sub_element = tk.StringVar(value="无")
+        self._var_sub_element = tk.StringVar(value=_NONE_LBL)
         self._var_init_ep = tk.DoubleVar(value=0.0)
         self._var_max_ep = tk.IntVar(value=0)
         self._var_note = tk.StringVar(value="")
@@ -224,7 +244,7 @@ class CustomDummyTab(ttk.Frame):
         ttk.Entry(basic_lf, textvariable=self._var_level, width=10).grid(row=r, column=1, padx=5, sticky="w")
         ttk.Label(basic_lf, text="副属性:").grid(row=r, column=2, padx=5, pady=3, sticky="e")
         cb_sub = ttk.Combobox(basic_lf, textvariable=self._var_sub_element,
-                               values=["无"] + list(ELEMENT_NAMES.values()), state="readonly", width=8)
+                               values=[_NONE_LBL] + list(ELEMENT_NAMES.values()), state="readonly", width=8)
         cb_sub.grid(row=r, column=3, padx=5, sticky="w")
         ttk.Label(basic_lf, text="初始EP:").grid(row=r, column=4, padx=5, pady=3, sticky="e")
         ttk.Entry(basic_lf, textvariable=self._var_init_ep, width=10).grid(row=r, column=5, padx=5, sticky="w")
@@ -653,10 +673,11 @@ class CustomDummyTab(ttk.Frame):
             presets = builtin_presets(self.app.data_loader)
         except Exception:
             presets = builtin_presets(None)
-        self._preset_map = {p.label: p.key for p in presets}
-        self._preset_combo.configure(values=[p.label for p in presets])
-        if presets and not self._var_preset.get():
-            self._var_preset.set(presets[0].label)
+        labels = [(_EN_PRESET_LABELS.get(p.key, p.label) if _IS_EN else p.label) for p in presets]
+        self._preset_map = {lbl: p.key for lbl, p in zip(labels, presets)}
+        self._preset_combo.configure(values=labels)
+        if labels and not self._var_preset.get():
+            self._var_preset.set(labels[0])
 
     def _apply_preset(self):
         label = self._var_preset.get()
@@ -847,11 +868,11 @@ class CustomDummyTab(ttk.Frame):
         self._var_adv_dmg.set(cfg.advantage_damage)
         self._var_ap.set(cfg.ap)
         self._var_pp.set(cfg.pp)
-        self._var_shield_type.set(SHIELD_TYPE_NAMES.get(cfg.permanent_shield_type, "无"))
+        self._var_shield_type.set(SHIELD_TYPE_NAMES.get(cfg.permanent_shield_type, SHIELD_TYPE_NAMES.get(0, _NONE_LBL)))
         self._var_shield_value.set(cfg.permanent_shield_value)
         # v2 字段
         self._var_level.set(cfg.level)
-        self._var_sub_element.set(ELEMENT_NAMES.get(cfg.sub_element, "无"))
+        self._var_sub_element.set(ELEMENT_NAMES.get(cfg.sub_element, _NONE_LBL))
         self._var_init_ep.set(cfg.initial_ep)
         self._var_max_ep.set(cfg.max_extra_point)
         self._var_note.set(cfg.note)

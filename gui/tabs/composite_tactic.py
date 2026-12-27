@@ -58,9 +58,12 @@ class CompositeTacticExerciseTab(BattleTabMixin, ttk.Frame):
         self._seasons_list: List[Dict[str, Any]] = self.app.data_loader.get_composite_tactic_seasons()
         self._season_label_to_num: Dict[str, int] = {}
         self._season_num_to_label: Dict[int, str] = {}
+        _is_en = os.environ.get("IZANAMI_LANG", "").strip().lower() == "en"
         for entry in self._seasons_list:
             season_num = int(entry.get("season", 0))
-            label = str(entry.get("label") or f"第{season_num}赛季")
+            label = str(entry.get("label") or (f"Season {season_num}" if _is_en else f"第{season_num}赛季"))
+            if _is_en:
+                label = label.replace("Mùa ", "Season ")
             self._season_label_to_num[label] = season_num
             self._season_num_to_label[season_num] = label
         default_season = self.app.data_loader.get_composite_tactic_default_season()

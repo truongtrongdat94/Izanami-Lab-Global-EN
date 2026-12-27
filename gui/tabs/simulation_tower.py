@@ -340,9 +340,21 @@ class SimulationTowerTab(BattleTabMixin, ttk.Frame):
     @staticmethod
     def _tower_label(tower: Dict[str, Any]) -> str:
         """构造塔下拉框显示文本：塔名 + 属性限制。"""
+        import os as _os
         tid = tower.get("tower_id")
         name = tower.get("name", "???")
         declared = tower.get("declared_attribute_name")
+        if _os.environ.get("IZANAMI_LANG", "en").strip().lower() == "en":
+            en_map = {
+                1: "Tower 1: Main Tower (All Elements)",
+                2: "Tower 2: Aggressive Tower (Fire Only)",
+                3: "Tower 3: Smart Tower (Water Only)",
+                4: "Tower 4: Shy Tower (Wind Only)",
+                5: "Tower 5: Cute Tower (Earth Only)",
+            }
+            if tid in en_map:
+                return en_map[tid]
+            return f"Tower {tid} ({declared or 'All'})"
         if declared:
             return f"塔{tid} {name}（仅{declared}属性）"
         return f"塔{tid} {name}（属性自由）"
