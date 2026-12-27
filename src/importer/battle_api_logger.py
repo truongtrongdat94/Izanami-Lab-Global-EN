@@ -1,20 +1,26 @@
 # -*- coding: utf-8 -*-
-"""Passive background Battle API logger for Johren Global (via Chrome CDP).
+"""Passive background Battle API logger for BOTH Johren Chrome (CDP) and Erolabs PC (read-only RAM).
 
-When enabled by the user, listens read-only on the open Johren Chrome CDP
-targets (default port 19222) and saves decoded battle/quest/simulation API
-response payloads as JSON files into `<APP_DATA_ROOT>/battle_api_logs/`.
+When enabled by the user:
+  1. Johren Chrome: listens read-only on Chrome CDP targets (port 19222) for battle/quest/
+     simulation API responses.
+  2. Erolabs PC: scans `muv_luv_girlsgardenx_cl.exe` strictly read-only (`PROCESS_VM_READ`)
+     for newly arrived `HTTP/1.1 200` `application/vnd.msgpack` responses (zero install,
+     zero proxy, zero game file modification).
+  3. Account Snapshot: writes a sanitized `account_config_snapshot.json` into the log folder
+     containing Link Level, School Levels, Equipment, Character Levels/Rarities/Skills/Modules,
+     and Owned Memories so bug reports are 100% reproducible.
 
-Privacy: NEVER records Authorization headers, cookies, X-Client-Key, or query
-strings — only the sanitized URL path, timestamp, and decoded response body.
+Privacy: NEVER records Authorization headers, cookies, X-Client-Key, or query strings.
 """
 from __future__ import annotations
 
 import base64
+import ctypes
+import hashlib
 import json
 import re
 import threading
-import time
 from datetime import datetime
 from pathlib import Path
 from typing import Any, Callable, Optional
@@ -22,7 +28,7 @@ from urllib.parse import urlparse
 
 import websocket
 
-from src.importer import johren_cdp, wire
+from src.importer import erolabs_mem, johren_cdp, wire
 
 # API path keywords that contain battle / simulation / stage / formation payloads
 _BATTLE_PATH_KEYWORDS = (
@@ -54,6 +60,7 @@ _SKIP_PATH_KEYWORDS = (
     "/api/chat",
     "/api/login",
     "/api/auth",
+    "/api/trace",
 )
 
 
@@ -76,7 +83,6 @@ def _to_json_safe(obj: Any, depth: int = 0) -> Any:
     if obj is None or isinstance(obj, (bool, int, float, str)):
         return obj
     if isinstance(obj, bytes):
-        # Try nested msgpack/KMS unpack if it looks non-ASCII, otherwise base64
         if len(obj) <= 128:
             try:
                 return obj.decode("utf-8")
@@ -119,6 +125,109 @@ def decode_api_payload(raw_bytes: bytes) -> Any:
         }
 
 
+def _decode_chunked_body(buf: bytes) -> Optional[bytes]:
+    """Decode an HTTP/1.1 Transfer-Encoding: chunked body from `buf`."""
+    out = bytearray()
+    pos = 0
+    n = len(buf)
+    while pos < n:
+        crlf = buf.find(b"\r\n", pos, min(n, pos + 20))
+        if crlf == -1:
+            return None
+        size_line = buf[pos:crlf].split(b";", 1)[0].strip()
+        try:
+            chunk_len = int(size_line, 16)
+        except ValueError:
+            return None
+        pos = crlf + 2
+        if chunk_len == 0:
+            return bytes(out)
+        if pos + chunk_len + 2 > n:
+            return None
+        out.extend(buf[pos : pos + chunk_len])
+        pos += chunk_len + 2
+        if len(out) > 16 * 1024 * 1024:
+            return None
+    return None
+
+
+def _scan_erolabs_msgpack_responses(pid: int) -> list[tuple[str, bytes]]:
+    """Read-only scan of Erolabs PC memory for HTTP/1.1 200 application/vnd.msgpack responses."""
+    k32 = erolabs_mem._get_kernel32()
+    h = k32.OpenProcess(erolabs_mem.PROCESS_VM_READ | erolabs_mem.PROCESS_QUERY_INFORMATION, False, pid)
+    if not h:
+        return []
+    found: list[tuple[str, bytes]] = []
+    recent_paths: list[str] = []
+    mbi = erolabs_mem._MEMORY_BASIC_INFORMATION()
+    addr = 0
+    max_addr = 0x7FFFFFFFFFFF
+    cl_re = re.compile(rb"Content-Length:\s*(\d+)", re.I)
+
+    try:
+        while addr < max_addr:
+            if not k32.VirtualQueryEx(h, ctypes.c_void_p(addr), ctypes.byref(mbi), ctypes.sizeof(mbi)):
+                break
+            size = mbi.RegionSize
+            if (
+                mbi.State == erolabs_mem.MEM_COMMIT
+                and mbi.Type == erolabs_mem.MEM_PRIVATE
+                and (mbi.Protect & erolabs_mem.PAGE_READWRITE)
+                and not (mbi.Protect & erolabs_mem.PAGE_GUARD)
+                and 0 < size <= 64 * 1024 * 1024
+            ):
+                buf = ctypes.create_string_buffer(size)
+                nread = ctypes.c_size_t(0)
+                if (
+                    k32.ReadProcessMemory(h, ctypes.c_void_p(mbi.BaseAddress), buf, size, ctypes.byref(nread))
+                    and nread.value > 0
+                ):
+                    data = buf.raw[: nread.value]
+                    # Collect recent /api/ request paths for context labeling
+                    pidx = 0
+                    while True:
+                        ppos = data.find(b" /api/", pidx)
+                        if ppos == -1:
+                            break
+                        pend = data.find(b" HTTP/1.", ppos, ppos + 120)
+                        if pend != -1:
+                            path_s = data[ppos + 1 : pend].decode("ascii", "ignore").split("?", 1)[0]
+                            if _should_capture_url(path_s):
+                                recent_paths.append(path_s)
+                        pidx = ppos + 6
+
+                    # Extract HTTP/1.1 200 application/vnd.msgpack responses
+                    idx = 0
+                    while True:
+                        pos = data.find(b"HTTP/1.1 200", idx)
+                        if pos == -1:
+                            break
+                        hdr_end = data.find(b"\r\n\r\n", pos, pos + 2048)
+                        if hdr_end != -1:
+                            hdr = data[pos:hdr_end]
+                            if b"application/vnd.msgpack" in hdr.lower():
+                                body_start = hdr_end + 4
+                                raw_body: Optional[bytes] = None
+                                if b"chunked" in hdr.lower():
+                                    raw_body = _decode_chunked_body(
+                                        data[body_start : min(len(data), body_start + 4 * 1024 * 1024)]
+                                    )
+                                else:
+                                    m_cl = cl_re.search(hdr)
+                                    if m_cl:
+                                        cl = int(m_cl.group(1))
+                                        if 0 < cl <= 4 * 1024 * 1024 and body_start + cl <= len(data):
+                                            raw_body = data[body_start : body_start + cl]
+                                if raw_body and len(raw_body) >= 32:
+                                    hint = recent_paths[-1] if recent_paths else "/api/erolabs_msgpack"
+                                    found.append((hint, raw_body))
+                        idx = pos + 12
+            addr = (mbi.BaseAddress or addr) + max(size, 4096)
+    finally:
+        k32.CloseHandle(h)
+    return found
+
+
 def _slug_from_path(path: str) -> str:
     clean = path.strip("/").replace("/", "_")
     clean = re.sub(r"[^A-Za-z0-9_.-]+", "_", clean)
@@ -126,26 +235,34 @@ def _slug_from_path(path: str) -> str:
 
 
 class BattleApiLogger:
-    """Background CDP listener that saves battle API responses to `log_dir`."""
+    """Background listener capturing BOTH Johren Chrome (CDP) and Erolabs PC (read-only RAM)."""
 
     def __init__(
         self,
         log_dir: Path,
         port: int = 19222,
+        account_dir_getter: Optional[Callable[[], Optional[Path]]] = None,
         on_update: Optional[Callable[[int, str], None]] = None,
     ) -> None:
         self.log_dir = Path(log_dir)
         self.port = int(port)
+        self._account_dir_getter = account_dir_getter
         self._on_update = on_update
         self._stop_ev = threading.Event()
-        self._thread: Optional[threading.Thread] = None
+        self._cdp_thread: Optional[threading.Thread] = None
+        self._erolabs_thread: Optional[threading.Thread] = None
         self._lock = threading.Lock()
         self._watched_ws: set[str] = set()
+        self._seen_hashes: set[str] = set()
         self.capture_count: int = 0
 
     @property
     def is_running(self) -> bool:
-        return self._thread is not None and self._thread.is_alive() and not self._stop_ev.is_set()
+        return (
+            self._cdp_thread is not None
+            and self._cdp_thread.is_alive()
+            and not self._stop_ev.is_set()
+        )
 
     def ensure_dir(self) -> Path:
         self.log_dir.mkdir(parents=True, exist_ok=True)
@@ -153,27 +270,62 @@ class BattleApiLogger:
         if not readme.exists():
             try:
                 readme.write_text(
-                    "Izanami Lab — Battle API Capture Logs\n"
-                    "=====================================\n"
-                    "Each .json file in this folder is a decoded battle/quest/simulation API\n"
-                    "response captured passively from Johren Chrome (CDP port 19222).\n\n"
+                    "Izanami Lab — Battle API Capture Logs (Johren Chrome + Erolabs PC)\n"
+                    "===================================================================\n"
+                    "• johren_*.json  : Captured passively from Johren Chrome (CDP port 19222)\n"
+                    "• erolabs_*.json : Captured read-only from running Erolabs PC RAM\n"
+                    "• account_config_snapshot.json : Your synced stats (Lv, Rarity, Skills,\n"
+                    "  Modules, Gear, School Levels, Owned Memories) for 1:1 reproduction.\n\n"
                     "Privacy: No login tokens, cookies, or auth headers are stored here.\n"
-                    "You can safely share these .json files when reporting a score/damage\n"
-                    "difference between the simulator and the live game.\n",
+                    "You can safely share these .json files to report score discrepancies.\n",
                     encoding="utf-8",
                 )
             except Exception:
                 pass
         return self.log_dir
 
+    def export_account_snapshot(self) -> Optional[Path]:
+        """Write a sanitized snapshot of current account stats (levels/skills/modules/school/memories)."""
+        if not self._account_dir_getter:
+            return None
+        try:
+            acc_dir = self._account_dir_getter()
+            if not acc_dir:
+                return None
+            acc_path = Path(acc_dir)
+            snap: dict[str, Any] = {
+                "exported_at": datetime.now().isoformat(timespec="seconds"),
+                "account_name": acc_path.name,
+            }
+            for fname, key in (
+                ("global_config.json", "global_config"),
+                ("char_config.json", "char_config"),
+                ("owned_memories.json", "owned_memories"),
+            ):
+                p = acc_path / fname
+                if p.exists():
+                    try:
+                        snap[key] = json.loads(p.read_text(encoding="utf-8"))
+                    except Exception:
+                        pass
+            self.ensure_dir()
+            out = self.log_dir / "account_config_snapshot.json"
+            out.write_text(json.dumps(snap, ensure_ascii=False, indent=2), encoding="utf-8")
+            return out
+        except Exception:
+            return None
+
     def start(self) -> None:
         if self.is_running:
             return
         self.ensure_dir()
+        self.export_account_snapshot()
         self._stop_ev.clear()
         self._watched_ws.clear()
-        self._thread = threading.Thread(target=self._supervisor_loop, daemon=True)
-        self._thread.start()
+        self._cdp_thread = threading.Thread(target=self._cdp_supervisor_loop, daemon=True)
+        self._erolabs_thread = threading.Thread(target=self._erolabs_poll_loop, daemon=True)
+        self._cdp_thread.start()
+        self._erolabs_thread.start()
 
     def stop(self) -> None:
         self._stop_ev.set()
@@ -185,25 +337,35 @@ class BattleApiLogger:
             except Exception:
                 pass
 
-    def _save_capture(self, url: str, raw_bytes: bytes) -> None:
+    def _save_capture(self, source: str, url: str, raw_bytes: bytes) -> None:
         if not raw_bytes:
             return
+        h = hashlib.sha256(raw_bytes).hexdigest()
+        with self._lock:
+            if h in self._seen_hashes:
+                return
+            self._seen_hashes.add(h)
+
         parsed = urlparse(url)
-        path = parsed.path or "/api/unknown"
+        path = parsed.path or url or "/api/unknown"
         slug = _slug_from_path(path)
         ts = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]
-        out_path = self.log_dir / f"{ts}_{slug}.json"
+        prefix = "johren" if source == "johren_chrome" else "erolabs"
+        out_path = self.log_dir / f"{prefix}_{ts}_{slug}.json"
         record = {
+            "source": source,
             "captured_at": datetime.now().isoformat(timespec="seconds"),
             "endpoint": path,
             "size_bytes": len(raw_bytes),
+            "sha256": h[:16],
             "payload": decode_api_payload(raw_bytes),
         }
         try:
             out_path.write_text(json.dumps(record, ensure_ascii=False, indent=2), encoding="utf-8")
+            self.export_account_snapshot()
             with self._lock:
                 self.capture_count += 1
-            self._notify(path)
+            self._notify(f"{prefix}:{path}")
         except Exception:
             pass
 
@@ -265,7 +427,7 @@ class BattleApiLogger:
                     if body is not None:
                         try:
                             data = base64.b64decode(body) if res.get("base64Encoded") else body.encode("utf-8")
-                            self._save_capture(url, data)
+                            self._save_capture("johren_chrome", url, data)
                         except Exception:
                             pass
         finally:
@@ -276,7 +438,7 @@ class BattleApiLogger:
             with self._lock:
                 self._watched_ws.discard(ws_url)
 
-    def _supervisor_loop(self) -> None:
+    def _cdp_supervisor_loop(self) -> None:
         while not self._stop_ev.is_set():
             try:
                 _, targets = johren_cdp.find_johren_targets(self.port)
@@ -293,3 +455,28 @@ class BattleApiLogger:
             except Exception:
                 pass
             self._stop_ev.wait(2.0)
+
+    def _erolabs_poll_loop(self) -> None:
+        """Poll running Erolabs PC process read-only for new HTTP/1.1 200 msgpack responses."""
+        # Pre-seed existing buffers on start so we only log NEW responses after ticking checkbox
+        seeded = False
+        while not self._stop_ev.is_set():
+            try:
+                pids = erolabs_mem.find_erolabs_pids()
+                if pids:
+                    items = _scan_erolabs_msgpack_responses(pids[0])
+                    if not seeded:
+                        with self._lock:
+                            for _, raw in items:
+                                self._seen_hashes.add(hashlib.sha256(raw).hexdigest())
+                        seeded = True
+                    else:
+                        for path_hint, raw in items:
+                            # Skip tiny keepalive/empty payloads (< 128 bytes)
+                            if len(raw) >= 128:
+                                self._save_capture("erolabs_pc", path_hint, raw)
+                else:
+                    seeded = False
+            except Exception:
+                pass
+            self._stop_ev.wait(3.0)

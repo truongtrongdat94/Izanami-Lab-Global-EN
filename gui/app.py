@@ -970,6 +970,13 @@ class MGGBattleSimulatorGUI:
     def _open_erolabs_sync(self):
         JohrenSyncDialog(self.root, self, auto_erolabs=True)
 
+    def _get_current_account_dir(self):
+        try:
+            name = self.account_registry.get_current_name()
+            return self.account_registry.get_account_dir(name)
+        except Exception:
+            return None
+
     def _toggle_api_logger(self):
         enabled = bool(self._api_log_var.get())
         base_lbl = "Record Battle API" if self._api_log_is_en else "Ghi Log API trận"
@@ -980,6 +987,7 @@ class MGGBattleSimulatorGUI:
                     self._api_logger = BattleApiLogger(
                         log_dir=self._api_log_dir,
                         port=19222,
+                        account_dir_getter=self._get_current_account_dir,
                         on_update=self._on_api_log_captured,
                     )
                 self._api_logger.start()
@@ -1016,9 +1024,11 @@ class MGGBattleSimulatorGUI:
                 self._api_logger = BattleApiLogger(
                     log_dir=self._api_log_dir,
                     port=19222,
+                    account_dir_getter=self._get_current_account_dir,
                     on_update=self._on_api_log_captured,
                 )
             folder = self._api_logger.ensure_dir()
+            self._api_logger.export_account_snapshot()
             if sys.platform == "win32":
                 os.startfile(str(folder))
             elif sys.platform == "darwin":
