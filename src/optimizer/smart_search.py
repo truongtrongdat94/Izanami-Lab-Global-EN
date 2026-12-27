@@ -142,6 +142,10 @@ def _eval_smart_batch(task: Dict[str, Any]) -> List[Dict[str, Any]]:
                 break
 
     prior_mem_cards = [_get_mem_cards(base_dl, m_ids) for _, m_ids in prior_teams]
+    prior_cids: Set[int] = {c for p_slots, _ in prior_teams for c in p_slots if c is not None}
+    prior_key = tuple((tuple(p_slots), tuple(m_ids)) for p_slots, m_ids in prior_teams)
+    enemy_sig = tuple((e.get("slot"), e.get("enemy_id"), e.get("level"), e.get("hp")) for e in enemy_list)
+    prefix_cache: Dict[Any, Dict[str, Any]] = _WORKER_CTX.setdefault("prefix_cache", {})
 
     results: List[Dict[str, Any]] = []
     for cand in candidates:
@@ -167,26 +171,67 @@ def _eval_smart_batch(task: Dict[str, Any]) -> List[Dict[str, Any]]:
                 bf = BattlefieldState()
 
                 if mode == "composite":
-                    teams_units = [_build_team_units(dl, panel, player, calc, p_slots) for p_slots, _ in prior_teams]
-                    teams_units.append(_build_team_units(dl, panel, player, calc, slots_6))
-                    all_mem_cards = [list(mc) for mc in prior_mem_cards] + [list(cand_mem_cards)]
-                    for en_cfg in enemy_list:
-                        en_unit = _create_composite_enemy_worker(dl, copy.deepcopy(en_cfg))
-                        if en_unit is not None:
-                            bf.add_unit(en_unit)
                     bc = BattleConfig(max_turns=max_turns, enable_rdps=False)
-                    ctrl = CompositeTacticController(
-                        bf,
-                        data_loader=dl,
-                        config=bc,
-                        narrative=None,
-                        teams=teams_units,
-                        team_memories=all_mem_cards,
-                        boss_unit_id=boss_unit_id,
-                        exhaustion_debuff=exhaustion_debuff,
-                        is_endless=is_endless,
-                    )
-                    res = ctrl.execute_battle()
+                    can_use_prefix = bool(prior_teams) and not any(c in prior_cids for c in level_overrides)
+                    if can_use_prefix:
+                        ckey = (prior_key, enemy_sig, max_turns, exhaustion_debuff, is_endless, base_seed, r_idx)
+                        snap = prefix_cache.get(ckey)
+                        if snap is None:
+                            p_bf = BattlefieldState()
+                            p_units = [_build_team_units(dl, panel, player, calc, p_slots) for p_slots, _ in prior_teams]
+                            for en_cfg in enemy_list:
+                                en_unit = _create_composite_enemy_worker(dl, copy.deepcopy(en_cfg))
+                                if en_unit is not None:
+                                    p_bf.add_unit(en_unit)
+                            p_ctrl = CompositeTacticController(
+                                p_bf,
+                                data_loader=dl,
+                                config=bc,
+                                narrative=None,
+                                teams=p_units,
+                                team_memories=[list(mc) for mc in prior_mem_cards],
+                                boss_unit_id=boss_unit_id,
+                                exhaustion_debuff=exhaustion_debuff,
+                                is_endless=is_endless,
+                            )
+                            p_ctrl.execute_battle()
+                            snap = p_ctrl.capture_prefix_snapshot()
+                            if len(prefix_cache) >= 96:
+                                prefix_cache.clear()
+                            prefix_cache[ckey] = snap
+                        cand_units = _build_team_units(dl, panel, player, calc, slots_6)
+                        ctrl = CompositeTacticController(
+                            bf,
+                            data_loader=dl,
+                            config=bc,
+                            narrative=None,
+                            teams=[],
+                            team_memories=[],
+                            boss_unit_id=boss_unit_id,
+                            exhaustion_debuff=exhaustion_debuff,
+                            is_endless=is_endless,
+                        )
+                        res = ctrl.execute_from_prefix(snap, cand_units, cand_mem_cards)
+                    else:
+                        teams_units = [_build_team_units(dl, panel, player, calc, p_slots) for p_slots, _ in prior_teams]
+                        teams_units.append(_build_team_units(dl, panel, player, calc, slots_6))
+                        all_mem_cards = [list(mc) for mc in prior_mem_cards] + [list(cand_mem_cards)]
+                        for en_cfg in enemy_list:
+                            en_unit = _create_composite_enemy_worker(dl, copy.deepcopy(en_cfg))
+                            if en_unit is not None:
+                                bf.add_unit(en_unit)
+                        ctrl = CompositeTacticController(
+                            bf,
+                            data_loader=dl,
+                            config=bc,
+                            narrative=None,
+                            teams=teams_units,
+                            team_memories=all_mem_cards,
+                            boss_unit_id=boss_unit_id,
+                            exhaustion_debuff=exhaustion_debuff,
+                            is_endless=is_endless,
+                        )
+                        res = ctrl.execute_battle()
                     scores.append(float(res.get("score", 0)))
                 elif mode in ("tower", "hard_story"):
                     for pos_i, cid in enumerate(slots_6):

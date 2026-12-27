@@ -222,6 +222,75 @@ class CompositeTacticController(BattleFlowController):
                                   if self._rdps_tracker and self._rdps_tracker.is_tracking_enabled() else []),
         }
 
+    def capture_prefix_snapshot(self) -> Dict[str, Any]:
+        """Capture exact post-prefix state after executing prior teams (for fast Co-op Team 2/3 optimization)."""
+        import copy as _copy
+        import random as _random
+        boss = self._find_boss()
+        boss_stats = self._scoring_tracker._unit_stats.get(boss.unit_id) if boss else None
+        prior_usage: Dict[int, int] = {}
+        for team in self._teams:
+            seen_in_team = set()
+            for unit in team:
+                cid = getattr(unit, "character_id", None)
+                if cid is not None and cid not in seen_in_team:
+                    seen_in_team.add(cid)
+                    prior_usage[cid] = prior_usage.get(cid, 0) + 1
+        return {
+            "enemy_team": _copy.deepcopy(self.battlefield.enemy_team),
+            "boss_stage": self._boss_stage,
+            "boss_base_stats": dict(self._boss_base_stats),
+            "boss_killed_count": self._boss_killed_count,
+            "enemy_initial_resources": _copy.deepcopy(self._enemy_initial_resources),
+            "prior_score": sum(r["damage_to_boss"] for r in self._team_results),
+            "prior_team_count": len(self._teams),
+            "prior_usage": prior_usage,
+            "boss_hp_received": boss_stats.hp_received if boss_stats else 0,
+            "rng_state": _random.getstate(),
+        }
+
+    def execute_from_prefix(
+        self,
+        prefix_snap: Dict[str, Any],
+        next_team_units: List[UnitState],
+        next_team_memories: List[Any],
+    ) -> Dict[str, Any]:
+        """Resume a Co-op battle from a cached prefix snapshot and run ONLY the next team."""
+        import copy as _copy
+        import random as _random
+        _random.setstate(prefix_snap["rng_state"])
+        self.battlefield.enemy_team = _copy.deepcopy(prefix_snap["enemy_team"])
+        self._boss_stage = int(prefix_snap["boss_stage"])
+        self._boss_base_stats = dict(prefix_snap["boss_base_stats"])
+        self._boss_killed_count = int(prefix_snap["boss_killed_count"])
+        self._enemy_initial_resources = _copy.deepcopy(prefix_snap["enemy_initial_resources"])
+        self._prior_usage_override = dict(prefix_snap["prior_usage"])
+
+        # Seed boss hp_received in scoring tracker so delta calculation matches full run identically
+        boss = self._find_boss()
+        if boss and prefix_snap.get("boss_hp_received", 0):
+            st = self._scoring_tracker._get_or_create_stats(boss.unit_id, boss.name)
+            st.hp_received = int(prefix_snap["boss_hp_received"])
+
+        self.skill_service.set_battlefield(self.battlefield)
+        self.battlefield.current_trigger_phase = None
+
+        self._teams = [next_team_units]
+        self._team_memories = [list(next_team_memories)]
+        self._current_team_index = 0
+        self._setup_team_for_battle(0)
+        team_result = self._run_team_battle(0)
+        total_score = int(prefix_snap["prior_score"]) + int(team_result["damage_to_boss"])
+        return {
+            "result": "FINISHED",
+            "score": total_score,
+            "boss_stage": self._boss_stage,
+            "boss_killed_count": self._boss_killed_count,
+            "team_results": [team_result],
+            "total_turns": int(team_result["rounds_survived"]),
+            "is_composite_tactic": True,
+        }
+
     def _build_composite_rdps_result(self) -> Optional[dict]:
         """构建复合战术演习的 RDPS 结果（汇总所有队伍）"""
         if self._rdps_tracker is None:
@@ -667,14 +736,15 @@ class CompositeTacticController(BattleFlowController):
         - 第3次出现(重复2次): HP/ATK/DEF = 1
         """
         # 统计当前队伍之前各角色已出现的队伍数
-        prior_usage: Dict[int, int] = {}
-        for idx in range(team_index):
-            seen_in_team = set()
-            for unit in self._teams[idx]:
-                cid = getattr(unit, "character_id", None)
-                if cid is not None and cid not in seen_in_team:
-                    seen_in_team.add(cid)
-                    prior_usage[cid] = prior_usage.get(cid, 0) + 1
+        prior_usage: Dict[int, int] = dict(getattr(self, "_prior_usage_override", None) or {})
+        if not prior_usage:
+            for idx in range(team_index):
+                seen_in_team = set()
+                for unit in self._teams[idx]:
+                    cid = getattr(unit, "character_id", None)
+                    if cid is not None and cid not in seen_in_team:
+                        seen_in_team.add(cid)
+                        prior_usage[cid] = prior_usage.get(cid, 0) + 1
 
         for unit in self.battlefield.friend_team:
             cid = getattr(unit, "character_id", None)
