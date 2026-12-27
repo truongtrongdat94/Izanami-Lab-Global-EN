@@ -1,0 +1,4418 @@
+{
+  "seasons": [
+    {
+      "season": 101,
+      "label": "Mùa 1 - Challenge Lv.1 (Abysswaechter, HP 86,248, Debuff 0%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.0,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420151,
+            "name": "Watcher Sonar Type",
+            "level": 47,
+            "is_boss": false,
+            "hp": 49997,
+            "attack": 3934,
+            "defense": 3575,
+            "speed": 590,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130451,
+            "name": "Holovester",
+            "level": 47,
+            "is_boss": false,
+            "hp": 59244,
+            "attack": 6642,
+            "defense": 3064,
+            "speed": 481,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373308,
+            "name": "Chiyuru Tsukigase",
+            "level": 47,
+            "is_boss": false,
+            "hp": 30673,
+            "attack": 12306,
+            "defense": 5407,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151551,
+            "name": "Abysswaechter",
+            "level": 67,
+            "is_boss": true,
+            "hp": 86248,
+            "attack": 5829,
+            "defense": 6330,
+            "speed": 392,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160351,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 47,
+            "is_boss": false,
+            "hp": 54261,
+            "attack": 4295,
+            "defense": 3575,
+            "speed": 546,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 102,
+      "label": "Mùa 1 - Challenge Lv.2 (Abysswaechter, HP 90,788, Debuff 10%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.1,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420152,
+            "name": "Watcher Sonar Type",
+            "level": 52,
+            "is_boss": false,
+            "hp": 52629,
+            "attack": 4319,
+            "defense": 3925,
+            "speed": 595,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130452,
+            "name": "Holovester",
+            "level": 52,
+            "is_boss": false,
+            "hp": 62363,
+            "attack": 7292,
+            "defense": 3364,
+            "speed": 486,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373309,
+            "name": "Chiyuru Tsukigase",
+            "level": 52,
+            "is_boss": false,
+            "hp": 32288,
+            "attack": 12306,
+            "defense": 5407,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151552,
+            "name": "Abysswaechter",
+            "level": 72,
+            "is_boss": true,
+            "hp": 90788,
+            "attack": 6239,
+            "defense": 6775,
+            "speed": 397,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160352,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 52,
+            "is_boss": false,
+            "hp": 57117,
+            "attack": 4715,
+            "defense": 3925,
+            "speed": 551,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 103,
+      "label": "Mùa 1 - Challenge Lv.3 (Abysswaechter, HP 95,567, Debuff 10%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.1,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420153,
+            "name": "Watcher Sonar Type",
+            "level": 57,
+            "is_boss": false,
+            "hp": 55399,
+            "attack": 4704,
+            "defense": 4275,
+            "speed": 600,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130453,
+            "name": "Holovester",
+            "level": 57,
+            "is_boss": false,
+            "hp": 65646,
+            "attack": 7942,
+            "defense": 3664,
+            "speed": 491,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373310,
+            "name": "Chiyuru Tsukigase",
+            "level": 57,
+            "is_boss": false,
+            "hp": 33988,
+            "attack": 12306,
+            "defense": 5407,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151553,
+            "name": "Abysswaechter",
+            "level": 77,
+            "is_boss": true,
+            "hp": 95567,
+            "attack": 6649,
+            "defense": 7220,
+            "speed": 402,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160353,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 57,
+            "is_boss": false,
+            "hp": 60124,
+            "attack": 5135,
+            "defense": 4275,
+            "speed": 556,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 104,
+      "label": "Mùa 1 - Challenge Lv.4 (Abysswaechter, HP 100,597, Debuff 15%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.15,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420154,
+            "name": "Watcher Sonar Type",
+            "level": 62,
+            "is_boss": false,
+            "hp": 58315,
+            "attack": 5089,
+            "defense": 4625,
+            "speed": 605,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130454,
+            "name": "Holovester",
+            "level": 62,
+            "is_boss": false,
+            "hp": 69102,
+            "attack": 8592,
+            "defense": 3964,
+            "speed": 496,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373311,
+            "name": "Chiyuru Tsukigase",
+            "level": 62,
+            "is_boss": false,
+            "hp": 35777,
+            "attack": 12306,
+            "defense": 5407,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151554,
+            "name": "Abysswaechter",
+            "level": 82,
+            "is_boss": true,
+            "hp": 100597,
+            "attack": 7059,
+            "defense": 7665,
+            "speed": 407,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160354,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 62,
+            "is_boss": false,
+            "hp": 63289,
+            "attack": 5555,
+            "defense": 4625,
+            "speed": 561,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 105,
+      "label": "Mùa 1 - Challenge Lv.5 (Abysswaechter, HP 105,892, Debuff 15%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.15,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420155,
+            "name": "Watcher Sonar Type",
+            "level": 67,
+            "is_boss": false,
+            "hp": 61385,
+            "attack": 5474,
+            "defense": 4975,
+            "speed": 610,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130455,
+            "name": "Holovester",
+            "level": 67,
+            "is_boss": false,
+            "hp": 72739,
+            "attack": 9242,
+            "defense": 4264,
+            "speed": 501,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373312,
+            "name": "Chiyuru Tsukigase",
+            "level": 67,
+            "is_boss": false,
+            "hp": 37660,
+            "attack": 12306,
+            "defense": 5407,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151555,
+            "name": "Abysswaechter",
+            "level": 87,
+            "is_boss": true,
+            "hp": 105892,
+            "attack": 7469,
+            "defense": 8110,
+            "speed": 412,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160355,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 67,
+            "is_boss": false,
+            "hp": 66621,
+            "attack": 5975,
+            "defense": 4975,
+            "speed": 566,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 106,
+      "label": "Mùa 1 - Challenge Lv.6 (Abysswaechter, HP 129,287, Debuff 20%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.2,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420156,
+            "name": "Watcher Sonar Type",
+            "level": 77,
+            "is_boss": false,
+            "hp": 69077,
+            "attack": 6244,
+            "defense": 5675,
+            "speed": 620,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130456,
+            "name": "Holovester",
+            "level": 77,
+            "is_boss": false,
+            "hp": 81927,
+            "attack": 10542,
+            "defense": 4864,
+            "speed": 511,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373313,
+            "name": "Chiyuru Tsukigase",
+            "level": 77,
+            "is_boss": false,
+            "hp": 43303,
+            "attack": 13159,
+            "defense": 6182,
+            "speed": 589,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151556,
+            "name": "Abysswaechter",
+            "level": 99,
+            "is_boss": true,
+            "hp": 129287,
+            "attack": 8453,
+            "defense": 9178,
+            "speed": 424,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160356,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 77,
+            "is_boss": false,
+            "hp": 75032,
+            "attack": 6815,
+            "defense": 5675,
+            "speed": 576,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 107,
+      "label": "Mùa 1 - Challenge Lv.7 (Abysswaechter, HP 696,054, Debuff 20%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.2,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420157,
+            "name": "Watcher Sonar Type",
+            "level": 94,
+            "is_boss": false,
+            "hp": 92955,
+            "attack": 7945,
+            "defense": 7162,
+            "speed": 648,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130457,
+            "name": "Holovester",
+            "level": 94,
+            "is_boss": false,
+            "hp": 109642,
+            "attack": 13343,
+            "defense": 6179,
+            "speed": 537,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373314,
+            "name": "Chiyuru Tsukigase",
+            "level": 94,
+            "is_boss": false,
+            "hp": 56361,
+            "attack": 16555,
+            "defense": 7984,
+            "speed": 599,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151557,
+            "name": "Abysswaechter",
+            "level": 108,
+            "is_boss": true,
+            "hp": 696054,
+            "attack": 9640,
+            "defense": 10537,
+            "speed": 433,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160357,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 94,
+            "is_boss": false,
+            "hp": 100482,
+            "attack": 8730,
+            "defense": 7162,
+            "speed": 604,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 108,
+      "label": "Mùa 1 - Challenge Lv.8 (Abysswaechter, HP 1,016,718, Debuff 30%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.3,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420158,
+            "name": "Watcher Sonar Type",
+            "level": 117,
+            "is_boss": false,
+            "hp": 115048,
+            "attack": 9808,
+            "defense": 8841,
+            "speed": 671,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130458,
+            "name": "Holovester",
+            "level": 117,
+            "is_boss": false,
+            "hp": 135680,
+            "attack": 16471,
+            "defense": 7628,
+            "speed": 560,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373315,
+            "name": "Chiyuru Tsukigase",
+            "level": 117,
+            "is_boss": false,
+            "hp": 70420,
+            "attack": 20364,
+            "defense": 9954,
+            "speed": 622,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151558,
+            "name": "Abysswaechter",
+            "level": 134,
+            "is_boss": true,
+            "hp": 1016718,
+            "attack": 11876,
+            "defense": 12981,
+            "speed": 459,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e118205",
+            "skill_ids": [
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160358,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 117,
+            "is_boss": false,
+            "hp": 124333,
+            "attack": 10777,
+            "defense": 8841,
+            "speed": 627,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 109,
+      "label": "Mùa 1 - Challenge Lv.9 (Abysswaechter, HP 1,916,383, Debuff 30%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.3,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420159,
+            "name": "Watcher Sonar Type",
+            "level": 158,
+            "is_boss": false,
+            "hp": 146961,
+            "attack": 13619,
+            "defense": 12323,
+            "speed": 728,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130459,
+            "name": "Holovester",
+            "level": 158,
+            "is_boss": false,
+            "hp": 175074,
+            "attack": 23179,
+            "defense": 10697,
+            "speed": 614,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373316,
+            "name": "Chiyuru Tsukigase",
+            "level": 158,
+            "is_boss": false,
+            "hp": 92945,
+            "attack": 26332,
+            "defense": 13143,
+            "speed": 648,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151559,
+            "name": "Abysswaechter",
+            "level": 163,
+            "is_boss": true,
+            "hp": 1916383,
+            "attack": 15038,
+            "defense": 16378,
+            "speed": 488,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e118205",
+            "skill_ids": [
+              210097,
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "210097": 10,
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160359,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 158,
+            "is_boss": false,
+            "hp": 160515,
+            "attack": 15075,
+            "defense": 12323,
+            "speed": 683,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 110,
+      "label": "Mùa 1 - Challenge Lv.10 (Abysswaechter, HP 2,735,116, Debuff 40%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.4,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420160,
+            "name": "Watcher Sonar Type",
+            "level": 191,
+            "is_boss": false,
+            "hp": 193674,
+            "attack": 17171,
+            "defense": 15608,
+            "speed": 771,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130460,
+            "name": "Holovester",
+            "level": 191,
+            "is_boss": false,
+            "hp": 229614,
+            "attack": 29071,
+            "defense": 13460,
+            "speed": 655,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373317,
+            "name": "Chiyuru Tsukigase",
+            "level": 191,
+            "is_boss": false,
+            "hp": 117286,
+            "attack": 32991,
+            "defense": 16553,
+            "speed": 692,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 10,
+              "220154": 10,
+              "220155": 10,
+              "230141": 10,
+              "230142": 10
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151560,
+            "name": "Abysswaechter",
+            "level": 203,
+            "is_boss": true,
+            "hp": 2735116,
+            "attack": 19467,
+            "defense": 21331,
+            "speed": 528,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e118205",
+            "skill_ids": [
+              210097,
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "210097": 10,
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160360,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 191,
+            "is_boss": false,
+            "hp": 210626,
+            "attack": 18926,
+            "defense": 15608,
+            "speed": 725,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 111,
+      "label": "Mùa 1 - Challenge Lv.11 (Abysswaechter, HP 4,553,873, Debuff 40%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.4,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420161,
+            "name": "Watcher Sonar Type",
+            "level": 222,
+            "is_boss": false,
+            "hp": 221825,
+            "attack": 20802,
+            "defense": 18769,
+            "speed": 825,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130461,
+            "name": "Holovester",
+            "level": 222,
+            "is_boss": false,
+            "hp": 263462,
+            "attack": 35049,
+            "defense": 16056,
+            "speed": 704,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373318,
+            "name": "Chiyuru Tsukigase",
+            "level": 222,
+            "is_boss": false,
+            "hp": 128904,
+            "attack": 35975,
+            "defense": 18178,
+            "speed": 695,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 11,
+              "220154": 11,
+              "220155": 11,
+              "230141": 11,
+              "230142": 11
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151561,
+            "name": "Abysswaechter",
+            "level": 230,
+            "is_boss": true,
+            "hp": 4553873,
+            "attack": 22942,
+            "defense": 25051,
+            "speed": 555,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e118205",
+            "skill_ids": [
+              210097,
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "210097": 10,
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160361,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 222,
+            "is_boss": false,
+            "hp": 241773,
+            "attack": 22838,
+            "defense": 18769,
+            "speed": 776,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 112,
+      "label": "Mùa 1 - Challenge Lv.12 (Abysswaechter, HP 6,262,020, Debuff 50%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.5,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420162,
+            "name": "Watcher Sonar Type",
+            "level": 261,
+            "is_boss": false,
+            "hp": 262840,
+            "attack": 24390,
+            "defense": 22006,
+            "speed": 864,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130462,
+            "name": "Holovester",
+            "level": 261,
+            "is_boss": false,
+            "hp": 311963,
+            "attack": 41094,
+            "defense": 18825,
+            "speed": 743,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373319,
+            "name": "Chiyuru Tsukigase",
+            "level": 261,
+            "is_boss": false,
+            "hp": 143910,
+            "attack": 40127,
+            "defense": 20290,
+            "speed": 726,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 15,
+              "220154": 15,
+              "220155": 15,
+              "230141": 15,
+              "230142": 15
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151562,
+            "name": "Abysswaechter",
+            "level": 261,
+            "is_boss": true,
+            "hp": 6262020,
+            "attack": 25980,
+            "defense": 28368,
+            "speed": 586,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e118205",
+            "skill_ids": [
+              210097,
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "210097": 10,
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160362,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 261,
+            "is_boss": false,
+            "hp": 286280,
+            "attack": 26777,
+            "defense": 22006,
+            "speed": 815,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 1,
+      "label": "Mùa 1 - ENDLESS (Abysswaechter, Debuff 50%)",
+      "name": "1st Joint Tactical Exercise",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": true,
+        "exhaustion_debuff": 0.5,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 107420163,
+            "name": "Watcher Sonar Type",
+            "level": 261,
+            "is_boss": false,
+            "hp": 262840,
+            "attack": 24390,
+            "defense": 22006,
+            "speed": 864,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 2,
+            "type": 2,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e107402",
+            "skill_ids": [
+              220036,
+              230031,
+              230038,
+              230376
+            ],
+            "skill_levels": {
+              "220036": 10,
+              "230031": 10,
+              "230038": 10,
+              "230376": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 124130463,
+            "name": "Holovester",
+            "level": 261,
+            "is_boss": false,
+            "hp": 311963,
+            "attack": 41094,
+            "defense": 18825,
+            "speed": 743,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e124103",
+            "skill_ids": [
+              220119,
+              220120,
+              230107,
+              230108
+            ],
+            "skill_levels": {
+              "220119": 10,
+              "220120": 10,
+              "230107": 10,
+              "230108": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 373320,
+            "name": "Chiyuru Tsukigase",
+            "level": 261,
+            "is_boss": false,
+            "hp": 143910,
+            "attack": 40127,
+            "defense": 20290,
+            "speed": 726,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 3,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "102301",
+            "skill_ids": [
+              210031,
+              220154,
+              220155,
+              230141,
+              230142
+            ],
+            "skill_levels": {
+              "210031": 15,
+              "220154": 15,
+              "220155": 15,
+              "230141": 15,
+              "230142": 15
+            }
+          },
+          {
+            "slot": 5,
+            "position": 5,
+            "enemy_id": 118151563,
+            "name": "Abysswaechter",
+            "level": 261,
+            "is_boss": true,
+            "hp": 6262020,
+            "attack": 25980,
+            "defense": 28368,
+            "speed": 586,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 3,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e118205",
+            "skill_ids": [
+              210097,
+              220068,
+              220069,
+              230029,
+              230377
+            ],
+            "skill_levels": {
+              "210097": 10,
+              "220068": 10,
+              "220069": 10,
+              "230029": 10,
+              "230377": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 156160363,
+            "name": "Warden Drill Type_Outlaw Color",
+            "level": 261,
+            "is_boss": false,
+            "hp": 286280,
+            "attack": 26777,
+            "defense": 22006,
+            "speed": 815,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 3,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e156100",
+            "skill_ids": [
+              220024,
+              220048,
+              230027,
+              230325
+            ],
+            "skill_levels": {
+              "220024": 10,
+              "220048": 10,
+              "230027": 10,
+              "230325": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 201,
+      "label": "Mùa 2 - Challenge Lv.1 (GranGaldon, HP 176,352, Debuff 0%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.0,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150551,
+            "name": "Galdshell",
+            "level": 36,
+            "is_boss": false,
+            "hp": 26555,
+            "attack": 5975,
+            "defense": 2927,
+            "speed": 535,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141651,
+            "name": "GranGaldon",
+            "level": 36,
+            "is_boss": true,
+            "hp": 176352,
+            "attack": 5212,
+            "defense": 5052,
+            "speed": 318,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110351,
+            "name": "Planeno",
+            "level": 36,
+            "is_boss": false,
+            "hp": 30262,
+            "attack": 4249,
+            "defense": 2004,
+            "speed": 383,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260551,
+            "name": "Galdhorn",
+            "level": 36,
+            "is_boss": false,
+            "hp": 26966,
+            "attack": 5975,
+            "defense": 2927,
+            "speed": 535,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512419,
+            "name": "Dorothea Kirkland",
+            "level": 36,
+            "is_boss": false,
+            "hp": 40927,
+            "attack": 11709,
+            "defense": 5473,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 202,
+      "label": "Mùa 2 - Challenge Lv.2 (GranGaldon, HP 185,634, Debuff 10%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.1,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150552,
+            "name": "Galdshell",
+            "level": 41,
+            "is_boss": false,
+            "hp": 27953,
+            "attack": 6720,
+            "defense": 3292,
+            "speed": 540,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141652,
+            "name": "GranGaldon",
+            "level": 41,
+            "is_boss": true,
+            "hp": 185634,
+            "attack": 5862,
+            "defense": 5682,
+            "speed": 323,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110352,
+            "name": "Planeno",
+            "level": 41,
+            "is_boss": false,
+            "hp": 31855,
+            "attack": 4779,
+            "defense": 2254,
+            "speed": 388,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260552,
+            "name": "Galdhorn",
+            "level": 41,
+            "is_boss": false,
+            "hp": 28386,
+            "attack": 6720,
+            "defense": 3292,
+            "speed": 540,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512420,
+            "name": "Dorothea Kirkland",
+            "level": 41,
+            "is_boss": false,
+            "hp": 43082,
+            "attack": 11709,
+            "defense": 5473,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 203,
+      "label": "Mùa 2 - Challenge Lv.3 (GranGaldon, HP 195,405, Debuff 10%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.1,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150553,
+            "name": "Galdshell",
+            "level": 46,
+            "is_boss": false,
+            "hp": 29425,
+            "attack": 7465,
+            "defense": 3657,
+            "speed": 545,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141653,
+            "name": "GranGaldon",
+            "level": 46,
+            "is_boss": true,
+            "hp": 195405,
+            "attack": 6512,
+            "defense": 6312,
+            "speed": 328,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110353,
+            "name": "Planeno",
+            "level": 46,
+            "is_boss": false,
+            "hp": 33532,
+            "attack": 5309,
+            "defense": 2504,
+            "speed": 393,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260553,
+            "name": "Galdhorn",
+            "level": 46,
+            "is_boss": false,
+            "hp": 29880,
+            "attack": 7465,
+            "defense": 3657,
+            "speed": 545,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512421,
+            "name": "Dorothea Kirkland",
+            "level": 46,
+            "is_boss": false,
+            "hp": 45350,
+            "attack": 11709,
+            "defense": 5473,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 204,
+      "label": "Mùa 2 - Challenge Lv.4 (GranGaldon, HP 205,690, Debuff 15%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.15,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150554,
+            "name": "Galdshell",
+            "level": 51,
+            "is_boss": false,
+            "hp": 30974,
+            "attack": 8210,
+            "defense": 4022,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141654,
+            "name": "GranGaldon",
+            "level": 51,
+            "is_boss": true,
+            "hp": 205690,
+            "attack": 7162,
+            "defense": 6942,
+            "speed": 333,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110354,
+            "name": "Planeno",
+            "level": 51,
+            "is_boss": false,
+            "hp": 35297,
+            "attack": 5839,
+            "defense": 2754,
+            "speed": 398,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260554,
+            "name": "Galdhorn",
+            "level": 51,
+            "is_boss": false,
+            "hp": 31453,
+            "attack": 8210,
+            "defense": 4022,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512422,
+            "name": "Dorothea Kirkland",
+            "level": 51,
+            "is_boss": false,
+            "hp": 47737,
+            "attack": 11709,
+            "defense": 5473,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 205,
+      "label": "Mùa 2 - Challenge Lv.5 (GranGaldon, HP 216,516, Debuff 15%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.15,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150555,
+            "name": "Galdshell",
+            "level": 56,
+            "is_boss": false,
+            "hp": 32605,
+            "attack": 8955,
+            "defense": 4387,
+            "speed": 555,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141655,
+            "name": "GranGaldon",
+            "level": 56,
+            "is_boss": true,
+            "hp": 216516,
+            "attack": 7812,
+            "defense": 7572,
+            "speed": 338,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110355,
+            "name": "Planeno",
+            "level": 56,
+            "is_boss": false,
+            "hp": 37155,
+            "attack": 6369,
+            "defense": 3004,
+            "speed": 403,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260555,
+            "name": "Galdhorn",
+            "level": 56,
+            "is_boss": false,
+            "hp": 33109,
+            "attack": 8955,
+            "defense": 4387,
+            "speed": 555,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512423,
+            "name": "Dorothea Kirkland",
+            "level": 56,
+            "is_boss": false,
+            "hp": 50250,
+            "attack": 11709,
+            "defense": 5473,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 206,
+      "label": "Mùa 2 - Challenge Lv.6 (GranGaldon, HP 516,255, Debuff 20%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.2,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150556,
+            "name": "Galdshell",
+            "level": 65,
+            "is_boss": false,
+            "hp": 38644,
+            "attack": 10296,
+            "defense": 5044,
+            "speed": 564,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141656,
+            "name": "GranGaldon",
+            "level": 65,
+            "is_boss": true,
+            "hp": 516255,
+            "attack": 8982,
+            "defense": 8706,
+            "speed": 347,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110356,
+            "name": "Planeno",
+            "level": 65,
+            "is_boss": false,
+            "hp": 44011,
+            "attack": 7323,
+            "defense": 3454,
+            "speed": 412,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260556,
+            "name": "Galdhorn",
+            "level": 65,
+            "is_boss": false,
+            "hp": 39217,
+            "attack": 10296,
+            "defense": 5044,
+            "speed": 564,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512424,
+            "name": "Dorothea Kirkland",
+            "level": 65,
+            "is_boss": false,
+            "hp": 58764,
+            "attack": 12556,
+            "defense": 6249,
+            "speed": 550,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 2,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 207,
+      "label": "Mùa 2 - Challenge Lv.7 (GranGaldon, HP 1,099,944, Debuff 20%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.2,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150557,
+            "name": "Galdshell",
+            "level": 82,
+            "is_boss": false,
+            "hp": 50782,
+            "attack": 13434,
+            "defense": 6547,
+            "speed": 592,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141657,
+            "name": "GranGaldon",
+            "level": 82,
+            "is_boss": true,
+            "hp": 1099944,
+            "attack": 11711,
+            "defense": 11367,
+            "speed": 370,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110357,
+            "name": "Planeno",
+            "level": 82,
+            "is_boss": false,
+            "hp": 58171,
+            "attack": 9558,
+            "defense": 4478,
+            "speed": 436,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260557,
+            "name": "Galdhorn",
+            "level": 82,
+            "is_boss": false,
+            "hp": 51557,
+            "attack": 13434,
+            "defense": 6547,
+            "speed": 592,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512425,
+            "name": "Dorothea Kirkland",
+            "level": 82,
+            "is_boss": false,
+            "hp": 72264,
+            "attack": 15915,
+            "defense": 8055,
+            "speed": 560,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 208,
+      "label": "Mùa 2 - Challenge Lv.8 (GranGaldon, HP 1,463,092, Debuff 30%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.3,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150558,
+            "name": "Galdshell",
+            "level": 109,
+            "is_boss": false,
+            "hp": 63914,
+            "attack": 17646,
+            "defense": 8599,
+            "speed": 619,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141658,
+            "name": "GranGaldon",
+            "level": 104,
+            "is_boss": true,
+            "hp": 1463092,
+            "attack": 14703,
+            "defense": 14271,
+            "speed": 392,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e173104",
+            "skill_ids": [
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110358,
+            "name": "Planeno",
+            "level": 109,
+            "is_boss": false,
+            "hp": 73256,
+            "attack": 12555,
+            "defense": 5882,
+            "speed": 463,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260558,
+            "name": "Galdhorn",
+            "level": 109,
+            "is_boss": false,
+            "hp": 64920,
+            "attack": 17646,
+            "defense": 8599,
+            "speed": 619,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512426,
+            "name": "Dorothea Kirkland",
+            "level": 109,
+            "is_boss": false,
+            "hp": 86329,
+            "attack": 19649,
+            "defense": 10032,
+            "speed": 582,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 2,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 209,
+      "label": "Mùa 2 - Challenge Lv.9 (GranGaldon, HP 2,408,612, Debuff 30%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.3,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150559,
+            "name": "Galdshell",
+            "level": 148,
+            "is_boss": false,
+            "hp": 86926,
+            "attack": 24943,
+            "defense": 12169,
+            "speed": 673,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141659,
+            "name": "GranGaldon",
+            "level": 131,
+            "is_boss": true,
+            "hp": 2408612,
+            "attack": 19318,
+            "defense": 18647,
+            "speed": 427,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e173104",
+            "skill_ids": [
+              210157,
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "210157": 10,
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110359,
+            "name": "Planeno",
+            "level": 148,
+            "is_boss": false,
+            "hp": 99275,
+            "attack": 17645,
+            "defense": 8364,
+            "speed": 513,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260559,
+            "name": "Galdhorn",
+            "level": 148,
+            "is_boss": false,
+            "hp": 88389,
+            "attack": 24943,
+            "defense": 12169,
+            "speed": 673,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512427,
+            "name": "Dorothea Kirkland",
+            "level": 148,
+            "is_boss": false,
+            "hp": 104546,
+            "attack": 25533,
+            "defense": 13230,
+            "speed": 606,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 210,
+      "label": "Mùa 2 - Challenge Lv.10 (GranGaldon, HP 2,866,453, Debuff 40%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.4,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150560,
+            "name": "Galdshell",
+            "level": 191,
+            "is_boss": false,
+            "hp": 114207,
+            "attack": 33364,
+            "defense": 16388,
+            "speed": 725,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141660,
+            "name": "GranGaldon",
+            "level": 162,
+            "is_boss": true,
+            "hp": 2866453,
+            "attack": 24750,
+            "defense": 24084,
+            "speed": 463,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e173104",
+            "skill_ids": [
+              210157,
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "210157": 10,
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110360,
+            "name": "Planeno",
+            "level": 191,
+            "is_boss": false,
+            "hp": 130555,
+            "attack": 23610,
+            "defense": 11122,
+            "speed": 562,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260560,
+            "name": "Galdhorn",
+            "level": 191,
+            "is_boss": false,
+            "hp": 116231,
+            "attack": 33364,
+            "defense": 16388,
+            "speed": 725,
+            "critical_rate": 0.18000000715255737,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512428,
+            "name": "Dorothea Kirkland",
+            "level": 191,
+            "is_boss": false,
+            "hp": 124471,
+            "attack": 32052,
+            "defense": 16657,
+            "speed": 647,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 3,
+            "passive_point": 3,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 10,
+              "220228": 10,
+              "220229": 10,
+              "230232": 10,
+              "230233": 10
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 211,
+      "label": "Mùa 2 - Challenge Lv.11 (GranGaldon, HP 3,987,786, Debuff 40%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.4,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150561,
+            "name": "Galdshell",
+            "level": 196,
+            "is_boss": false,
+            "hp": 220260,
+            "attack": 35816,
+            "defense": 17412,
+            "speed": 750,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141661,
+            "name": "GranGaldon",
+            "level": 172,
+            "is_boss": true,
+            "hp": 3987786,
+            "attack": 27299,
+            "defense": 26592,
+            "speed": 485,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e173104",
+            "skill_ids": [
+              210157,
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "210157": 10,
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110361,
+            "name": "Planeno",
+            "level": 196,
+            "is_boss": false,
+            "hp": 250052,
+            "attack": 25412,
+            "defense": 12005,
+            "speed": 581,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260561,
+            "name": "Galdhorn",
+            "level": 196,
+            "is_boss": false,
+            "hp": 222490,
+            "attack": 35816,
+            "defense": 17412,
+            "speed": 750,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512429,
+            "name": "Dorothea Kirkland",
+            "level": 196,
+            "is_boss": false,
+            "hp": 236181,
+            "attack": 35016,
+            "defense": 18284,
+            "speed": 650,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 11,
+              "220228": 11,
+              "220229": 11,
+              "230232": 11,
+              "230233": 11
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 212,
+      "label": "Mùa 2 - Challenge Lv.12 (GranGaldon, HP 4,541,682, Debuff 50%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": false,
+        "exhaustion_debuff": 0.5,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150562,
+            "name": "Galdshell",
+            "level": 230,
+            "is_boss": false,
+            "hp": 359833,
+            "attack": 41902,
+            "defense": 20370,
+            "speed": 784,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141662,
+            "name": "GranGaldon",
+            "level": 195,
+            "is_boss": true,
+            "hp": 4541682,
+            "attack": 30864,
+            "defense": 30065,
+            "speed": 508,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e173104",
+            "skill_ids": [
+              210157,
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "210157": 10,
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110362,
+            "name": "Planeno",
+            "level": 230,
+            "is_boss": false,
+            "hp": 407332,
+            "attack": 29730,
+            "defense": 14045,
+            "speed": 615,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260562,
+            "name": "Galdhorn",
+            "level": 230,
+            "is_boss": false,
+            "hp": 362433,
+            "attack": 41902,
+            "defense": 20370,
+            "speed": 784,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512430,
+            "name": "Dorothea Kirkland",
+            "level": 230,
+            "is_boss": false,
+            "hp": 368016,
+            "attack": 39066,
+            "defense": 20407,
+            "speed": 679,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 15,
+              "220228": 15,
+              "220229": 15,
+              "230232": 15,
+              "230233": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "season": 2,
+      "label": "Mùa 2 - ENDLESS (GranGaldon, Debuff 50%)",
+      "name": "2nd CO-OP EXERCISES MISSION",
+      "endless": {
+        "max_turn": 5,
+        "is_endless": true,
+        "exhaustion_debuff": 0.5,
+        "enemies": [
+          {
+            "slot": 1,
+            "position": 1,
+            "enemy_id": 174150563,
+            "name": "Galdshell",
+            "level": 230,
+            "is_boss": false,
+            "hp": 359833,
+            "attack": 41902,
+            "defense": 20370,
+            "speed": 784,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 5,
+            "type": 1,
+            "role_type": 5,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174100",
+            "skill_ids": [
+              220530,
+              220531,
+              230566,
+              230567
+            ],
+            "skill_levels": {
+              "220530": 10,
+              "220531": 10,
+              "230566": 10,
+              "230567": 10
+            }
+          },
+          {
+            "slot": 2,
+            "position": 2,
+            "enemy_id": 173141663,
+            "name": "GranGaldon",
+            "level": 195,
+            "is_boss": true,
+            "hp": 4541682,
+            "attack": 30864,
+            "defense": 30065,
+            "speed": 508,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 4,
+            "type": 1,
+            "role_type": 3,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e173104",
+            "skill_ids": [
+              210157,
+              220528,
+              220529,
+              230564,
+              230565
+            ],
+            "skill_levels": {
+              "210157": 10,
+              "220528": 10,
+              "220529": 10,
+              "230564": 10,
+              "230565": 10
+            }
+          },
+          {
+            "slot": 3,
+            "position": 3,
+            "enemy_id": 151110363,
+            "name": "Planeno",
+            "level": 230,
+            "is_boss": false,
+            "hp": 407332,
+            "attack": 29730,
+            "defense": 14045,
+            "speed": 615,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 1,
+            "type": 2,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e151101",
+            "skill_ids": [
+              220267,
+              220268,
+              230275,
+              230563
+            ],
+            "skill_levels": {
+              "220267": 10,
+              "220268": 10,
+              "230275": 10,
+              "230563": 10
+            }
+          },
+          {
+            "slot": 4,
+            "position": 4,
+            "enemy_id": 174260563,
+            "name": "Galdhorn",
+            "level": 230,
+            "is_boss": false,
+            "hp": 362433,
+            "attack": 41902,
+            "defense": 20370,
+            "speed": 784,
+            "critical_rate": 0.20000000298023224,
+            "attribute": 6,
+            "type": 1,
+            "role_type": 4,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "e174200",
+            "skill_ids": [
+              220532,
+              220533,
+              230568,
+              230569
+            ],
+            "skill_levels": {
+              "220532": 10,
+              "220533": 10,
+              "230568": 10,
+              "230569": 10
+            }
+          },
+          {
+            "slot": 6,
+            "position": 6,
+            "enemy_id": 512431,
+            "name": "Dorothea Kirkland",
+            "level": 230,
+            "is_boss": false,
+            "hp": 368016,
+            "attack": 39066,
+            "defense": 20407,
+            "speed": 679,
+            "critical_rate": 0.15000000596046448,
+            "attribute": 4,
+            "type": 2,
+            "role_type": 2,
+            "action_point": 4,
+            "passive_point": 4,
+            "asset_id": "121302",
+            "skill_ids": [
+              210053,
+              220228,
+              220229,
+              230232,
+              230233
+            ],
+            "skill_levels": {
+              "210053": 15,
+              "220228": 15,
+              "220229": 15,
+              "230232": 15,
+              "230233": 15
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

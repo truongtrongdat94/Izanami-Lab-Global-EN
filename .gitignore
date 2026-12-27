@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.bak
+*.log
+*.bin
+*.har
+logs/
+reports/
+accounts/
+char_config.json
+global_config.json
+ui_config.json
+owned_memories.json
+favorites.json
+accounts.json

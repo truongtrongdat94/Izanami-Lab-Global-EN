@@ -1,0 +1,5162 @@
+{
+  "10001": {
+    "memory_id": 10001,
+    "name": "Shopping for Three",
+    "description": "Heck yes! I wanna get parfaits, pancakes, and steak! Everything!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400046
+      }
+    ]
+  },
+  "10002": {
+    "memory_id": 10002,
+    "name": "Group Photo Memories",
+    "description": "Oh yeah, I just remembered. I'll show you something fun.\\nThis picture was taken just a while after we made the team. Aren't we cute?",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400047
+      }
+    ]
+  },
+  "10003": {
+    "memory_id": 10003,
+    "name": "How to Stop the Drills",
+    "description": "Hmm, it's really soft. Jiggle-jiggle.\\nAhh, mm, ngh… Ch-Chiyuru…",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400048
+      }
+    ]
+  },
+  "10004": {
+    "memory_id": 10004,
+    "name": "Pre-Class A's Bond",
+    "description": "Yay! We did it! We won! Great job, everyone! I'm so glad I'm on this team!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400060
+      }
+    ]
+  },
+  "10005": {
+    "memory_id": 10005,
+    "name": "Result of a Misunderstanding",
+    "description": "An explanation? Uh, it's not an ordinary haunted house. It's a house of terror. It'll get your heart racing and then give you a good scare.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 1,
+        "skill_master_id": 400072
+      }
+    ]
+  },
+  "10006": {
+    "memory_id": 10006,
+    "name": "Cooking & Girl Talk",
+    "description": "I'll eat it! Give me a bite! Ahh!\\nWhoa! That's pretty bold of you, going \"Ahh\" like that…",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400077
+      }
+    ]
+  },
+  "10007": {
+    "memory_id": 10007,
+    "name": "Help Stroll",
+    "description": "I help people with requests so they smile for me.\\nTheir smiles are nice and warm.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 8,
+        "skill_master_id": 400091
+      }
+    ]
+  },
+  "10008": {
+    "memory_id": 10008,
+    "name": "Liu Is Julia's…",
+    "description": "It's fine…\\nbut… how long are you going to keep squeezing, you perv?",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400095
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 5,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400096
+      }
+    ]
+  },
+  "10009": {
+    "memory_id": 10009,
+    "name": "Year's End Reflections",
+    "description": "Hehe… I don't often go to karaoke with others,\\nso I happened to recall it and got distracted.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400046
+      }
+    ]
+  },
+  "10010": {
+    "memory_id": 10010,
+    "name": "A Christmas Surprise",
+    "description": "Liu said to give you the gift I most want to give!\\nSo I'm giving you me!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400105
+      }
+    ]
+  },
+  "10011": {
+    "memory_id": 10011,
+    "name": "Chaotic Past",
+    "description": "You know, before I knew it…\\nChaos Maiden became the place where I belong.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400106
+      }
+    ]
+  },
+  "10012": {
+    "memory_id": 10012,
+    "name": "See You Anew",
+    "description": "No one will figure everything out at once.\\nThey'll slowly get to know the real me…",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400114
+      }
+    ]
+  },
+  "10013": {
+    "memory_id": 10013,
+    "name": "Another Mountain Rumor",
+    "description": "There are still many sights I haven't seen.\\nWould you… like to go see them with me?",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400118
+      }
+    ]
+  },
+  "10014": {
+    "memory_id": 10014,
+    "name": "Proof of Grit",
+    "description": "I simply determined that my abilities\\nwere a strong fit for Arcturus.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 8,
+        "skill_master_id": 400124
+      }
+    ]
+  },
+  "10015": {
+    "memory_id": 10015,
+    "name": "記憶に引っかかるもの",
+    "description": "ＭＧのことはもっとよく知っておきたいわね。\\n戦術機とすごく良く似てるけど、いろいろと違いがあるようだし。",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400046
+      }
+    ]
+  },
+  "10016": {
+    "memory_id": 10016,
+    "name": "Bumbling Chairwoman",
+    "description": "I really can't do anything right…\\nI was trying to help her, but you ended up helping both of us instead…",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400142
+      }
+    ]
+  },
+  "10017": {
+    "memory_id": 10017,
+    "name": "Live Mode",
+    "description": "Yeah, it's much better than I imagined. You all look great. Really brings out your personalities.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400149
+      }
+    ]
+  },
+  "10018": {
+    "memory_id": 10018,
+    "name": "Lubed-Up Sumo",
+    "description": "Super-Slippery Lube now on sale! This product was developed after a fateful meeting between two girls on the net, so give it a try in ladies' sumo!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400156
+      }
+    ]
+  },
+  "10019": {
+    "memory_id": 10019,
+    "name": "Maid Sleuths on the Case",
+    "description": "I've got you, thief! Now give back what you stole!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400158
+      }
+    ]
+  },
+  "10020": {
+    "memory_id": 10020,
+    "name": "Lies Upon Loneliness",
+    "description": "If I win, you have to whisper, \"I love you\" in my ear with all your heart!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400165
+      }
+    ]
+  },
+  "10021": {
+    "memory_id": 10021,
+    "name": "Indulge Me",
+    "description": "Everyone demands too much from you. No one will berate you for the occasional break.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400171
+      }
+    ]
+  },
+  "10022": {
+    "memory_id": 10022,
+    "name": "If It's Something I Share with You",
+    "description": "Th-Th-Th-That's...! Th-That's a maiden's secret!!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400178
+      }
+    ]
+  },
+  "10023": {
+    "memory_id": 10023,
+    "name": "学園対抗麻雀大会",
+    "description": "大会がペア戦なのよ！ 私が勝つから、あんたはただ座ってればいいわ！",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400187
+      }
+    ]
+  },
+  "20001": {
+    "memory_id": 20001,
+    "name": "Private Tutor",
+    "description": "It's just… I've been wondering if there's more I can do for everyone in Sirius Sugar…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 100,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400000
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400023
+      }
+    ]
+  },
+  "20002": {
+    "memory_id": 20002,
+    "name": "A New World",
+    "description": "If you'd like, I'd be happy to teach you\\neverything from the beginning.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 101,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400001
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400024
+      }
+    ]
+  },
+  "20003": {
+    "memory_id": 20003,
+    "name": "Unchanging",
+    "description": "Whoa, what a waste! Then come hang out with me! Yep, that's what we're doing. It's settled!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 102,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400002
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400025
+      }
+    ]
+  },
+  "20004": {
+    "memory_id": 20004,
+    "name": "Profits and Punishments",
+    "description": "A cute girl like me is asking for your help. You should feel lucky!\\nWell? Are you coming or not?!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 103,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400003
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400026
+      }
+    ]
+  },
+  "20005": {
+    "memory_id": 20005,
+    "name": "The Real Me",
+    "description": "I like silver pieces.\\nThey're subtle, and they match my hair color.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 104,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400004
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400027
+      }
+    ]
+  },
+  "20006": {
+    "memory_id": 20006,
+    "name": "Strictness and Kindness",
+    "description": "If being the bad guy\\nkeeps everyone safe, so be it.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 105,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400005
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": 105,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400028
+      }
+    ]
+  },
+  "20007": {
+    "memory_id": 20007,
+    "name": "A Girl Who Wants to Be Praised",
+    "description": "Oh… H-hello! I-I've been waiting for you!\\nI figured if I waited outside your room, you'd come out eventually…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 106,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400006
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400029
+      }
+    ]
+  },
+  "20008": {
+    "memory_id": 20008,
+    "name": "Planned Gratitude",
+    "description": "Sh-shut up! Don't say that name!\\nDid you read it or not?!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 107,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400007
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400030
+      }
+    ]
+  },
+  "20009": {
+    "memory_id": 20009,
+    "name": "The Best of Me I Want to Show",
+    "description": "H-hey! What are you laughing at?!\\nJust wait. I'll beat you yet!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 108,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400008
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400031
+      }
+    ]
+  },
+  "20010": {
+    "memory_id": 20010,
+    "name": "A Date My Way",
+    "description": "I'll leave it at that for now. Why spoil all the fun? I'll save the rest for our next date. Tell me then, okay?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 109,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400009
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400032
+      }
+    ]
+  },
+  "20011": {
+    "memory_id": 20011,
+    "name": "Dangerous Feelings",
+    "description": "Yep! These airsoft guns are the latest trend.\\nThey get you moving and help with pilot training!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 110,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400010
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": 110,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400033
+      }
+    ]
+  },
+  "20012": {
+    "memory_id": 20012,
+    "name": "Chaos Maiden's Support",
+    "description": "Honestly… You're hopeless.\\nI'll show you the way out. Follow me.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 111,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400011
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 7,
+        "skill_master_id": 400034
+      }
+    ]
+  },
+  "20013": {
+    "memory_id": 20013,
+    "name": "Facing My True Self",
+    "description": "This pleasure… This thrill… This exhilaration… I want to make it all mine!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 112,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400012
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400035
+      }
+    ]
+  },
+  "20014": {
+    "memory_id": 20014,
+    "name": "Where Are My Emotions?",
+    "description": "I looked around the shopping district, and this was what I wanted most.\\nI usually buy them myself, but having someone else buy one feels special.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 113,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400013
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400036
+      }
+    ]
+  },
+  "20015": {
+    "memory_id": 20015,
+    "name": "Scolding a Troublemaker",
+    "description": "Please… Don't leave me! Don't leave me all alone… Please don't abandon me!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 114,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400014
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400037
+      }
+    ]
+  },
+  "20016": {
+    "memory_id": 20016,
+    "name": "Beyond the Limit",
+    "description": "Mm… Mm… *Snore* *Snore*\\nI'm borrowing your bed.\nI can rest easy here.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 115,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400015
+      },
+      {
+        "character_attribute": 6,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400038
+      }
+    ]
+  },
+  "20017": {
+    "memory_id": 20017,
+    "name": "Flu-T's Super-Duper Cuteness",
+    "description": "Hating anything uncool and always cherishing your friends…\\nThat's the kind of free, unbound gyaru vibe I love so much!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 116,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400016
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400039
+      }
+    ]
+  },
+  "20018": {
+    "memory_id": 20018,
+    "name": "Energy-Saving, Cost-Effective Principles",
+    "description": "I'm not blushing! I-it's just the sunset!\\nHonestly… This isn't cost-efficient at all…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 117,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400017
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400040
+      }
+    ]
+  },
+  "20019": {
+    "memory_id": 20019,
+    "name": "What I Really Want",
+    "description": "For now, I want to give it my all at the academy. After all, I can make my friends and so many others smile…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 118,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400018
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 8,
+        "skill_master_id": 400041
+      }
+    ]
+  },
+  "20020": {
+    "memory_id": 20020,
+    "name": "I Want to Know Your Secret",
+    "description": "Besides, this is exactly the kind of fashion I love!\\nLeave it to me--I'll make sure you look great.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 119,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400019
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": 119,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400042
+      }
+    ]
+  },
+  "20021": {
+    "memory_id": 20021,
+    "name": "Fantasy Sculptor Rosie",
+    "description": "Come on, hurry! Never mind that. Giddyup!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 120,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400020
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400043
+      }
+    ]
+  },
+  "20022": {
+    "memory_id": 20022,
+    "name": "Noblesse Oblige",
+    "description": "These clothes are simply lovely! Look, they're all so cute! Hehe. Just looking at everything lifts my spirits.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 121,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400021
+      },
+      {
+        "character_attribute": 5,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400044
+      }
+    ]
+  },
+  "20023": {
+    "memory_id": 20023,
+    "name": "Ideal Maid",
+    "description": "Haha, it's not like me to worry like this, is it?\\nSorry for the pathetic display.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 129,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400022
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400045
+      }
+    ]
+  },
+  "20024": {
+    "memory_id": 20024,
+    "name": "What Heroes Need!",
+    "description": "Everyone gets into fights sometimes, even me.\\nBut you shouldn't hit people!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 130,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400061
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400027
+      }
+    ]
+  },
+  "20025": {
+    "memory_id": 20025,
+    "name": "Should Be, Want to Be",
+    "description": "I got deceived again…\\nI don't think I'm cut out to be a spy.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 131,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400062
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 7,
+        "skill_master_id": 400063
+      }
+    ]
+  },
+  "20026": {
+    "memory_id": 20026,
+    "name": "If It's for Everyone",
+    "description": "Found you! Huh? I thought you'd be here for sure… Where are you? Hey, come out, will you?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 128,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400064
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400065
+      }
+    ]
+  },
+  "20027": {
+    "memory_id": 20027,
+    "name": "Me, Now",
+    "description": "That's right. You won't be as tired if you run like that.\\nIf you don't get it, just come back and ask for advice whenever you want.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 127,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400066
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400067
+      }
+    ]
+  },
+  "20028": {
+    "memory_id": 20028,
+    "name": "Feelings of Gratitude",
+    "description": "I wanted to express my gratitude for leading us, Commander! Please stay with us forever!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400068
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400060
+      }
+    ]
+  },
+  "20029": {
+    "memory_id": 20029,
+    "name": "Mega-Cute Vampire Gyaru",
+    "description": "I-I was just changing! It's seriously no biggie!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 116,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400071
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400073
+      }
+    ]
+  },
+  "20030": {
+    "memory_id": 20030,
+    "name": "Unmoving Jiangshi",
+    "description": "Huh? Yep. That's why I've piled all this stuff on the bed.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 117,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400074
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400045
+      }
+    ]
+  },
+  "20031": {
+    "memory_id": 20031,
+    "name": "Our Diary",
+    "description": "It's nice to relax like this… It's nice to hang out with everyone too.\\nBut I'm glad to get some private time with you, Takeru.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 132,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400078
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400079
+      }
+    ]
+  },
+  "20032": {
+    "memory_id": 20032,
+    "name": "Memories We Seek",
+    "description": "The view from here is so peaceful…\\nI've never known a view like this… but I think it's what I've been fighting for.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 133,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400083
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400086
+      }
+    ]
+  },
+  "20033": {
+    "memory_id": 20033,
+    "name": "Things We Can Do Together",
+    "description": "Huh? Wait, isn't this the plushie from the store?! Takeru… are you sure you want to give this to me?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 134,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400084
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 3,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400085
+      }
+    ]
+  },
+  "20034": {
+    "memory_id": 20034,
+    "name": "Reivel's Temp Manager",
+    "description": "I usually do my own hair and makeup.\\nI always try to handle things myself if possible.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 138,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400087
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 8,
+        "skill_master_id": 400089
+      }
+    ]
+  },
+  "20035": {
+    "memory_id": 20035,
+    "name": "Our Big Diet Plan!",
+    "description": "Mmmm… *Munch*\\nEhehe… So tasty… I can't… eat anymore…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 139,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400088
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400090
+      }
+    ]
+  },
+  "20036": {
+    "memory_id": 20036,
+    "name": "Special Feelings",
+    "description": "Only the moon and the stars.\\nBut… I think I understand why looking at the sky together, all six of us, is special.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 113,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400013
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400094
+      }
+    ]
+  },
+  "20037": {
+    "memory_id": 20037,
+    "name": "No Pillow Fight Yet!",
+    "description": "Bring it on, Fee!\\nTricked you! I was aiming for Anis all along!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 110,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400099
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400086
+      }
+    ]
+  },
+  "20038": {
+    "memory_id": 20038,
+    "name": "Sharing a Snow-Lit Night",
+    "description": "I know I'm not playing fair…\\nbut can I at least have this moment with you?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 107,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400007
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400100
+      }
+    ]
+  },
+  "20039": {
+    "memory_id": 20039,
+    "name": "Flickering Flame",
+    "description": "It really is beautiful how it flickers in the darkness.\\nThere's something so calming about it.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 108,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400008
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400101
+      }
+    ]
+  },
+  "20040": {
+    "memory_id": 20040,
+    "name": "Sarcastic Thanks",
+    "description": "A loser like you can't do anything without me.\\nSo fine… I'll lend you a hand.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400056
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400104
+      }
+    ]
+  },
+  "20041": {
+    "memory_id": 20041,
+    "name": "Come",
+    "description": "It feels all warm and fuzzy…\\nYour head-pats are my favorite.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 140,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400107
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400108
+      }
+    ]
+  },
+  "20042": {
+    "memory_id": 20042,
+    "name": "Campus Tour for Rami's Siblings",
+    "description": "Okay, that's enough, you two.\\nNo fighting on the side of the road. We've got other people walking with us, right?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 103,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400110
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400111
+      }
+    ]
+  },
+  "20043": {
+    "memory_id": 20043,
+    "name": "New Year's Mochi Party!",
+    "description": "Hey, how do I look?\\nReally? You're not getting bored of me?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 102,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400112
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400113
+      }
+    ]
+  },
+  "20044": {
+    "memory_id": 20044,
+    "name": "Mountain Fun",
+    "description": "Wh-what the heck?! I practiced so hard,\\nand I'm always doing drills too… Owwww!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 125,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400119
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400120
+      }
+    ]
+  },
+  "20045": {
+    "memory_id": 20045,
+    "name": "Heat, Humidity, and Care",
+    "description": "As a big sister… I want to\\nlook cool for my little siblings.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 126,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400121
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 5,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400096
+      }
+    ]
+  },
+  "20046": {
+    "memory_id": 20046,
+    "name": "A Momentary Break",
+    "description": "I've never seen a noodle dish like this before.\\nWhy, just looking at it is making me excited!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 121,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400021
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400125
+      }
+    ]
+  },
+  "20047": {
+    "memory_id": 20047,
+    "name": "Lucie's Landing",
+    "description": "Oh, honestly…\\nI'll keep looking out for you until you don't need me anymore.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 129,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400126
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400127
+      }
+    ]
+  },
+  "20048": {
+    "memory_id": 20048,
+    "name": "追憶のストライド",
+    "description": "起きなさい、白銀！\\nもうとっくに約束の時間は過ぎてるわよ！",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 135,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400130
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400133
+      }
+    ]
+  },
+  "20049": {
+    "memory_id": 20049,
+    "name": "コンティニューは二人で",
+    "description": "タケルもきっと驚くよ！じゃあ見ててね！\\nまずはこうやって後ろから前に紐を渡して……。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 136,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400131
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400134
+      }
+    ]
+  },
+  "20050": {
+    "memory_id": 20050,
+    "name": "焼きそばパン狂想曲",
+    "description": "携帯食にもバッチリ。冷めてても美味しい。完璧。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 137,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400132
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 1,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400135
+      }
+    ]
+  },
+  "20051": {
+    "memory_id": 20051,
+    "name": "Working Together",
+    "description": "In some ways, this is more embarrassing than being naked.\\nI thought there had been some mistake at first, but…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 100,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400145
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400138
+      }
+    ]
+  },
+  "20052": {
+    "memory_id": 20052,
+    "name": "I'm Okay Now",
+    "description": "In a real fight, I won't have time to hesitate…\\nso I have to master it now.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 104,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400139
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400086
+      }
+    ]
+  },
+  "20053": {
+    "memory_id": 20053,
+    "name": "Clumsy Kindness",
+    "description": "You don't have anywhere to go, right?\\nSo I'll give you somewhere to go.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 154,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400140
+      },
+      {
+        "character_attribute": 6,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400141
+      }
+    ]
+  },
+  "20054": {
+    "memory_id": 20054,
+    "name": "Me, For Once",
+    "description": "It's because I was selfish for the first time. I should've just said it earlier, huh?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 118,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400150
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400151
+      }
+    ]
+  },
+  "20055": {
+    "memory_id": 20055,
+    "name": "Tough Hurdle",
+    "description": "Just like how Justion inspired me, I want to inspire her.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 130,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400152
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 4,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400153
+      }
+    ]
+  },
+  "20056": {
+    "memory_id": 20056,
+    "name": "An Inappropriate Illustration",
+    "description": "Carina: Nice drawing. So that's how we look, I guess.\\nMao: An inappropriate drawing like this is against the rules! Who uploaded this?!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400154
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400060
+      }
+    ]
+  },
+  "20057": {
+    "memory_id": 20057,
+    "name": "PICO's Clean-Up",
+    "description": "Master! I've done a clean-up!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400155
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400157
+      }
+    ]
+  },
+  "20058": {
+    "memory_id": 20058,
+    "name": "Vice Chair Unmasked?",
+    "description": "I make sure to slack off most of the time so I have plenty of energy to burn when it counts.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 141,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400159
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400027
+      }
+    ]
+  },
+  "20059": {
+    "memory_id": 20059,
+    "name": "Forgotten Words",
+    "description": "I-I'm sorry for the trouble… Um, please don't move so much… o-or else…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 142,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400160
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400161
+      }
+    ]
+  },
+  "20060": {
+    "memory_id": 20060,
+    "name": "Gambling on Love",
+    "description": "I'd sooner accept the challenge myself than trouble you to do it for me.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 111,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400166
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400133
+      }
+    ]
+  },
+  "20061": {
+    "memory_id": 20061,
+    "name": "Lost Bunny",
+    "description": "I don't think we needed to get into a single locker together…",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 112,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400167
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400065
+      }
+    ]
+  },
+  "20062": {
+    "memory_id": 20062,
+    "name": "With Dad",
+    "description": "Um… I, uh… well… I'm sorry… I can't really talk about it.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 144,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400172
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400173
+      }
+    ]
+  },
+  "20063": {
+    "memory_id": 20063,
+    "name": "Mama Bear and Her Beloved Daughter",
+    "description": "I've transformed into Grizzly Moon for my daughter. In the name of the grizzly bear, I'll punish you.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 143,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400174
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400175
+      }
+    ]
+  },
+  "20064": {
+    "memory_id": 20064,
+    "name": "Nervous Performance",
+    "description": "I'm not Harriet right now...\nSince I'm not Harriet, I'm not embarrassed...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 123,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400179
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400180
+      }
+    ]
+  },
+  "20065": {
+    "memory_id": 20065,
+    "name": "I don't want to have regrets.",
+    "description": "I don't want to have any regrets! Kate and Harry.\nI don't want to leave anything unfinished with the friends who've become so important to me!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 122,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400181
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400182
+      }
+    ]
+  },
+  "20066": {
+    "memory_id": 20066,
+    "name": "Someday, to your sword...",
+    "description": "『Upon this sword, I shall strike down all that assails you.\nUpon this heart, I shall remain by your side.』",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 124,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400183
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400184
+      }
+    ]
+  },
+  "20067": {
+    "memory_id": 20067,
+    "name": "思い出と重ねて",
+    "description": "あ、ああ、いえ……申し訳ありません、この世界の…… その、商品名に不慣れなもので。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 148,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400188
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400094
+      }
+    ]
+  },
+  "20068": {
+    "memory_id": 20068,
+    "name": "一日お嬢様体験記",
+    "description": "うるさいって何だうるさいって！ あたしは……ちょっと考えが変わっただけだ！",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 149,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400189
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400190
+      }
+    ]
+  },
+  "20069": {
+    "memory_id": 20069,
+    "name": "夢のような結末を",
+    "description": "大人しくして。 ……これ以上、乱暴なことはしたくないわ。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 150,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400191
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400192
+      }
+    ]
+  },
+  "20070": {
+    "memory_id": 20070,
+    "name": "Rule-Breaker's Selfie",
+    "description": "This document is strictly confidential!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400056
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400154
+      }
+    ]
+  },
+  "30001": {
+    "memory_id": 30001,
+    "name": "Sirius Sugar",
+    "description": "Led by Nanairo. No one can beat them at friendship!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 101,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400049
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400055
+      }
+    ]
+  },
+  "30002": {
+    "memory_id": 30002,
+    "name": "Colorful Bouquet",
+    "description": "Led by Aoi. Excels at precise team tactics.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 102,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400050
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400056
+      }
+    ]
+  },
+  "30003": {
+    "memory_id": 30003,
+    "name": "Chaos Maiden",
+    "description": "A top team that reflects the leader Julia's personality.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 201,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400051
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400057
+      }
+    ]
+  },
+  "30004": {
+    "memory_id": 30004,
+    "name": "Pyxis Ma Soeur",
+    "description": "Led by Dorothea. Efficient teamwork is their strength.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 301,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400052
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400058
+      }
+    ]
+  },
+  "30005": {
+    "memory_id": 30005,
+    "name": "Treble Quintet",
+    "description": "Led by Flute. They all have talents outside of piloting.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 401,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400053
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400059
+      }
+    ]
+  },
+  "30006": {
+    "memory_id": 30006,
+    "name": "Encounter",
+    "description": "Um, are you all right? Looks like you're finally awake. What a relief…\\nAlso, you're, umm… Here, take this towel.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400054
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400059
+      }
+    ]
+  },
+  "30007": {
+    "memory_id": 30007,
+    "name": "Some Intense Stretching…",
+    "description": "Mm, ah, hah, hah… Hngggg! Ah, ahhh, I can't go any further than this…!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400069
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400070
+      }
+    ]
+  },
+  "30008": {
+    "memory_id": 30008,
+    "name": "The Shinobi Sisters' Adventure",
+    "description": "I'm too scared to move! Please stay close to me!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 301,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400075
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 1,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400076
+      }
+    ]
+  },
+  "30009": {
+    "memory_id": 30009,
+    "name": "Equipment That's Caught My Eye",
+    "description": "Hehe… It's so floppy… This is kinda fun… I could play with this forever… Poke, poke.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 7,
+        "skill_master_id": 400081
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400080
+      }
+    ]
+  },
+  "30010": {
+    "memory_id": 30010,
+    "name": "Strangers",
+    "description": "A Muv-Luv Alternative Collab Memory",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400082
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400059
+      }
+    ]
+  },
+  "30011": {
+    "memory_id": 30011,
+    "name": "A Spicy Punishment Game",
+    "description": "Hah… hah… D-don't\\nfilm me like this!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 5,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400092
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400093
+      }
+    ]
+  },
+  "30012": {
+    "memory_id": 30012,
+    "name": "Full-throttle Elopement!",
+    "description": "Oh, Commander… Hehe, how forward.\\nDid you want to see me nude that badly?",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 201,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400097
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 56,
+        "skill_master_id": 400098
+      }
+    ]
+  },
+  "30013": {
+    "memory_id": 30013,
+    "name": "The Eve of the Shy Reindeer",
+    "description": "A-a sexy reindeer?!\\nN-no way!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400103
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400102
+      }
+    ]
+  },
+  "30014": {
+    "memory_id": 30014,
+    "name": "Trinity Jewel",
+    "description": "A talented team led by Reivel. Three members, perfectly optimized.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 402,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400109
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400057
+      }
+    ]
+  },
+  "30015": {
+    "memory_id": 30015,
+    "name": "New Year's at the Momozonos'",
+    "description": "Mm, my mom's black bean stew is the best!\\nMom! Tell me your recipe later!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 1,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400115
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 3,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400116
+      }
+    ]
+  },
+  "30016": {
+    "memory_id": 30016,
+    "name": "New Year's Greetings",
+    "description": "Happy New Year! At Zar'tum Academy, we're working hard to improve the school.\\nPlease continue supporting us in the new year!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400117
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400056
+      }
+    ]
+  },
+  "30017": {
+    "memory_id": 30017,
+    "name": "The Tent Incident: Too Close for Comfort!",
+    "description": "Ahaha! That looks fun! Let me try!\\nOne, two, three, shove!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 501,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400122
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400123
+      }
+    ]
+  },
+  "30018": {
+    "memory_id": 30018,
+    "name": "Three Maids' Hospitality?",
+    "description": "Nothing's happening!\\nPerv! Creep! Peeping Tom! Scumbag",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400128
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400129
+      }
+    ]
+  },
+  "30019": {
+    "memory_id": 30019,
+    "name": "腐れ縁で犬猿の仲？",
+    "description": "榊は意識ばっかりで健康じゃない。すぐ怒るのが証拠。",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400136
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400137
+      }
+    ]
+  },
+  "30020": {
+    "memory_id": 30020,
+    "name": "Unhappy and Uncertain",
+    "description": "You can't expect perfection with so little time!\\nStop acting like a know-it-all when all you do is whine!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400143
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400144
+      }
+    ]
+  },
+  "30021": {
+    "memory_id": 30021,
+    "name": "I'll Keep Walking With You",
+    "description": "You're there when I look back… Nothing gives me more courage.\\nKeep supporting me, Commander!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 5,
+        "skill_master_id": 400146
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400059
+      }
+    ]
+  },
+  "30022": {
+    "memory_id": 30022,
+    "name": "A Brief Respite",
+    "description": "Let the staff… handle the filming… Zzz… No entry…",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400148
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400147
+      }
+    ]
+  },
+  "30023": {
+    "memory_id": 30023,
+    "name": "A Day at Euro Tower",
+    "description": "What are you doing?! I never said you could stop! Keep doing push-ups for three minutes or until you drop!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 4,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400162
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 48,
+        "skill_master_id": 400163
+      }
+    ]
+  },
+  "30024": {
+    "memory_id": 30024,
+    "name": "Disciplinary Committee",
+    "description": "Run by the Student Council. Has members from various schools.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 701,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400164
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400058
+      }
+    ]
+  },
+  "30025": {
+    "memory_id": 30025,
+    "name": "Absolute Authority!",
+    "description": "Here! I put it all on the line! Let's raise those stakes!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 1,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400168
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 1,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400169
+      }
+    ]
+  },
+  "30026": {
+    "memory_id": 30026,
+    "name": "Chaos Maiden Twintails Fest",
+    "description": "Now we all match! Let's go show Commander! I'm sure he'll give us some super-nice compliments!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 2,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400170
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400055
+      }
+    ]
+  },
+  "30027": {
+    "memory_id": 30027,
+    "name": "Shaping a Family",
+    "description": "Olga: Tell me the difference between fighting an MG and fighting a Maze Shifter.\nNadja: Y-yes, Mother!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 601,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400176
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 5,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400177
+      }
+    ]
+  },
+  "30028": {
+    "memory_id": 30028,
+    "name": "A Stray Cat with Panties in Its Mouth",
+    "description": "Sigh... Well, as long as it's just an interview and I don't actually have to go up on stage,\nI guess I can deal with it. Photography for the campus magazine, though...",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 2,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400186
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 2,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400185
+      }
+    ]
+  },
+  "30029": {
+    "memory_id": 30029,
+    "name": "心の色",
+    "description": "……イーニァの隣にいられない夜が、 こんなにも寒いとは知らなかった……",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400194
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400193
+      }
+    ]
+  },
+  "20073": {
+    "memory_id": 20073,
+    "name": "I found myself captivated by an unfamiliar sight.",
+    "description": "S-Stop it! Don't bring up embarrassing stories from so long ago I don't even remember them!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 105,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400200
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400149
+      }
+    ]
+  },
+  "10025": {
+    "memory_id": 10025,
+    "name": "An Unknown Girl in an Unknown World",
+    "description": "I don't usually wear stuff like this, so you better burn this sight into your memory while you can~",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 3,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400199
+      }
+    ]
+  },
+  "20074": {
+    "memory_id": 20074,
+    "name": "When I'm dancing by your side",
+    "description": "Fufu... Dancing isn't a competition, so there are no winners or losers.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 109,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400201
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400202
+      }
+    ]
+  },
+  "30031": {
+    "memory_id": 30031,
+    "name": "Etiquette Lessons Straight from a Lady",
+    "description": "Who are you calling Mom...? Come on, Chiyuru. Can you raise your hands higher?",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 7,
+        "skill_master_id": 400204
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400203
+      }
+    ]
+  },
+  "30032": {
+    "memory_id": 30032,
+    "name": "Piko is always right by your side♪",
+    "description": "Masteeeer! This is such wonderful news! I hope happy moments like this keep going on forever and ever!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400205
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400206
+      }
+    ]
+  },
+  "10026": {
+    "memory_id": 10026,
+    "name": "Keep It a Secret from Gina",
+    "description": "Wh-What?! Are you still mad about getting dragged into that earlier?! Elena is just as much to blame for always standing right in my escape route...!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 2,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400207
+      }
+    ]
+  },
+  "20075": {
+    "memory_id": 20075,
+    "name": "Let's spoil each other",
+    "description": "You did well... I was watching over you the whole time...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 146,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400208
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 2,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400209
+      }
+    ]
+  },
+  "20076": {
+    "memory_id": 20076,
+    "name": "You who always look at me",
+    "description": "Phew... Wow, you're so tense! You're rock hard! This is worth giving it my all!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 145,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400210
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400151
+      }
+    ]
+  },
+  "30033": {
+    "memory_id": 30033,
+    "name": "A Comforting Scent",
+    "description": "I knew it... When Mother is with everyone from Krasna, she seems strict, but she actually looks kind of relieved...",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 2,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400211
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 8,
+        "skill_master_id": 400212
+      }
+    ]
+  },
+  "10027": {
+    "memory_id": 10027,
+    "name": "Dieting for Someone Special",
+    "description": "The grilled squid is so rich and delicious, too...! Mmm, this chewy texture is to die for... Wait, ahh, it's gone already...?!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400213
+      }
+    ]
+  },
+  "20077": {
+    "memory_id": 20077,
+    "name": "Kindness reflected in your eyes",
+    "description": "...So Carina, I'll leave the rest to you. No slacking off anymore, okay?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 142,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400214
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400215
+      }
+    ]
+  },
+  "20078": {
+    "memory_id": 20078,
+    "name": "I reach out toward the dazzling light",
+    "description": "Do I... even have the right to be with everyone?",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 131,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400216
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400026
+      }
+    ]
+  },
+  "20079": {
+    "memory_id": 20079,
+    "name": "Dreaming is a freedom",
+    "description": "I'm definitely going to lose so much weight on my next diet...! No, that's too hard to do right away, so maybe the one after that...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400219
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400220
+      }
+    ]
+  },
+  "30034": {
+    "memory_id": 30034,
+    "name": "Giddy Circumstances",
+    "description": "Ahaha, at first glance it totally looks like just a bunch of strings, right? But I promise it's a real swimsuit~",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400217
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400218
+      }
+    ]
+  },
+  "10028": {
+    "memory_id": 10028,
+    "name": "Went on a Beach Date♪",
+    "description": "I'm at the water sports tournament right now, but since we've got a little downtime, I'm gonna check out the beach huts and introduce their top menu picks~!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400221
+      }
+    ]
+  },
+  "20080": {
+    "memory_id": 20080,
+    "name": "My most precious thing",
+    "description": "My, where on earth do you think you're touching? Scary... fufu♪",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 114,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400222
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400223
+      }
+    ]
+  },
+  "20081": {
+    "memory_id": 20081,
+    "name": "Even on a day full of troubles",
+    "description": "W-W-What should I... do...?! Ah, ah... wait, what?! Aaaahhhh~~~?!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 106,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400224
+      },
+      {
+        "character_attribute": 5,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400225
+      }
+    ]
+  },
+  "30035": {
+    "memory_id": 30035,
+    "name": "Something Like Friends",
+    "description": "Hey, over here, Meru-chan! Let's go, let's go~!\\n\"W-Woah! Julia-san, please calm down...!\"",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": 5,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400226
+      },
+      {
+        "character_attribute": 6,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400226
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400227
+      }
+    ]
+  },
+  "20082": {
+    "memory_id": 20082,
+    "name": "A helpful stroll and summer treasures",
+    "description": "Reivel, Luna, Big Brother... Lydia. Being with everyone is definitely the best treasure of all.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 140,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400228
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400229
+      }
+    ]
+  },
+  "10029": {
+    "memory_id": 10029,
+    "name": "From the Child I Used to Be",
+    "description": "W-Woah?! Hey, don't pull at the same time!\nSensei, I'm gonna get torn in half!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400230
+      }
+    ]
+  },
+  "20083": {
+    "memory_id": 20083,
+    "name": "Coffee, memories, and...",
+    "description": "Wanting this place to thrive and keep going...\nfor me, it's also a way of giving back♪",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 120,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400231
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": 120302,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400232
+      }
+    ]
+  },
+  "20085": {
+    "memory_id": 20085,
+    "name": "So We Can All Win",
+    "description": "U-Um... I'm pretty sure I hung up the \"In Use\" sign, though...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 101,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400237
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400238
+      }
+    ]
+  },
+  "20086": {
+    "memory_id": 20086,
+    "name": "First Feelings",
+    "description": "Ahaha♪ From here on out, I'm getting serious too!\nLet's be great rivals, everyone!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 110,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400239
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400240
+      }
+    ]
+  },
+  "20087": {
+    "memory_id": 20087,
+    "name": "Visions of the Future",
+    "description": "Leave it to me. Since I've relied on you all this time,\nI'm gonna pull my weight now too.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 102,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400241
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400242
+      }
+    ]
+  },
+  "20088": {
+    "memory_id": 20088,
+    "name": "Muv-Luv Girls Garden Collab Café — Opening Celebration!",
+    "description": "Meru: Welcome, Commander! Please eat up!\nRami: \"You're super lucky to get served by us, y'know. Cry tears of joy~!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400243
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400244
+      }
+    ]
+  },
+  "30037": {
+    "memory_id": 30037,
+    "name": "To Secure the Future",
+    "description": "The bonds we've woven gather at the site of the final battle.\\nThe time has come to defy preordained fate and shatter the \"Miniature Garden.\"",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400245
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400117
+      }
+    ]
+  },
+  "20089": {
+    "memory_id": 20089,
+    "name": "My Father's Wish — And Mine",
+    "description": "...We talked about my dad earlier, right?\nAfter that, I just started feeling a bit lonely.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": 115302,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400246
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": 115302,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400247
+      }
+    ]
+  },
+  "30036": {
+    "memory_id": 30036,
+    "name": "The world is now charting a new path.",
+    "description": "When they smile afterward and say it felt good, that alone makes me so happy.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400235
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400236
+      }
+    ]
+  },
+  "20084": {
+    "memory_id": 20084,
+    "name": "The Business Circle I Dream Of",
+    "description": "As that circle expands, everyone ends up with a smile in the end...\nThat kind of business is my dream.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 119,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400233
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400234
+      }
+    ]
+  },
+  "20090": {
+    "memory_id": 20090,
+    "name": "Amulet",
+    "description": "W-Woah, hey!?\nHey! What are you doing out of nowhere? You're gonna mess up my hair!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 103,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400248
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400249
+      }
+    ]
+  },
+  "20092": {
+    "memory_id": 20092,
+    "name": "A New Power",
+    "description": "Nadja: \"No matter how tough the battle is, we can definitely overcome it...!\"\\nOlga: \"I trust you as well. Together, I know we can...\"",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": 500301,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400255
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 18,
+        "skill_master_id": 400256
+      }
+    ]
+  },
+  "30038": {
+    "memory_id": 30038,
+    "name": "The greatest good fortune is",
+    "description": "Yeah... Just soaking in the tub warms me up all over,\nit feels so nice...",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400253
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400254
+      }
+    ]
+  },
+  "30040": {
+    "memory_id": 30040,
+    "name": "Krasna",
+    "description": "A team led by Olga. Their teamwork and coordination are said to surpass any other squad.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 601,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400252
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400057
+      }
+    ]
+  },
+  "20091": {
+    "memory_id": 20091,
+    "name": "Now — This Moment Is Everything",
+    "description": "Nina: \"Um... I thought Gina has been pushing herself too hard lately.\" \\nGina: \"I am merely fulfilling my duties as a pilot and a warrior.\"",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 147,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400250
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400251
+      }
+    ]
+  },
+  "20072": {
+    "memory_id": 20072,
+    "name": "Violence strikes without warning.",
+    "description": "It was—a ruthless strike. Its charm was truly infinite.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400182
+      },
+      {
+        "character_attribute": 2,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400027
+      }
+    ]
+  },
+  "20071": {
+    "memory_id": 20071,
+    "name": "Hardworking Class President",
+    "description": "Prez is always working hard and never slacks off...\\nI'll definitely save her, no matter what—",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400086
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400198
+      }
+    ]
+  },
+  "30042": {
+    "memory_id": 30042,
+    "name": "A Small, Big, Precious Promise",
+    "description": "From now on and for all time,\\nplease let me keep making countless memories right by your side.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400258
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400259
+      }
+    ]
+  },
+  "20093": {
+    "memory_id": 20093,
+    "name": "Sending My Thoughts to the Night Sky",
+    "description": "I'm sorry... But, um...\\nPlease don't pay too much mind to what just happened...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 100,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400000
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400036
+      }
+    ]
+  },
+  "10030": {
+    "memory_id": 10030,
+    "name": "Kotoha's Place to Belong",
+    "description": "Fine, if you insist...\\nThen I'll just take one tiny bite to taste it for you.",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 4,
+        "skill_master_id": 400257
+      }
+    ]
+  },
+  "20094": {
+    "memory_id": 20094,
+    "name": "Thanks!",
+    "description": "...It's actually pretty delicious, better than I thought.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 154,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400140
+      },
+      {
+        "character_attribute": 3,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": null,
+        "skill_master_id": 400261
+      }
+    ]
+  },
+  "30030": {
+    "memory_id": 30030,
+    "name": "The school life we won back.",
+    "description": "Geez, stop ganging up to tease me already~!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": 101,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400262
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 2,
+        "skill_master_id": 400263
+      }
+    ]
+  },
+  "30046": {
+    "memory_id": 30046,
+    "name": "Gratitude for the Steps Taken, Blessings for the Journey Ahead",
+    "description": "You're gonna keep showing it to me, right?\\nThat \"future\" we fought so hard to seize together.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 1,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400260
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 2,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400260
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400059
+      }
+    ]
+  },
+  "20095": {
+    "memory_id": 20095,
+    "name": "このひと時を、３人で",
+    "description": "イーニァ「ユウヤ、クリスカ……きょう、すごくたのしかった。」\nクリスカ「そうだね。イーニァが楽しかったのなら、良かったわ。」",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": 501301,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400265
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 12,
+        "skill_master_id": 400266
+      }
+    ]
+  },
+  "10031": {
+    "memory_id": 10031,
+    "name": "ふしぎないろ",
+    "description": "……ユウヤのいろ、ちょっとふしぎ。",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 8,
+        "skill_master_id": 400264
+      }
+    ]
+  },
+  "10032": {
+    "memory_id": 10032,
+    "name": "Magical Love Power!",
+    "description": "Here, you can have one of Cuilan's special,\\nextra-prized octopus sausages!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400277
+      }
+    ]
+  },
+  "10033": {
+    "memory_id": 10033,
+    "name": "Nadja's Chair",
+    "description": "Ehehe, sitting on Father's lap... is way better than any chair♪",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400283
+      }
+    ]
+  },
+  "20096": {
+    "memory_id": 20096,
+    "name": "鈍感男への意趣返し",
+    "description": "（どう調整して欲しいか、詳しい話をしたことはなかったのに……）\n……ムカつく。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 152,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400267
+      },
+      {
+        "character_attribute": 4,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400268
+      }
+    ]
+  },
+  "20097": {
+    "memory_id": 20097,
+    "name": "静かな夜に、グラスを交わす",
+    "description": "随分な思い上がりだ。\\nここで夜風に当たっていただけだ。",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 153,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400269
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": null,
+        "skill_master_id": 400270
+      }
+    ]
+  },
+  "20098": {
+    "memory_id": 20098,
+    "name": "What I Want to Do",
+    "description": "Whew... I practiced so hard.\\nI feel like I've gotten a little better at every event now.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 113,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400278
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": null,
+        "skill_master_id": 400279
+      }
+    ]
+  },
+  "20099": {
+    "memory_id": 20099,
+    "name": "The Cost of Being Alone Together",
+    "description": "What happened in there... What happened inside that storage room!\\nDon't you dare tell a single soul! Absolutely, positively, NEVER!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 117,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400074
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400280
+      }
+    ]
+  },
+  "20100": {
+    "memory_id": 20100,
+    "name": "You Look Prettier Than Usual",
+    "description": "How exactly are you supposed to wear a yukata?\\nI figured out the sleeves, at least, but I'm lost on what to do once my arms are through...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 143,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400174
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": 143,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400284
+      }
+    ]
+  },
+  "20101": {
+    "memory_id": 20101,
+    "name": "A Reward for a Hard Worker",
+    "description": "Ehehe, it's super easy once you get the hang of it!\\nYou don't even need to use much strength.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 145,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400285
+      },
+      {
+        "character_attribute": 1,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400286
+      }
+    ]
+  },
+  "30039": {
+    "memory_id": 30039,
+    "name": "私らしく",
+    "description": "ただ、そういう未来も……いいかもしれないと、そう思っただけだ。",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400271
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 32,
+        "skill_master_id": 400272
+      }
+    ]
+  },
+  "30041": {
+    "memory_id": 30041,
+    "name": "Operation: Surprise!?",
+    "description": "Thank you so much for helping Sirius Sugar!!",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400273
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400275
+      }
+    ]
+  },
+  "30043": {
+    "memory_id": 30043,
+    "name": "The Shape of Our Woven Bonds",
+    "description": "Hey, Junior! Make sure this photo turns out absolutely amazing, okay?",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": null,
+        "skill_master_id": 400281
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 3,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400282
+      }
+    ]
+  },
+  "30045": {
+    "memory_id": 30045,
+    "name": "Peaceful Days",
+    "description": "A sweet, defenseless naptime moment for Meru, tucked right in between her hardworking days.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400274
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400276
+      }
+    ]
+  },
+  "10024": {
+    "memory_id": 10024,
+    "name": "Why Isn't It Working?!",
+    "description": "Speak up!! Because I am \"small\"...\\nDid you think I was someone incapable of showing presence simply because of my stature?!",
+    "rarity": 1,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400289
+      }
+    ]
+  },
+  "20102": {
+    "memory_id": 20102,
+    "name": "A Saint's Duty",
+    "description": "May I be of help to even one more person—\\nThat is what I always pray for.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 162,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400290
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": 2,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400291
+      }
+    ]
+  },
+  "20103": {
+    "memory_id": 20103,
+    "name": "Aya's Flawless Plan",
+    "description": "Stand back and watch.\\nI shall demonstrate the traditional kata passed down in Yashima.",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": 163,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400292
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": false,
+        "party_position": 2,
+        "skill_master_id": 400293
+      }
+    ]
+  },
+  "30044": {
+    "memory_id": 30044,
+    "name": "The Strategist Is Always One Step Ahead",
+    "description": "Here, how about something like this?",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": 3,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400288
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400287
+      }
+    ]
+  },
+  "30047": {
+    "memory_id": 30047,
+    "name": "Don't Set My Heart on Fire",
+    "description": "Argh, fine... you caught me. Your words really did put me at ease.\nI was worried those girls were going to steal you away from me.",
+    "rarity": 3,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 56,
+        "skill_master_id": 400294
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 7,
+        "skill_master_id": 400295
+      }
+    ]
+  }
+}
