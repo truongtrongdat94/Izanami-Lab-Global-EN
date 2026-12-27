@@ -1,3 +1,4 @@
 pywinstyles>=1.8
 Pillow>=10.0
 requests>=2.31.0
+websocket-client>=1.6.0
