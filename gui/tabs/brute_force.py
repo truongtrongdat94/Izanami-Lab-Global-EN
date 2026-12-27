@@ -826,6 +826,18 @@ class BruteForceTab(ttk.Frame):
         except Exception:
             return []
 
+    def _effective_link_overrides(self, r: Dict[str, Any]) -> Dict[int, int]:
+        """Combine explicit Optimize Link Lv overrides with Auto Link Lv boosts for Lv.1 chars."""
+        ov: Dict[int, int] = dict(r.get("level_overrides") or {})
+        if getattr(self, "_last_apply_link_lv", False) and self._last_link_lv > 1:
+            cids = [c for c in (r.get("slots") or r.get("combo") or []) if c is not None]
+            for cid in cids:
+                if cid not in ov:
+                    orig = self._last_orig_levels.get(cid)
+                    if orig is not None and int(orig) < self._last_link_lv:
+                        ov[cid] = self._last_link_lv
+        return ov
+
     def _format_combo_names(
         self,
         combo: List[int],
@@ -840,6 +852,8 @@ class BruteForceTab(ttk.Frame):
             orig = self._last_orig_levels.get(cid)
             changed = (orig is not None and int(orig) != lv)
             if lv == 1:
+                if _IS_EN:
+                    return " [Keep Lv.1 ★]" if changed else " [Lv.1]"
                 return " [Để Lv.1 ★]" if changed else " [Lv.1]"
             return f" [Link Lv.{lv} ★]" if changed else f" [Lv.{lv}]"
 
@@ -868,9 +882,15 @@ class BruteForceTab(ttk.Frame):
                 ch = self.app.data_loader.get_character_by_id(cid)
                 nm = self.app.format_char_name(ch) if ch else str(cid)
                 if int(lv) == 1:
-                    notes.append(f"Rút {nm} về Lv.1 (đang Lv.{orig})")
+                    if _IS_EN:
+                        notes.append(f"Remove {nm} to Lv.1 (was Lv.{orig})")
+                    else:
+                        notes.append(f"Rút {nm} về Lv.1 (đang Lv.{orig})")
                 else:
-                    notes.append(f"Bỏ {nm} vào Link Lv.{lv} (đang Lv.{orig})")
+                    if _IS_EN:
+                        notes.append(f"Put {nm} into Link Lv.{lv} (was Lv.{orig})")
+                    else:
+                        notes.append(f"Bỏ {nm} vào Link Lv.{lv} (đang Lv.{orig})")
         return " | ".join(notes)
 
     def _format_mem_names(self, mem_ids: List[int]) -> str:
@@ -933,6 +953,7 @@ class BruteForceTab(ttk.Frame):
         fallback_mems = self._collect_tab_memory_ids(mode)
 
         self._running = True
+        self._last_apply_link_lv = bool(self._apply_link_lv_var.get())
         self._stop_event.clear()
         self._start_ts = time.time()
         self._results = []
@@ -1185,11 +1206,14 @@ class BruteForceTab(ttk.Frame):
         if idx < 0 or idx >= len(self._results):
             return
         r = self._results[idx]
-        ov = r.get("level_overrides") or {}
+        ov = self._effective_link_overrides(r)
         team_str = self._format_combo_names(r["combo"], r.get("slots"), ov)
         mem_str = self._format_mem_names(r.get("memory_ids") or [])
         link_note = self._format_link_changes(ov)
-        extra_line = f"\nChỉnh Link Level trong game: {link_note}" if link_note else ""
+        if _IS_EN:
+            extra_line = f"\nLink Level adjustments in-game: {link_note}" if link_note else ""
+        else:
+            extra_line = f"\nChỉnh Link Level trong game: {link_note}" if link_note else ""
         if self._mode_var.get() in ("tower", "hard_story"):
             txt = (
                 f"Tỉ lệ thắng: {r.get('win_rate', 0.0):.1f}%  |  Diệt HP địch TB: {r.get('enemy_hp_pct', 0.0):.1f}%  |  Điểm: {r['mean']:.2f}\n"
@@ -1219,7 +1243,9 @@ class BruteForceTab(ttk.Frame):
                 target_tab._season_var.set(target_tab._season_num_to_label[snum])
                 if hasattr(target_tab, "_on_season_changed"):
                     target_tab._on_season_changed()
+            all_ov: Dict[int, int] = {}
             for t_idx, r in enumerate(self._coop_3team_results[:3]):
+                all_ov.update(self._effective_link_overrides(r))
                 target_tab._select_team(t_idx)
                 slots_6 = r.get("slots") or (r["combo"] + [None] * (6 - len(r["combo"])))
                 mems = r.get("memory_ids") or []
@@ -1236,7 +1262,16 @@ class BruteForceTab(ttk.Frame):
             target_tab._select_team(0)
             target_tab._refresh_team_list()
             self.app.notebook.select(target_tab)
-            messagebox.showinfo("Đã áp dụng", "Đã điền đầy đủ cả 3 Đội (đúng 6 ô vị trí) + 3 bộ 6 Thẻ Memory vào tab Co-op Tactic!")
+            link_note = self._format_link_changes(all_ov)
+            msg = (
+                "Applied all 3 Teams (6 slots) + 3 Memory decks to the Co-op Tactic tab!"
+                if _IS_EN else
+                "Đã điền đầy đủ cả 3 Đội (đúng 6 ô vị trí) + 3 bộ 6 Thẻ Memory vào tab Co-op Tactic!"
+            )
+            if link_note:
+                hdr = "★ Remember to adjust Link Level in-game to match:" if _IS_EN else "★ Lưu ý chỉnh Link Level trong game cho khớp:"
+                msg += f"\n\n{hdr}\n{link_note}"
+            messagebox.showinfo("Applied" if _IS_EN else "Đã áp dụng", msg)
             return
 
         sel = self._res_tree.selection()
