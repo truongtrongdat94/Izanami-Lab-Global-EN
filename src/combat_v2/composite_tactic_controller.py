@@ -266,12 +266,6 @@ class CompositeTacticController(BattleFlowController):
         self._enemy_initial_resources = _copy.deepcopy(prefix_snap["enemy_initial_resources"])
         self._prior_usage_override = dict(prefix_snap["prior_usage"])
 
-        # Seed boss hp_received in scoring tracker so delta calculation matches full run identically
-        boss = self._find_boss()
-        if boss and prefix_snap.get("boss_hp_received", 0):
-            st = self._scoring_tracker._get_or_create_stats(boss.unit_id, boss.name)
-            st.hp_received = int(prefix_snap["boss_hp_received"])
-
         self.skill_service.set_battlefield(self.battlefield)
         self.battlefield.current_trigger_phase = None
 
