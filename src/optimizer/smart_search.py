@@ -706,6 +706,7 @@ def _optimize_single_team(
 
     eval_count = 0
     best_overall: Optional[Dict[str, Any]] = None
+    verified_failed_keys: Set[Tuple[Any, ...]] = set()
 
     def report(phase: str, delta: int = 0, cand_best: Optional[Dict[str, Any]] = None):
         nonlocal eval_count, best_overall
@@ -718,10 +719,16 @@ def _optimize_single_team(
 
     def _try_early_stop(cur_beam: List[Dict[str, Any]]) -> Optional[List[Dict[str, Any]]]:
         """For tower/hard_story: if any candidate meets early_stop_win_rate, verify with final_runs and stop early."""
+        nonlocal best_overall
         thr = float(cfg.early_stop_win_rate or 0.0)
         if cfg.mode not in ("tower", "hard_story") or thr <= 0.0 or not cur_beam:
             return None
-        qualifying = [r for r in _dedup_by_char_set(cur_beam, min(beam_width, 6)) if r.get("win_rate", 0.0) >= thr]
+        def _vkey(r: Dict[str, Any]) -> Tuple[Any, ...]:
+            return (tuple(r["slots"]), tuple(sorted(r["memory_ids"])), tuple(sorted((r.get("level_overrides") or {}).items())))
+        qualifying = [
+            r for r in _dedup_by_char_set(cur_beam, min(beam_width, 6))
+            if r.get("win_rate", 0.0) >= thr and _vkey(r) not in verified_failed_keys
+        ]
         if not qualifying:
             return None
         v_cands = [
@@ -737,6 +744,17 @@ def _optimize_single_team(
         if verified and verified[0].get("win_rate", 0.0) >= thr:
             verified[0]["early_stopped"] = True
             return verified
+        # Update cur_beam & best_overall with real verified stats so stale 4-run lucky win_rate is cleared
+        ver_by_key = {_vkey(vr): vr for vr in (verified or [])}
+        for k in ver_by_key:
+            verified_failed_keys.add(k)
+        for idx, r in enumerate(cur_beam):
+            rk = _vkey(r)
+            if rk in ver_by_key:
+                cur_beam[idx] = ver_by_key[rk]
+        cur_beam.sort(key=lambda r: r["mean"], reverse=True)
+        if cur_beam:
+            best_overall = cur_beam[0]
         return None
 
     # ── Phase 1: Diverse seed screening (fast_runs=4 CRN) ──

@@ -412,7 +412,7 @@ class BruteForceTab(ttk.Frame):
             for st in st_list:
                 ens = st.get("enemies") or []
                 max_lv = max((int(e.get("level", 1)) for e in ens), default=1)
-                lbl = f"Hard {st['stage_code']} (Lv.{max_lv}, {len(ens)} địch)"
+                lbl = (f"Hard {st['stage_code']} (Lv.{max_lv}, {len(ens)} enemies)" if _IS_EN else f"Hard {st['stage_code']} (Lv.{max_lv}, {len(ens)} địch)")
                 self._hard_stage_map[lbl] = st
                 s_labels.append(lbl)
             self._hard_stage_combo["values"] = s_labels
