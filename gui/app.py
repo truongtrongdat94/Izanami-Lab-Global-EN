@@ -187,7 +187,26 @@ class MGGBattleSimulatorGUI:
             style="Accent.TButton",
             command=self._open_erolabs_sync,
         )
-        self._erolabs_sync_btn.pack(side=tk.LEFT, padx=(0, 8))
+        self._erolabs_sync_btn.pack(side=tk.LEFT, padx=(0, 10))
+
+        # Battle API Logger toggle + Open Log Folder button (Johren Chrome CDP)
+        self._api_log_dir = Path(APP_DATA_ROOT) / "battle_api_logs"
+        self._api_logger = None
+        self._api_log_var = tk.BooleanVar(value=False)
+        self._api_log_is_en = _is_en
+        self._api_log_chk = ttk.Checkbutton(
+            self._topbar,
+            text=("Record Battle API" if _is_en else "Ghi Log API trận"),
+            variable=self._api_log_var,
+            command=self._toggle_api_logger,
+        )
+        self._api_log_chk.pack(side=tk.LEFT, padx=(0, 4))
+        self._api_log_dir_btn = ttk.Button(
+            self._topbar,
+            text=("📁 Logs" if _is_en else "📁 Thư mục Log"),
+            command=self._open_api_log_folder,
+        )
+        self._api_log_dir_btn.pack(side=tk.LEFT, padx=(0, 8))
 
         # Bên phải thanh công cụ: Giao diện + Tài khoản
         if _is_en:
@@ -905,6 +924,7 @@ class MGGBattleSimulatorGUI:
         try:
             for step, func in (
                 ("结束智能优化任务", self._close_optimizers),
+                ("停止API日志录制", lambda: self._api_logger.stop() if self._api_logger else None),
                 ("停止更新守护进程", self.update_daemon.stop),
                 ("保存角色配置", self._save_char_config),
                 ("保存自定义木桩", self.data_loader.save_custom_dummies),
@@ -949,6 +969,67 @@ class MGGBattleSimulatorGUI:
 
     def _open_erolabs_sync(self):
         JohrenSyncDialog(self.root, self, auto_erolabs=True)
+
+    def _toggle_api_logger(self):
+        enabled = bool(self._api_log_var.get())
+        base_lbl = "Record Battle API" if self._api_log_is_en else "Ghi Log API trận"
+        if enabled:
+            try:
+                from src.importer.battle_api_logger import BattleApiLogger
+                if self._api_logger is None:
+                    self._api_logger = BattleApiLogger(
+                        log_dir=self._api_log_dir,
+                        port=19222,
+                        on_update=self._on_api_log_captured,
+                    )
+                self._api_logger.start()
+                cnt = self._api_logger.capture_count
+                self._api_log_chk.configure(text=f"{base_lbl} ({cnt})")
+            except Exception as e:
+                self._api_log_var.set(False)
+                messagebox.showerror(
+                    "API Logger Error" if self._api_log_is_en else "Lỗi bật Log API",
+                    str(e),
+                )
+        else:
+            if self._api_logger is not None:
+                self._api_logger.stop()
+            self._api_log_chk.configure(text=base_lbl)
+
+    def _on_api_log_captured(self, count: int, endpoint: str):
+        base_lbl = "Record Battle API" if self._api_log_is_en else "Ghi Log API trận"
+        def _upd():
+            try:
+                if self._api_log_var.get():
+                    self._api_log_chk.configure(text=f"{base_lbl} ({count})")
+            except Exception:
+                pass
+        try:
+            self.root.after(0, _upd)
+        except Exception:
+            pass
+
+    def _open_api_log_folder(self):
+        try:
+            from src.importer.battle_api_logger import BattleApiLogger
+            if self._api_logger is None:
+                self._api_logger = BattleApiLogger(
+                    log_dir=self._api_log_dir,
+                    port=19222,
+                    on_update=self._on_api_log_captured,
+                )
+            folder = self._api_logger.ensure_dir()
+            if sys.platform == "win32":
+                os.startfile(str(folder))
+            elif sys.platform == "darwin":
+                subprocess.Popen(["open", str(folder)])
+            else:
+                subprocess.Popen(["xdg-open", str(folder)])
+        except Exception as e:
+            messagebox.showerror(
+                "Open Folder Failed" if self._api_log_is_en else "Không mở được thư mục",
+                f"{self._api_log_dir}\n\n{e}",
+            )
 
     def _switch_account_and_restart(self, target_name, save_current: bool = True):
         """写注册表 → 保存当前状态 → 分离启动新实例 → 退出当前进程。"""
