@@ -15480,29 +15480,10 @@ class SkillService:
                       caster.name, selected_target.name, selected_target.position.name,
                       _POSITION_NUMBER.get(selected_target.position, 99))
         else:
-            # 非真 AoE: 选择距离最近的被攻击友方
-            def get_distance(target: UnitState) -> tuple:
-                caster_pos = caster.position
-                target_pos = target.position
-                pos_scores = {
-                    _Pos.ALLY_LEFT_FRONT: (0, 0), _Pos.ALLY_CENTER_FRONT: (0, 1), _Pos.ALLY_RIGHT_FRONT: (0, 2),
-                    _Pos.ALLY_LEFT_BACK: (1, 0), _Pos.ALLY_CENTER_BACK: (1, 1), _Pos.ALLY_RIGHT_BACK: (1, 2),
-                    _Pos.ENEMY_LEFT_FRONT: (0, 0), _Pos.ENEMY_CENTER_FRONT: (0, 1), _Pos.ENEMY_RIGHT_FRONT: (0, 2),
-                    _Pos.ENEMY_LEFT_BACK: (1, 0), _Pos.ENEMY_CENTER_BACK: (1, 1), _Pos.ENEMY_RIGHT_BACK: (1, 2),
-                }
-                caster_info = pos_scores.get(caster_pos, (2, 2))
-                target_info = pos_scores.get(target_pos, (2, 2))
-                distance = (caster_info[0] - target_info[0]) ** 2 + (caster_info[1] - target_info[1]) ** 2
-                # 同距离时优先前排、左列
-                is_front = 0 if 'FRONT' in target_pos.name else 1
-                pos_order = target_info[1]
-                return (distance, is_front, pos_order)
-
-            covered_candidates.sort(key=get_distance)
+            # 非真 AoE: 实机 Protect/Cover 优先代受「主目标/首位受击友方」(Hard 14-11 Buglight & Tower 279 Zakkera 实机验证)
             selected_target = covered_candidates[0]
-            _log.info("[COVER] %s: covering %s (distance=%d, position=%s)",
-                      caster.name, selected_target.name,
-                      get_distance(selected_target)[0], selected_target.position)
+            _log.info("[COVER] %s: covering primary target %s (position=%s)",
+                      caster.name, selected_target.name, selected_target.position)
 
         # 设置cover_target为被保护的友方unit_id
         caster.cover_target = selected_target.unit_id
@@ -15703,23 +15684,18 @@ class SkillService:
         cover_info_list = []
         for ally in ally_team:
             if ally.is_alive and ally.cover_target is not None:
-                # 检查cover_target是否还在当前攻击目标列表中
-                covered_target = None
-                covered_idx = -1
+                is_self_target = any(t.unit_id == ally.unit_id for t in targets)
+                # 替换目标列表中所有匹配 cover_target 的位置（覆盖多段/重复目标列表）
                 for i, t in enumerate(targets):
                     if t.unit_id == ally.cover_target and t.is_alive:
-                        covered_target = t
-                        covered_idx = i
-                        break
-                if covered_target is not None:
-                    cover_info_list.append({
-                        'coverer': ally,
-                        'covered': covered_target,
-                        'covered_idx': covered_idx,
-                        'is_coverer_also_target': any(t.unit_id == ally.unit_id for t in targets)
-                    })
-                    _log.info("[COVER] %s covers %s at idx=%d (is_self_target=%s)",
-                              ally.name, covered_target.name, covered_idx, cover_info_list[-1]['is_coverer_also_target'])
+                        cover_info_list.append({
+                            'coverer': ally,
+                            'covered': t,
+                            'covered_idx': i,
+                            'is_coverer_also_target': is_self_target,
+                        })
+                        _log.info("[COVER] %s covers %s at idx=%d (is_self_target=%s)",
+                                  ally.name, t.name, i, is_self_target)
 
         if not cover_info_list:
             return
