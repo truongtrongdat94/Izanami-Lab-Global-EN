@@ -40694,7 +40694,7 @@
             "value_tag": "def",
             "value_source": null,
             "duration": -1,
-            "duration_type": "attacker_action",
+            "duration_type": null,
             "duration_tag": null,
             "hit_count": null,
             "hit_count_tag": null,
@@ -40714,7 +40714,7 @@
     "parse_status": "manual",
     "parse_notes": [
       "PS(同時発動制限): 230037 かばう と同一の cover＋guard(attacker_action) に加え、自身の防御力を{def}%上昇させる def_up を持つ。",
-      "def_up は guard と同じ attacker_action 寿命（その行動終了まで）。旧 config は cover のみ＋def_up が value 0 で死んでいた。"
+      "実機ログ検証(Sim Tower 279): def_up(+10%, 37434->41177) は行動終了後も戦闘終了まで永続するため duration=-1, duration_type=null に修正。"
     ],
     "simultaneous_limit": true,
     "once_per_action": true
