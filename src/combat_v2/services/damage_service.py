@@ -127,6 +127,9 @@ class DamageService:
             # Skip carried_debuff payloads - they don't affect the unit's own stats
             if getattr(buff, 'hit_limited_flags', {}).get('carried_debuff'):
                 continue
+            # 「シールドで受けるダメージ±X%」只在 _get_shield_damage_multiplier 结算，不进入常规受击乘区（120193/220515）
+            if effect_type == SkillEffectType.RECEIVED_DAMAGE.value and getattr(buff, 'shield_damage_only', False):
+                continue
             # 条件性buff：hp_threshold检查，仅当HP≥阈值时生效
             hp_threshold = getattr(buff, 'hp_threshold', 0)
             if hp_threshold > 0 and unit is not None:
