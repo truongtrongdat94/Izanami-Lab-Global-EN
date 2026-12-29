@@ -14,7 +14,7 @@ import math
 import os
 import random
 import statistics
-from concurrent.futures import ProcessPoolExecutor, as_completed
+from concurrent.futures import FIRST_COMPLETED, ProcessPoolExecutor, as_completed, wait as futures_wait
 from dataclasses import asdict, dataclass, field
 from typing import Any, Callable, Dict, List, Optional, Sequence, Set, Tuple
 
@@ -611,6 +611,43 @@ def _generate_seed_teams(
     return placed
 
 
+def _kill_executor_workers(ex: ProcessPoolExecutor) -> None:
+    """Force-stop only the child worker processes owned by this executor for instant cancel."""
+    try:
+        ex.shutdown(wait=False, cancel_futures=True)
+    except Exception:
+        pass
+    procs = list((getattr(ex, "_processes", None) or {}).values())
+    for p in procs:
+        try:
+            if p.is_alive():
+                p.terminate()
+        except Exception:
+            pass
+    for p in procs:
+        try:
+            p.join(timeout=0.5)
+        except Exception:
+            pass
+
+
+def _iter_futures_stop_aware(futures, stop_check: Callable[[], bool], poll_s: float = 0.25):
+    """Yield completed futures as they finish, waking every poll_s to honor stop_check immediately."""
+    pending = set(futures)
+    while pending:
+        if stop_check():
+            for f in pending:
+                f.cancel()
+            return
+        done, pending = futures_wait(pending, timeout=poll_s, return_when=FIRST_COMPLETED)
+        for f in done:
+            yield f
+            if stop_check():
+                for rem in pending:
+                    rem.cancel()
+                return
+
+
 def _eval_candidates_parallel(
     ex: ProcessPoolExecutor,
     cfg: SmartSearchConfig,
@@ -646,7 +683,7 @@ def _eval_candidates_parallel(
         for ch in chunks
     ]
     thr = float(cfg.early_stop_win_rate or 0.0) if (allow_early_break and cfg.mode in ("tower", "hard_story")) else 0.0
-    for fut in as_completed(futures):
+    for fut in _iter_futures_stop_aware(futures, stop_check):
         if stop_check():
             for f in futures:
                 f.cancel()
@@ -694,7 +731,7 @@ def _eval_3team_parallel(
         )
         for ch in chunks
     ]
-    for fut in as_completed(futures):
+    for fut in _iter_futures_stop_aware(futures, stop_check):
         if stop_check():
             for f in futures:
                 f.cancel()
@@ -1279,16 +1316,19 @@ def run_smart_search(
     panel = panel_from_dict(cfg.panel_dict)
     workers = max(1, min(int(cfg.workers or 1), os.cpu_count() or 4))
 
-    with ProcessPoolExecutor(
+    ex = ProcessPoolExecutor(
         max_workers=workers,
         initializer=_init_smart_worker,
         initargs=(cfg.base_path, cfg.user_data_dir, cfg.panel_dict),
-    ) as ex:
+    )
+    aborted = False
+    try:
         if cfg.mode == "composite" and cfg.coop_3teams:
             prior: List[TeamSpec] = []
             coop_teams: List[Dict[str, Any]] = []
             for t_num in (1, 2, 3):
                 if stop_check():
+                    aborted = True
                     break
                 # Keep per-team search snappy since Phase 5 refines all 3 jointly (Phase 5 uses Auto Link Lv)
                 sub_cfg = copy.copy(cfg)
@@ -1308,6 +1348,7 @@ def run_smart_search(
             if len(coop_teams) == 3 and not stop_check():
                 coop_teams = _refine_coop_3teams(ex, dl, cfg, coop_teams, stop_check, on_status)
 
+            aborted = bool(stop_check())
             return {
                 "is_3team": True,
                 "results": coop_teams,
@@ -1315,8 +1356,17 @@ def run_smart_search(
             }
         else:
             res = _optimize_single_team(ex, dl, panel, cfg, [], stop_check, on_status, team_label="")
+            aborted = bool(stop_check())
             return {
                 "is_3team": False,
                 "results": res,
                 "coop_teams": [],
             }
+    except Exception:
+        aborted = True
+        raise
+    finally:
+        if aborted or stop_check():
+            _kill_executor_workers(ex)
+        else:
+            ex.shutdown(wait=True)
