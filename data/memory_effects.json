@@ -8421,5 +8421,83 @@
         ]
       }
     ]
+  },
+  "400301": {
+    "skill_id": 400301,
+    "name": "HP上昇【左列前衛】",
+    "description": "戦闘開始時に発動。左列前衛の味方のHPを1200上昇させる",
+    "trigger": {
+      "type": "battle_start"
+    },
+    "blocks": [
+      {
+        "block_id": 1,
+        "target_type": "ally_position",
+        "effects": [
+          {
+            "effect_type": "StatusMaxHp",
+            "value": 1200,
+            "value_tag": 1,
+            "is_buff": true,
+            "duration": -1,
+            "duration_type": null,
+            "timing_type": 3,
+            "is_memory_buff": true
+          }
+        ]
+      }
+    ]
+  },
+  "400302": {
+    "skill_id": 400302,
+    "name": "攻撃上昇【中央列後衛】",
+    "description": "戦闘開始時に発動。中央列後衛の味方の攻撃力を750上昇させる",
+    "trigger": {
+      "type": "battle_start"
+    },
+    "blocks": [
+      {
+        "block_id": 1,
+        "target_type": "ally_position",
+        "effects": [
+          {
+            "effect_type": "StatusAttack",
+            "value": 750,
+            "value_tag": 1,
+            "is_buff": true,
+            "duration": -1,
+            "duration_type": null,
+            "timing_type": 3,
+            "is_memory_buff": true
+          }
+        ]
+      }
+    ]
+  },
+  "400310": {
+    "skill_id": 400310,
+    "name": "与ダメージ上昇【ALL】",
+    "description": "戦闘開始時に発動。味方全員が与えるダメージを1%上昇させる",
+    "trigger": {
+      "type": "battle_start"
+    },
+    "blocks": [
+      {
+        "block_id": 1,
+        "target_type": "ally_all",
+        "effects": [
+          {
+            "effect_type": "DealtDamage",
+            "value": 1.0,
+            "value_tag": 0,
+            "is_buff": true,
+            "duration": -1,
+            "duration_type": null,
+            "timing_type": 3,
+            "is_memory_buff": true
+          }
+        ]
+      }
+    ]
   }
 }

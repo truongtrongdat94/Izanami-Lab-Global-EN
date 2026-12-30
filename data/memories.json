@@ -5158,5 +5158,65 @@
         "skill_master_id": 400295
       }
     ]
+  },
+  "20106": {
+    "memory_id": 20106,
+    "name": "The Gift Is...?",
+    "description": "We all talked things over and decided, but... \\nThe gift is... i-it's m-m— augh...",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 1,
+        "skill_master_id": 400301
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": 16,
+        "skill_master_id": 400302
+      }
+    ]
+  },
+  "20112": {
+    "memory_id": 20112,
+    "name": "Curious What Commander's in Line For!",
+    "description": "No matter the cold, everyone's passion warms you right up!",
+    "rarity": 2,
+    "highlights": [
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400310
+      },
+      {
+        "character_attribute": null,
+        "character_base_master_id": null,
+        "character_master_id": null,
+        "character_role": null,
+        "character_team_master_id": null,
+        "character_type": null,
+        "is_targeting_friendly_party": true,
+        "party_position": null,
+        "skill_master_id": 400056
+      }
+    ]
   }
 }
