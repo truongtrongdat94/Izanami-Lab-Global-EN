@@ -1585,8 +1585,10 @@ class TriggerService:
                     guard_cover_effects.append(eff)
         if not guard_cover_effects:
             return False
-        # 若所有 guard/cover effect 均为 target_type=self，视为 self-guard，不是 cover
-        if all(eff.get('target_type') == 'self' for eff in guard_cover_effects):
+        # 只有纯 guard 且全部 target_type=self 才是 self-guard；只要含 cover 就一定是援护类
+        # （cover 自身的 target_type 通常是 self，表示“自身进入援护姿态”，保护的是其他友方）
+        has_cover = any(eff.get('effect_type') == 'cover' for eff in guard_cover_effects)
+        if not has_cover and all(eff.get('target_type') == 'self' for eff in guard_cover_effects):
             return False
         # self-guard不是cover类（global_condition层面）
         if is_self_targeted:
