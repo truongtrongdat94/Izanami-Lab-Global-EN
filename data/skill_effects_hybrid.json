@@ -22834,10 +22834,31 @@
             "duration": null,
             "duration_type": null,
             "duration_tag": null,
-            "hit_count": null,
+            "hit_count": 1,
             "hit_count_tag": null,
             "condition": null,
             "flags": {},
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          },
+          {
+            "effect_type": "mark",
+            "target_type": "enemy_all",
+            "target_identifier": null,
+            "value": 1,
+            "value_tag": null,
+            "value_source": null,
+            "duration": -1,
+            "duration_type": null,
+            "duration_tag": null,
+            "hit_count": null,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {
+              "mark_name": "ターゲット",
+              "is_buff_mark": false,
+              "stackable": true
+            },
             "ignore_defense": 0,
             "ignore_shield": 0
           }
@@ -22847,8 +22868,11 @@
     "display_target_priority": null,
     "display_target_range": 5,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "EX(enemy mirror of 110033): enemy_all damage + mark.",
+      "Audited against Hard 14-16 real battle logs."
+    ]
   },
   "210037": {
     "skill_id": 210037,
@@ -33000,27 +33024,65 @@
             "duration": null,
             "duration_type": null,
             "duration_tag": null,
-            "hit_count": null,
+            "hit_count": 1,
             "hit_count_tag": null,
             "condition": null,
-            "flags": {},
+            "flags": {
+              "conditional_power_bonus": {
+                "condition": {
+                  "type": "target_mark_count",
+                  "mark_name": "ターゲット"
+                },
+                "tiers": [
+                  {
+                    "min_count": 3,
+                    "value": 30.0
+                  },
+                  {
+                    "min_count": 2,
+                    "value": 20.0
+                  },
+                  {
+                    "min_count": 1,
+                    "value": 10.0
+                  }
+                ],
+                "value_type": "percent",
+                "bonus_type": "dealt_damage"
+              }
+            },
             "ignore_defense": 0,
             "ignore_shield": 0
-          },
+          }
+        ]
+      },
+      {
+        "block_id": 2,
+        "condition": {
+          "type": "mark_count",
+          "mark_name": "ターゲット",
+          "operator": ">=",
+          "value": 3,
+          "target_scope": "attacked"
+        },
+        "effects": [
           {
-            "effect_type": "damage",
+            "effect_type": "add_status",
             "target_type": "enemy_single",
-            "target_identifier": null,
+            "target_identifier": "primary_target",
             "value": null,
-            "value_tag": "威力",
+            "value_tag": "burn",
             "value_source": null,
-            "duration": null,
-            "duration_type": null,
+            "duration": 1,
+            "duration_type": "action",
             "duration_tag": null,
             "hit_count": null,
             "hit_count_tag": null,
             "condition": null,
-            "flags": {},
+            "flags": {
+              "burn_damage_pct": 30,
+              "status_type": "burn"
+            },
             "ignore_defense": 0,
             "ignore_shield": 0
           }
@@ -33030,8 +33092,11 @@
     "display_target_priority": null,
     "display_target_range": 1,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "AS(enemy mirror of 120076): enemy_single 1hit damage + burn.",
+      "Audited against Hard 14-16 real battle logs."
+    ]
   },
   "220178": {
     "skill_id": 220178,
@@ -33059,27 +33124,84 @@
             "duration": null,
             "duration_type": null,
             "duration_tag": null,
-            "hit_count": null,
+            "hit_count": 1,
             "hit_count_tag": null,
             "condition": null,
             "flags": {},
             "ignore_defense": 0,
             "ignore_shield": 0
-          },
+          }
+        ]
+      },
+      {
+        "block_id": 2,
+        "condition": {
+          "type": "and",
+          "conditions": [
+            {
+              "type": "active_level_min",
+              "value": 11
+            },
+            {
+              "type": "on_crit",
+              "once_per_skill": true
+            },
+            {
+              "type": "mark_count",
+              "mark_name": "ターゲット",
+              "operator": ">=",
+              "value": 3,
+              "target_scope": "attacked"
+            }
+          ]
+        },
+        "effects": [
           {
-            "effect_type": "damage",
-            "target_type": "enemy_single",
+            "effect_type": "add_status",
+            "target_type": "crit_target",
             "target_identifier": null,
             "value": null,
-            "value_tag": "威力",
+            "value_tag": "knockout",
             "value_source": null,
-            "duration": null,
+            "duration": 1,
+            "duration_type": "action",
+            "duration_tag": null,
+            "hit_count": null,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {
+              "status_type": "knockout"
+            },
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          }
+        ]
+      },
+      {
+        "block_id": 3,
+        "condition": {
+          "type": "on_crit",
+          "once_per_skill": true
+        },
+        "effects": [
+          {
+            "effect_type": "mark",
+            "target_type": "crit_target",
+            "target_identifier": null,
+            "value": 1,
+            "value_tag": null,
+            "value_source": null,
+            "duration": -1,
             "duration_type": null,
             "duration_tag": null,
             "hit_count": null,
             "hit_count_tag": null,
             "condition": null,
-            "flags": {},
+            "flags": {
+              "mark_name": "ターゲット",
+              "is_buff_mark": false,
+              "stackable": true
+            },
             "ignore_defense": 0,
             "ignore_shield": 0
           }
@@ -33089,8 +33211,11 @@
     "display_target_priority": null,
     "display_target_range": 1,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "AS(enemy mirror of 120077): enemy_single 1hit damage + crit knockout/mark.",
+      "Audited against Hard 14-16 real battle logs."
+    ]
   },
   "220179": {
     "skill_id": 220179,
@@ -47203,6 +47328,7 @@
     "ignore_shield": 0,
     "trigger_type": null,
     "global_condition": null,
+    "simultaneous_limit": false,
     "effect_blocks": [
       {
         "block_id": 1,
@@ -47210,7 +47336,7 @@
         "effects": [
           {
             "effect_type": "damage",
-            "target_type": "enemy_single",
+            "target_type": "enemy_side_columns",
             "target_identifier": null,
             "value": null,
             "value_tag": "威力",
@@ -47226,13 +47352,67 @@
             "ignore_shield": 0
           }
         ]
+      },
+      {
+        "block_id": 2,
+        "condition": {
+          "type": "active_level_max",
+          "value": 10
+        },
+        "effects": [
+          {
+            "effect_type": "damage",
+            "target_type": "enemy_back_row",
+            "target_identifier": null,
+            "value": null,
+            "value_tag": "威力",
+            "value_source": null,
+            "duration": null,
+            "duration_type": null,
+            "duration_tag": null,
+            "hit_count": null,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {},
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          }
+        ]
+      },
+      {
+        "block_id": 4,
+        "condition": {
+          "type": "fallback_when_no_targets"
+        },
+        "effects": [
+          {
+            "effect_type": "damage",
+            "target_type": "enemy_single",
+            "target_identifier": null,
+            "value": 100.0,
+            "value_tag": null,
+            "value_source": null,
+            "duration": null,
+            "duration_type": null,
+            "duration_tag": null,
+            "hit_count": null,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {},
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          }
+        ]
       }
     ],
     "display_target_priority": null,
-    "display_target_range": null,
+    "display_target_range": 5,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "EX(enemy mirror of 110039): enemy_side_columns(4units) + enemy_back_row(3units), fallback when no targets -> nearest enemy single power=100.",
+      "実機ログ検証(Hard 14-16): 旧 config は enemy_single×1 で誤っていた。"
+    ]
   },
   "210046": {
     "skill_id": 210046,
@@ -51927,11 +52107,14 @@
     "skill_type": 1,
     "resource_cost": 1,
     "cooldown": 1,
-    "cooldown_update_timing": 2,
+    "cooldown_update_timing": 1,
     "ignore_defense": 0,
     "ignore_shield": 0,
     "trigger_type": null,
-    "global_condition": null,
+    "global_condition": {
+      "type": "targets_exist"
+    },
+    "simultaneous_limit": false,
     "effect_blocks": [
       {
         "block_id": 1,
@@ -51939,24 +52122,7 @@
         "effects": [
           {
             "effect_type": "damage",
-            "target_type": "enemy_single",
-            "target_identifier": null,
-            "value": null,
-            "value_tag": "威力",
-            "value_source": null,
-            "duration": null,
-            "duration_type": null,
-            "duration_tag": null,
-            "hit_count": null,
-            "hit_count_tag": null,
-            "condition": null,
-            "flags": {},
-            "ignore_defense": 0,
-            "ignore_shield": 0
-          },
-          {
-            "effect_type": "damage",
-            "target_type": "enemy_single",
+            "target_type": "enemy_side_columns",
             "target_identifier": null,
             "value": null,
             "value_tag": "威力",
@@ -51975,10 +52141,13 @@
       }
     ],
     "display_target_priority": null,
-    "display_target_range": 7,
+    "display_target_range": 5,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "AS(enemy mirror of 120088): enemy_side_columns(4units) damage, targets_exist global_condition.",
+      "実機ログ検証(Hard 14-16): 旧 config は enemy_single×2 で後列左(Jiangshi)や前列左(Julia)に当たらず誤っていた。"
+    ]
   },
   "220193": {
     "skill_id": 220193,
