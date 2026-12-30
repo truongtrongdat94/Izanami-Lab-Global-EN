@@ -1207,11 +1207,15 @@ def _refine_coop_3teams(
         reopt_cands: List[Tuple[TeamSpec, TeamSpec, TeamSpec]] = []
         sT = list(cur_cfg[t_idx][0])
         setT = {c for c in sT if c is not None}
+        other_cids = {
+            c for oi, (o_slots, _) in enumerate(cur_cfg) if oi != t_idx
+            for c in o_slots if c is not None
+        }
         for slot_i, old_c in enumerate(sT):
             if old_c is None or old_c in fixed_c_set:
                 continue
             for new_c in pool_c:
-                if new_c in setT:
+                if new_c in setT or new_c in other_cids:
                     continue
                 ns = list(sT)
                 ns[slot_i] = new_c
