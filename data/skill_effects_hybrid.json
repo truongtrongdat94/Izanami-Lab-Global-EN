@@ -51991,10 +51991,36 @@
     "ignore_shield": 0,
     "trigger_type": null,
     "global_condition": null,
+    "simultaneous_limit": false,
     "effect_blocks": [
       {
         "block_id": 1,
         "condition": null,
+        "effects": [
+          {
+            "effect_type": "damage",
+            "target_type": "enemy_single",
+            "target_identifier": null,
+            "value": 20.0,
+            "value_tag": null,
+            "value_source": null,
+            "duration": null,
+            "duration_type": null,
+            "duration_tag": null,
+            "hit_count": 2,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {},
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          }
+        ]
+      },
+      {
+        "block_id": 2,
+        "condition": {
+          "type": "target_survived"
+        },
         "effects": [
           {
             "effect_type": "damage",
@@ -52006,24 +52032,7 @@
             "duration": null,
             "duration_type": null,
             "duration_tag": null,
-            "hit_count": null,
-            "hit_count_tag": null,
-            "condition": null,
-            "flags": {},
-            "ignore_defense": 0,
-            "ignore_shield": 0
-          },
-          {
-            "effect_type": "damage",
-            "target_type": "enemy_single",
-            "target_identifier": null,
-            "value": null,
-            "value_tag": "威力",
-            "value_source": null,
-            "duration": null,
-            "duration_type": null,
-            "duration_tag": null,
-            "hit_count": null,
+            "hit_count": 1,
             "hit_count_tag": null,
             "condition": null,
             "flags": {},
@@ -52037,15 +52046,16 @@
             "value": 20.0,
             "value_tag": null,
             "value_source": null,
-            "duration": null,
-            "duration_type": null,
+            "duration": -1,
+            "duration_type": "attack",
             "duration_tag": null,
             "hit_count": null,
             "hit_count_tag": null,
             "condition": null,
             "flags": {
               "value_type": "percent",
-              "stackable": true
+              "stackable": true,
+              "attack_limited": 1
             },
             "ignore_defense": 0,
             "ignore_shield": 0
@@ -52056,8 +52066,11 @@
     "display_target_priority": null,
     "display_target_range": 1,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "AS(enemy mirror of 120089): enemy_single 2hit power=20 fixed, target_survived -> power={威力}追撃 + dmg_dealt_down 20% stackable attack_limited=1.",
+      "実機ログ検証(Hard 14-16): 旧 config は 2hit power=20 と target_survived 条件と attack_limited=1 が欠落していた。"
+    ]
   },
   "220194": {
     "skill_id": 220194,
@@ -64033,6 +64046,7 @@
     "ignore_shield": 0,
     "trigger_type": "after_as_attack",
     "global_condition": null,
+    "simultaneous_limit": false,
     "effect_blocks": [
       {
         "block_id": 1,
@@ -64040,20 +64054,22 @@
         "effects": [
           {
             "effect_type": "dmg_taken_down",
-            "target_type": "ally_all",
+            "target_type": "self_and_friends",
             "target_identifier": null,
-            "value": 0.0,
+            "value": null,
             "value_tag": "dmg",
             "value_source": null,
-            "duration": null,
-            "duration_type": null,
+            "duration": 1,
+            "duration_type": "hit",
             "duration_tag": null,
             "hit_count": null,
             "hit_count_tag": null,
             "condition": null,
             "flags": {
               "value_type": "percent",
-              "stackable": true
+              "stackable": true,
+              "attack_limited": 1,
+              "scale_by_alive_allies": true
             },
             "ignore_defense": 0,
             "ignore_shield": 0
@@ -64064,20 +64080,24 @@
     "display_target_priority": null,
     "display_target_range": 5,
     "display_target_type": 2,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "PS(enemy mirror of 130098): after_as_attack, self_and_friends dmg_taken_down stackable attack_limited=1 duration=1(hit) scale_by_alive_allies=True.",
+      "実機ログ検証(Hard 14-16): 旧 config は duration/attack_limited/scale_by_alive_allies 欠落で誤っていた。"
+    ]
   },
   "230198": {
     "skill_id": 230198,
     "name": "がんばるね、おにいちゃん",
     "skill_type": 2,
     "resource_cost": 2,
-    "cooldown": null,
-    "cooldown_update_timing": null,
+    "cooldown": 99,
+    "cooldown_update_timing": 1,
     "ignore_defense": 0,
     "ignore_shield": 0,
     "trigger_type": "on_turn_start",
     "global_condition": null,
+    "simultaneous_limit": false,
     "effect_blocks": [
       {
         "block_id": 1,
@@ -64085,10 +64105,29 @@
         "effects": [
           {
             "effect_type": "damage",
-            "target_type": "self",
+            "target_type": "enemy_single_furthest",
             "target_identifier": null,
-            "value": 0,
+            "value": null,
             "value_tag": "威力",
+            "value_source": null,
+            "duration": null,
+            "duration_type": null,
+            "duration_tag": null,
+            "hit_count": null,
+            "hit_count_tag": null,
+            "condition": null,
+            "flags": {
+              "is_preemptive": true
+            },
+            "ignore_defense": 0,
+            "ignore_shield": 0
+          },
+          {
+            "effect_type": "remove_pp",
+            "target_type": "enemy_single_furthest",
+            "target_identifier": null,
+            "value": 2,
+            "value_tag": null,
             "value_source": null,
             "duration": null,
             "duration_type": null,
@@ -64108,8 +64147,11 @@
     "display_target_priority": null,
     "display_target_range": 1,
     "display_target_type": 3,
-    "parse_status": "success",
-    "parse_notes": []
+    "parse_status": "manual",
+    "parse_notes": [
+      "PS(enemy mirror of 130099 / 230269): on_turn_start preemptive, enemy_single_furthest damage + remove_pp(2), cooldown=99 (1度のみ発動).",
+      "実機ログ検証(Hard 14-16 082351): 遠距離の Genius Hacker にヒットし PP を削る。旧 config は target=self / remove_pp 欠落で誤っていた。"
+    ]
   },
   "230199": {
     "skill_id": 230199,
