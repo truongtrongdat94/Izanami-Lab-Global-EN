@@ -417,6 +417,7 @@ class SkillService:
 
             # 保存外层技能的_pre_scanned_cover_candidates，防止内层execute_skill覆盖
             saved_pre_scanned_cover_candidates = list(getattr(self, '_pre_scanned_cover_candidates', []))
+            saved_prescan_has_explicit_single_primary = bool(getattr(self, '_prescan_has_explicit_single_primary', False))
             saved_pre_scanned_non_damage_enemy_targets = list(getattr(self, '_pre_scanned_non_damage_enemy_targets', []))
 
             # 保存外层技能的on_crit相关状态，防止内层execute_skill清空
@@ -531,6 +532,7 @@ class SkillService:
 
             # 恢复外层技能的_pre_scanned_cover_candidates
             self._pre_scanned_cover_candidates = saved_pre_scanned_cover_candidates
+            self._prescan_has_explicit_single_primary = saved_prescan_has_explicit_single_primary
             self._pre_scanned_non_damage_enemy_targets = saved_pre_scanned_non_damage_enemy_targets
 
             # 恢复外层技能的on_crit相关状态
@@ -1220,6 +1222,8 @@ class SkillService:
         self._pre_scanned_cover_candidates = []  # 按block顺序排列的被攻击友方候选（纯效果技能为空）
         self._prescan_primary_target = None  # 首个damage block主目标快照（供_is_block_definitely_skipped判定prev_target_element_advantage）
         if _has_damage_effects:
+            self._prescan_has_explicit_single_primary = False  # Reset only for attacking skills; pure-effect PS (Protect/Cover) must keep attacker's flag
+        if _has_damage_effects:
             _seen_ids = set()
             _prescan_primary_target = None  # 用于adjacent_enemies等依赖主目标的目标类型
             # 获取技能元数据中的目标范围（优先使用，而非从effect target_type推导）
@@ -1368,6 +1372,8 @@ class SkillService:
                                         or _pre_target_type in ("enemy_column_furthest", "enemy_column_mark_priority", "enemy_column_highest_atk", "enemy_column_highest_hp_ratio", "enemy_column_highest_damage_dealt", "enemy_column_lowest_mark_count")
                                     )
                                     if _prescan_primary_target is None and _is_primary_target_type:
+                                        if _pre_target_type == "enemy_single" or _pre_target_type.startswith("enemy_single_"):
+                                            self._prescan_has_explicit_single_primary = True
                                         _prescan_primary_target = _pt
                                         # 同步到self，供_is_block_definitely_skipped在
                                         # 后续block的跳过判定中读取（prev_target_element_advantage）
@@ -15460,7 +15466,10 @@ class SkillService:
             if u.unit_id != caster.unit_id and u.is_alive
             and ('FRONT' if self.target_service._is_front_row(u) else 'BACK') in _target_rows
         ]
-        is_true_aoe = bool(_target_rows) and len(covered_candidates) >= len(_eligible_in_rows) and \
+        # 如果攻击技能有明确的单体主目标（如 120162 highest_max_hp + adjacent_enemies），
+        # 实机 Cover 优先代受主目标本身，不按位置编号改去代受旁边的友方（Hard 15-1 实机 101/101 验证：Zakkermo 代受 Woomiba 而非 Harigrai）。
+        is_true_aoe = (not getattr(self, '_prescan_has_explicit_single_primary', False)) and \
+            bool(_target_rows) and len(covered_candidates) >= len(_eligible_in_rows) and \
             all(u.unit_id in covered_ids for u in _eligible_in_rows)
 
         from src.entities_v2.enums import Position as _Pos
