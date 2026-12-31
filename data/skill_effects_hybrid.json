@@ -52672,7 +52672,7 @@
           },
           {
             "effect_type": "dmg_dealt_down",
-            "target_type": "enemy_single",
+            "target_type": "enemy_single_lowest_hp_ratio",
             "target_identifier": null,
             "value": 10.0,
             "value_tag": null,
@@ -52738,7 +52738,7 @@
           },
           {
             "effect_type": "dmg_dealt_down",
-            "target_type": "enemy_single",
+            "target_type": "enemy_single_lowest_hp_ratio",
             "target_identifier": null,
             "value": 5.0,
             "value_tag": null,

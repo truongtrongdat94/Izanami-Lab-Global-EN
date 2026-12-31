@@ -15661,7 +15661,7 @@ class SkillService:
         if not hasattr(self, '_cover_debuff_replacements'):
             self._cover_debuff_replacements = {}
         for ally in ally_team:
-            if ally.is_alive and ally.cover_target is not None:
+            if ally.is_alive and ally.current_hp > 0 and ally.cover_target is not None:
                 for i, t in enumerate(result):
                     if t.unit_id == ally.cover_target:
                         # 记录替换信息供叙事使用
